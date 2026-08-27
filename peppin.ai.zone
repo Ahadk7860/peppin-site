@@ -1,0 +1,6 @@
+;; BIND zone file for peppin.ai — Vercel (project: peppin)
+;; Import via Cloudflare: DNS > Records > Import and Export > Import DNS records
+;; IMPORTANT: leave "Proxy imported DNS records" UNCHECKED (records must be DNS only / grey cloud)
+
+peppin.ai.	300	IN	A	76.76.21.21
+www.peppin.ai.	300	IN	CNAME	cname.vercel-dns.com.
