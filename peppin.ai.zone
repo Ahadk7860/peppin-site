@@ -1,6 +1,28 @@
-;; BIND zone file for peppin.ai — Vercel (project: peppin)
+;; BIND zone file for peppin.ai
 ;; Import via Cloudflare: DNS > Records > Import and Export > Import DNS records
-;; IMPORTANT: leave "Proxy imported DNS records" UNCHECKED (records must be DNS only / grey cloud)
+;;
+;; TWO HOSTS, ONE ZONE. The apex and www serve the marketing site from Vercel. `app` serves the
+;; Peppin application from Railway — it is the host in every dashboard link Peppin texts a user
+;; (PEPPIN_PUBLIC_URL in the Railway service). Changing `app` breaks links already sent.
+;;
+;; PROXY STATUS IS NOT UNIFORM, and the difference is deliberate:
+;;
+;;   apex + www  -> DNS only (grey cloud). REQUIRED. With Cloudflare's proxy on, Vercel cannot
+;;                  complete its TLS challenge and certificate renewal fails.
+;;   app         -> Proxied (orange cloud). Railway likewise cannot then issue its own
+;;                  certificate, so TLS is terminated by Cloudflare's edge certificate instead.
+;;                  Verified working 2026-08-27: https://app.peppin.ai/readyz returns 200 and the
+;;                  response carries both `server: cloudflare` and `x-railway-edge`.
+;;                  BECAUSE the proxy terminates TLS, Cloudflare's SSL/TLS mode must be
+;;                  "Full (strict)". On "Flexible" the Cloudflare-to-Railway hop is unencrypted,
+;;                  and the dashboard session cookie would cross it in clear text.
+;;
+;; A BIND import cannot express proxy status. Set it by hand, per record, after importing.
 
 peppin.ai.	300	IN	A	76.76.21.21
 www.peppin.ai.	300	IN	CNAME	cname.vercel-dns.com.
+
+;; Railway. The TXT record is Railway's domain-ownership proof; removing it can invalidate
+;; the domain at renewal even while traffic still flows.
+app.peppin.ai.	300	IN	CNAME	zwyw870p.up.railway.app.
+_railway-verify.app.peppin.ai.	300	IN	TXT	"railway-verify=e752ad985ae0062c174c7736e330dcbedbdbc8b495f02ccca7a20b929fb6bcd0"
