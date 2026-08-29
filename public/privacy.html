@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy | Peppin</title>
+<meta name="description" content="Learn how Peppin collects, uses, protects, and handles personal and health-related information.">
+<link rel="canonical" href="https://peppin.ai/privacy">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Peppin">
+<meta property="og:url" content="https://peppin.ai/privacy">
+<meta property="og:title" content="Privacy Policy | Peppin">
+<meta property="og:description" content="Learn how Peppin collects, uses, protects, and handles personal and health-related information.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy Policy | Peppin">
+<meta name="twitter:description" content="Learn how Peppin collects, uses, protects, and handles personal and health-related information.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#FAF7F2; --surface:#fff; --ink:#23202B; --muted:#5C5766; --faint:#6B6675;
+  --violet:#7A5AF8; --violet-deep:#5B3BE0; --line:rgba(35,32,43,.10);
+  --measure:820px;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
+  font-size:17.5px; line-height:1.7; overflow-wrap:break-word;
+}
+h1,h2,h3,.wordmark{font-family:Sora,system-ui,sans-serif;letter-spacing:-.02em}
+a{color:var(--violet-deep)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:4px}
+
+/* header */
+.bar{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:0 auto;padding:16px clamp(20px,5vw,56px);
+  display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wordmark{font-weight:700;font-size:21px;color:var(--ink);text-decoration:none}
+.bar nav{display:flex;gap:22px;font-size:16px}
+.bar nav a{color:var(--muted);text-decoration:none}
+.bar nav a:hover{color:var(--violet-deep)}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(34px,5vw,64px) clamp(20px,5vw,56px) 0;
+  display:grid;grid-template-columns:minmax(0,var(--measure)) 1fr;gap:clamp(24px,4vw,56px);
+  align-items:start;justify-content:center}
+main{min-width:0}
+h1{font-weight:600;font-size:clamp(34px,5vw,50px);line-height:1.06;margin:0 0 12px}
+.eff{color:var(--faint);font-size:16px;margin:0 0 8px}
+.lede{color:var(--muted);font-size:19px;margin:22px 0 0}
+section{margin:0;padding:34px 0 0;border-top:1px solid var(--line);margin-top:34px}
+section:first-of-type{border-top:0;margin-top:26px}
+h2{font-weight:600;font-size:clamp(23px,2.4vw,28px);line-height:1.2;margin:0 0 14px;scroll-margin-top:96px}
+h3{font-weight:600;font-size:18.5px;margin:26px 0 10px}
+p{margin:0 0 16px}
+ul{margin:0 0 18px;padding-left:22px}
+li{margin:0 0 7px}
+.ex{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--violet);
+  border-radius:0 14px 14px 0;padding:14px 18px;margin:0 0 18px;color:var(--muted)}
+.ex .msg{display:inline-block;background:var(--violet);color:#fff;border-radius:16px 16px 16px 5px;
+  padding:6px 13px;margin:4px 0;font-size:16px}
+.legal{font-size:16.5px;color:var(--muted)}
+
+/* table of contents */
+aside{position:sticky;top:92px;font-size:15.5px;max-width:270px}
+aside .t{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:12px}
+aside ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+aside a{color:var(--muted);text-decoration:none;display:block;line-height:1.4}
+aside a:hover{color:var(--violet-deep)}
+details.motoc{display:none}
+
+/* footer */
+footer{margin-top:64px;border-top:1px solid var(--line);
+  padding:36px clamp(20px,5vw,56px) 44px;background:var(--bg)}
+.f-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:26px;
+  align-items:baseline;justify-content:space-between}
+.f-links{display:flex;gap:20px;flex-wrap:wrap;font-size:16px}
+.f-links a{color:var(--muted);text-decoration:none}
+.f-links a:hover{color:var(--violet-deep)}
+.f-note{flex:1 1 100%;font-size:13.5px;line-height:1.55;color:var(--faint);margin:0;max-width:56em}
+.copy{font-size:15px;color:var(--faint)}
+
+@media (max-width:1040px){
+  .wrap{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+  aside{display:none}
+  details.motoc{display:block;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:12px 16px;margin:24px 0 0;font-size:16px}
+  details.motoc summary{cursor:pointer;font-weight:600}
+  details.motoc ol{margin:12px 0 4px;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+  details.motoc a{color:var(--muted);text-decoration:none}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .bar nav{display:none}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="wordmark" href="/">Peppin</a>
+    <nav><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:team@berkeleystrategygroup.org">Contact</a></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <main>
+    <article>
+      <h1>Privacy Policy</h1>
+      <p class="eff">Effective Date: August 29, 2026</p>
+      <p class="lede">Peppin ("Peppin," "we," "us," or "our") provides a text-forward health and wellness companion that helps users track information such as nutrition, hydration, physical activity, sleep, weight, symptoms, medications, habits, and other wellness information.</p><p class="lede">This Privacy Policy explains how we collect, use, disclose, and protect information when you use:</p><p class="lede"><ul><li>peppin.ai</li><li>Peppin’s mobile or companion applications</li><li>Peppin’s messaging experiences, including text-based or iMessage-compatible experiences</li><li>Peppin integrations with health, fitness, calendar, nutrition, wearable, and other services</li><li>Any other Peppin products or services that link to this Privacy Policy</li></ul></p><p class="lede">By using Peppin, you acknowledge the practices described in this Privacy Policy.</p><p class="lede">For privacy questions, contact: <a href="mailto:team@berkeleystrategygroup.org">team@berkeleystrategygroup.org</a></p>
+      <details class="motoc"><summary>On this page</summary><ol><li><a href="#information-we-collect">Information We Collect</a></li><li><a href="#information-you-send">Information You Send</a></li><li><a href="#photos-and-images">Photos and Images</a></li><li><a href="#voice-information">Voice Information</a></li><li><a href="#connected-services">Connected Services</a></li><li><a href="#apple-health">Apple Health</a></li><li><a href="#how-we-use-information">How We Use Information</a></li><li><a href="#how-we-share-information">How We Share Information</a></li><li><a href="#ai-service-providers">AI Service Providers</a></li><li><a href="#no-sale-of-health-data">We Do Not Sell Health Data</a></li><li><a href="#data-retention">Data Retention</a></li><li><a href="#your-choices">Your Choices</a></li><li><a href="#state-privacy-rights">State Privacy Rights</a></li><li><a href="#consumer-health-data">Consumer Health Data</a></li><li><a href="#security">Security</a></li><li><a href="#not-a-medical-records-system">Not a Medical Records System</a></li><li><a href="#hipaa">HIPAA</a></li><li><a href="#children">Children</a></li><li><a href="#contact">Contact Us</a></li></ol></details>
+      <section id="information-we-collect">
+      <h2>1. Information We Collect</h2>
+      <p>The information we collect depends on how you use Peppin.</p>
+      <h3>A. Account and Contact Information</h3>
+      <p>We may collect information such as:</p>
+      <ul><li>name</li><li>email address</li><li>phone number</li><li>account identifier</li><li>authentication information</li><li>profile preferences</li><li>timezone</li><li>notification preferences</li></ul>
+      <h3>B. Health and Wellness Information</h3>
+      <p>Peppin is designed to help you track and understand your health and wellness habits. Depending on the features you use, you may provide information relating to:</p>
+      <ul><li>food and meals</li><li>calories</li><li>protein</li><li>fiber</li><li>carbohydrates</li><li>fat</li><li>hydration</li><li>weight</li><li>exercise</li><li>workouts</li><li>steps</li><li>sleep</li><li>mood</li><li>energy</li><li>symptoms</li><li>hunger</li><li>wellness notes</li><li>medications</li><li>medication dose</li><li>medication schedule</li><li>injection dates and sites</li><li>other health or wellness information you choose to share</li></ul>
+      <p>Some of this information may be considered sensitive personal information or consumer health data under applicable law.</p>
+    </section>
+
+    <section id="information-you-send">
+      <h2>2. Information You Send to Peppin</h2>
+      <p>Peppin may process information you send through conversations with the service. This may include:</p>
+      <ul><li>text messages</li><li>photos</li><li>meal photos</li><li>voice recordings, where supported</li><li>voice transcripts</li><li>diary or journal entries</li><li>questions</li><li>corrections</li><li>feedback</li><li>other information you voluntarily provide</li></ul>
+      <div class="ex">For example, if you send <span class="msg">had eggs and toast</span> Peppin may interpret that message and create a structured food record.</div>
+      <div class="ex">If you send <span class="msg">took my shot</span> Peppin may create a medication tracking record based on the information available to the service.</div>
+    </section>
+
+    <section id="photos-and-images">
+      <h2>3. Photos and Images</h2>
+      <p>If you use photo-based features, we may process images you upload in order to provide features such as:</p>
+      <ul><li>meal recognition</li><li>nutrition estimation</li><li>food logging</li><li>progress tracking</li><li>other image-based functionality</li></ul>
+      <p>Peppin may use artificial intelligence systems to interpret images.</p>
+      <p>Nutrition or other information inferred from images may be approximate.</p>
+    </section>
+
+    <section id="voice-information">
+      <h2>4. Voice Information</h2>
+      <p>Where voice features are available, we may process:</p>
+      <ul><li>audio recordings</li><li>speech-to-text transcripts</li><li>commands or information contained in your recording</li></ul>
+      <p>For example, you may be able to describe a meal by voice and have Peppin convert that description into a nutrition record.</p>
+      <p>We may retain the transcript and, where necessary to provide the feature, the original audio according to our retention practices.</p>
+    </section>
+
+    <section id="connected-services">
+      <h2>5. Information From Connected Services</h2>
+      <p>You may choose to connect Peppin with third-party services. Depending on the integrations available, these may include services such as:</p>
+      <ul><li>Apple Health</li><li>Android Health Connect</li><li>Apple Watch</li><li>Oura</li><li>WHOOP</li><li>Fitbit</li><li>Garmin</li><li>Strava</li><li>Withings</li><li>Google Calendar</li><li>nutrition databases</li><li>smart scales</li><li>other health, fitness, wearable, calendar, or wellness services</li></ul>
+      <p>When you connect a service, Peppin may receive information that you authorize the provider to share. Examples may include:</p>
+      <ul><li>steps</li><li>workouts</li><li>activity</li><li>weight</li><li>sleep</li><li>heart rate</li><li>recovery information</li><li>calendar availability</li><li>nutrition information</li></ul>
+      <p>The information we receive depends on the permissions you grant. You may be able to disconnect integrations through Peppin or the third-party service.</p>
+    </section>
+
+    <section id="apple-health">
+      <h2>6. Apple Health Information</h2>
+      <p>If Peppin accesses information from Apple Health or HealthKit, we use that information only to provide health and wellness functionality requested by you and as permitted by Apple’s requirements.</p>
+      <p>We do not sell Apple Health or HealthKit data.</p>
+      <p>We do not use Apple Health or HealthKit data for targeted advertising.</p>
+    </section>
+
+    <section id="automatically-collected">
+      <h2>7. Automatically Collected Information</h2>
+      <p>When you use our website or applications, we may automatically collect information such as:</p>
+      <ul><li>IP address</li><li>device type</li><li>browser type</li><li>operating system</li><li>application version</li><li>referring page</li><li>pages viewed</li><li>feature interactions</li><li>timestamps</li><li>crash information</li><li>diagnostic information</li><li>approximate location derived from IP address</li></ul>
+      <p>We may use cookies or similar technologies on our website for functionality, analytics, security, and performance.</p>
+    </section>
+
+    <section id="how-we-use-information">
+      <h2>8. How We Use Information</h2>
+      <p>We may use information to:</p>
+      <h3>Provide Peppin</h3>
+      <p>Including to:</p>
+      <ul><li>create and maintain your account</li><li>log information you provide</li><li>maintain your health and wellness dashboard</li><li>calculate nutrition totals</li><li>track habits</li><li>track medication information</li><li>generate summaries</li><li>provide reminders</li><li>maintain Peppin XP and growth</li><li>synchronize connected services</li></ul>
+      <h3>Personalize Peppin</h3>
+      <p>Peppin may remember information such as:</p>
+      <ul><li>your usual breakfast</li><li>recurring meals</li><li>your water bottle size</li><li>workout routines</li><li>sleep habits</li><li>medication schedule</li><li>common symptoms</li><li>preferences</li><li>goals</li></ul>
+      <p>This allows Peppin to reduce repetitive logging and provide more relevant responses.</p>
+      <h3>Generate Insights</h3>
+      <p>We may use your information to identify patterns within your own history. For example:</p>
+      <ul><li>changes in sleep over time</li><li>workout consistency</li><li>nutrition patterns</li><li>recurring symptoms</li><li>hydration patterns</li><li>changes around medication cycles</li></ul>
+      <p>These insights are informational and should not be treated as medical diagnoses.</p>
+      <h3>Operate AI Features</h3>
+      <p>We may process information through artificial intelligence systems to:</p>
+      <ul><li>understand natural-language messages</li><li>recognize foods</li><li>interpret images</li><li>transcribe speech</li><li>classify health events</li><li>generate summaries</li><li>answer questions</li><li>personalize responses</li></ul>
+      <p>AI-generated information may contain errors.</p>
+      <h3>Communicate With You</h3>
+      <p>We may use your information to provide:</p>
+      <ul><li>reminders</li><li>service messages</li><li>onboarding communications</li><li>account notices</li><li>support responses</li><li>product updates</li><li>other communications you request or authorize</li></ul>
+      <p>You can manage applicable communication preferences through available settings.</p>
+      <h3>Improve Peppin</h3>
+      <p>We may use information to:</p>
+      <ul><li>understand feature usage</li><li>diagnose technical issues</li><li>improve product performance</li><li>improve user experience</li><li>evaluate feature effectiveness</li><li>develop new functionality</li></ul>
+      <p>Where appropriate, we may use aggregated or de-identified information for analytics and product development.</p>
+      <h3>Protect Peppin</h3>
+      <p>We may use information to:</p>
+      <ul><li>detect fraud</li><li>prevent abuse</li><li>secure accounts</li><li>enforce our Terms</li><li>investigate security incidents</li><li>comply with legal obligations</li></ul>
+    </section>
+
+    <section id="how-we-share-information">
+      <h2>9. How We Share Information</h2>
+      <p>We may share personal information with service providers that help us operate Peppin. These may include providers of:</p>
+      <ul><li>cloud hosting</li><li>databases</li><li>authentication</li><li>artificial intelligence</li><li>analytics</li><li>messaging</li><li>email</li><li>customer support</li><li>security</li><li>error monitoring</li><li>payment processing, if applicable</li></ul>
+      <p>These providers process information on our behalf or according to their applicable agreements and privacy obligations.</p>
+    </section>
+
+    <section id="ai-service-providers">
+      <h2>10. AI Service Providers</h2>
+      <p>Certain Peppin features may rely on third-party artificial intelligence infrastructure.</p>
+      <p>Information you submit may be sent to AI service providers when necessary to:</p>
+      <ul><li>interpret a message</li><li>analyze a meal photo</li><li>transcribe audio</li><li>produce a response</li><li>structure health information</li></ul>
+      <p>We seek to limit information shared to what is reasonably necessary to provide the relevant functionality.</p>
+    </section>
+
+    <section id="third-party-integrations">
+      <h2>11. Third-Party Integrations</h2>
+      <p>If you connect Peppin to another service, information may flow between Peppin and that provider according to your authorization.</p>
+      <p>Third-party services have their own privacy policies and terms.</p>
+      <p>Peppin is not responsible for the privacy practices of third-party services.</p>
+    </section>
+
+    <section id="no-sale-of-health-data">
+      <h2>12. We Do Not Sell Your Health Data</h2>
+      <p>Peppin does not sell your health or wellness information.</p>
+      <p>We also do not use your health or wellness information to target you with third-party advertising.</p>
+      <p>If our practices materially change, we will update this Privacy Policy and provide any notice or consent required by law.</p>
+    </section>
+
+    <section id="advertising">
+      <h2>13. Advertising</h2>
+      <p>Peppin may use ordinary website analytics or marketing measurement technologies to understand how people discover Peppin.</p>
+      <p>We do not use sensitive health information you provide to Peppin to build third-party advertising profiles.</p>
+    </section>
+
+    <section id="data-retention">
+      <h2>14. Data Retention</h2>
+      <p>We retain information for as long as reasonably necessary to:</p>
+      <ul><li>provide Peppin</li><li>maintain your account</li><li>preserve your requested history</li><li>comply with legal obligations</li><li>resolve disputes</li><li>maintain security</li><li>enforce agreements</li></ul>
+      <p>Different types of information may have different retention periods.</p>
+      <p>If you delete information or your account, some information may remain temporarily in backups or where retention is required by law.</p>
+    </section>
+
+    <section id="your-choices">
+      <h2>15. Your Choices</h2>
+      <p>Depending on the functionality available, you may be able to:</p>
+      <ul><li>edit logged information</li><li>delete logged information</li><li>disconnect integrations</li><li>change notification preferences</li><li>remove uploaded images</li><li>update account information</li><li>request deletion of your account</li><li>request access to certain personal information</li></ul>
+      <p>To make a privacy request, contact: <a href="mailto:team@berkeleystrategygroup.org">team@berkeleystrategygroup.org</a></p>
+      <p>We may need to verify your identity before completing certain requests.</p>
+    </section>
+
+    <section id="state-privacy-rights">
+      <h2>16. State Privacy Rights</h2>
+      <p>Depending on where you live, applicable privacy laws may give you rights such as:</p>
+      <ul><li>requesting access to personal information</li><li>requesting deletion</li><li>requesting correction</li><li>obtaining a copy of certain information</li><li>learning about categories of information collected</li><li>learning about categories of recipients</li><li>opting out of certain forms of sale or sharing</li><li>limiting certain uses of sensitive personal information</li><li>appealing certain privacy decisions</li></ul>
+      <p>Peppin will honor applicable rights as required by law.</p>
+      <p>To submit a request: <a href="mailto:team@berkeleystrategygroup.org">team@berkeleystrategygroup.org</a></p>
+    </section>
+
+    <section id="consumer-health-data">
+      <h2>17. Consumer Health Data</h2>
+      <p>Certain U.S. states provide additional protections for consumer health data.</p>
+      <p>Where applicable, we will process consumer health data according to applicable legal requirements.</p>
+      <p>We collect and use consumer health data primarily to:</p>
+      <ul><li>provide Peppin’s requested features</li><li>maintain user-entered health history</li><li>personalize the service</li><li>synchronize authorized integrations</li><li>provide reminders and summaries</li><li>operate health and wellness functionality</li></ul>
+      <p>We do not sell consumer health data.</p>
+    </section>
+
+    <section id="security">
+      <h2>18. Security</h2>
+      <p>We use reasonable administrative, technical, and organizational safeguards designed to protect personal information.</p>
+      <p>However, no electronic system is completely secure.</p>
+      <p>We cannot guarantee that unauthorized third parties will never be able to defeat our safeguards.</p>
+      <p>Users should avoid sending information to Peppin that they do not want processed by the service.</p>
+    </section>
+
+    <section id="not-a-medical-records-system">
+      <h2>19. Peppin Is Not a Medical Records System</h2>
+      <p>Peppin is a consumer wellness and tracking product.</p>
+      <p>Unless expressly stated otherwise, Peppin is not:</p>
+      <ul><li>a healthcare provider</li><li>an insurer</li><li>a pharmacy</li><li>an emergency service</li><li>an electronic health record</li></ul>
+      <p>Providing health information to Peppin does not create a doctor-patient relationship.</p>
+      <p>Peppin should not be used as your only repository for critical medical information.</p>
+    </section>
+
+    <section id="hipaa">
+      <h2>20. HIPAA</h2>
+      <p>The Health Insurance Portability and Accountability Act (“HIPAA”) applies to certain healthcare providers, health plans, healthcare clearinghouses, and their business associates.</p>
+      <p>Peppin should not be assumed to be subject to HIPAA merely because the service processes health-related information.</p>
+      <p>If Peppin enters into arrangements under which HIPAA applies, we will handle relevant protected health information according to applicable contractual and legal obligations.</p>
+    </section>
+
+    <section id="children">
+      <h2>21. Children</h2>
+      <p>Peppin is intended for individuals who are 18 years of age or older.</p>
+      <p>We do not knowingly collect personal information from children under 18.</p>
+      <p>If you believe a minor has provided information to Peppin, contact: <a href="mailto:team@berkeleystrategygroup.org">team@berkeleystrategygroup.org</a></p>
+    </section>
+
+    <section id="international-users">
+      <h2>22. International Users</h2>
+      <p>Peppin may process information in the United States and other countries where our service providers operate.</p>
+      <p>Those jurisdictions may have data protection laws different from those in your jurisdiction.</p>
+      <p>Where required, we will use appropriate safeguards for international transfers.</p>
+    </section>
+
+    <section id="changes">
+      <h2>23. Changes to This Privacy Policy</h2>
+      <p>We may update this Privacy Policy periodically.</p>
+      <p>If we make material changes, we may provide notice through:</p>
+      <ul><li>the Peppin service</li><li>our website</li><li>email</li><li>another appropriate method</li></ul>
+      <p>The date at the top indicates when this Privacy Policy was last updated.</p>
+    </section>
+
+    <section id="contact">
+      <h2>24. Contact Us</h2>
+      <p>Questions or requests regarding this Privacy Policy can be sent to:</p>
+      <p>Peppin<br>Email: <a href="mailto:team@berkeleystrategygroup.org">team@berkeleystrategygroup.org</a><br>Website: <a href="/">peppin.ai</a></p>
+    </section>
+    </article>
+  </main>
+  <aside aria-label="On this page">
+    <div class="t">On this page</div>
+    <ol><li><a href="#information-we-collect">Information We Collect</a></li><li><a href="#information-you-send">Information You Send</a></li><li><a href="#photos-and-images">Photos and Images</a></li><li><a href="#voice-information">Voice Information</a></li><li><a href="#connected-services">Connected Services</a></li><li><a href="#apple-health">Apple Health</a></li><li><a href="#how-we-use-information">How We Use Information</a></li><li><a href="#how-we-share-information">How We Share Information</a></li><li><a href="#ai-service-providers">AI Service Providers</a></li><li><a href="#no-sale-of-health-data">We Do Not Sell Health Data</a></li><li><a href="#data-retention">Data Retention</a></li><li><a href="#your-choices">Your Choices</a></li><li><a href="#state-privacy-rights">State Privacy Rights</a></li><li><a href="#consumer-health-data">Consumer Health Data</a></li><li><a href="#security">Security</a></li><li><a href="#not-a-medical-records-system">Not a Medical Records System</a></li><li><a href="#hipaa">HIPAA</a></li><li><a href="#children">Children</a></li><li><a href="#contact">Contact Us</a></li></ol>
+  </aside>
+</div>
+
+<footer>
+  <div class="f-in">
+    <span class="copy">&copy; 2026 Peppin</span>
+    <div class="f-links">
+      <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:team@berkeleystrategygroup.org">Contact</a>
+    </div>
+    <p class="f-note">Peppin is a wellness and tracking tool and does not provide medical diagnosis or replace advice from your healthcare professional.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    if(window.peppinTrack) window.peppinTrack('privacy_page_view', {route:'/privacy'});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

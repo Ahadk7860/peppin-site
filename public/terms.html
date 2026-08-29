@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms of Service | Peppin</title>
+<meta name="description" content="Read the terms governing your use of Peppin’s health and wellness companion services.">
+<link rel="canonical" href="https://peppin.ai/terms">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Peppin">
+<meta property="og:url" content="https://peppin.ai/terms">
+<meta property="og:title" content="Terms of Service | Peppin">
+<meta property="og:description" content="Read the terms governing your use of Peppin’s health and wellness companion services.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terms of Service | Peppin">
+<meta name="twitter:description" content="Read the terms governing your use of Peppin’s health and wellness companion services.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#FAF7F2; --surface:#fff; --ink:#23202B; --muted:#5C5766; --faint:#6B6675;
+  --violet:#7A5AF8; --violet-deep:#5B3BE0; --line:rgba(35,32,43,.10);
+  --measure:820px;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
+  font-size:17.5px; line-height:1.7; overflow-wrap:break-word;
+}
+h1,h2,h3,.wordmark{font-family:Sora,system-ui,sans-serif;letter-spacing:-.02em}
+a{color:var(--violet-deep)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:4px}
+
+/* header */
+.bar{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1180px;margin:0 auto;padding:16px clamp(20px,5vw,56px);
+  display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wordmark{font-weight:700;font-size:21px;color:var(--ink);text-decoration:none}
+.bar nav{display:flex;gap:22px;font-size:16px}
+.bar nav a{color:var(--muted);text-decoration:none}
+.bar nav a:hover{color:var(--violet-deep)}
+
+/* layout */
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(34px,5vw,64px) clamp(20px,5vw,56px) 0;
+  display:grid;grid-template-columns:minmax(0,var(--measure)) 1fr;gap:clamp(24px,4vw,56px);
+  align-items:start;justify-content:center}
+main{min-width:0}
+h1{font-weight:600;font-size:clamp(34px,5vw,50px);line-height:1.06;margin:0 0 12px}
+.eff{color:var(--faint);font-size:16px;margin:0 0 8px}
+.lede{color:var(--muted);font-size:19px;margin:22px 0 0}
+section{margin:0;padding:34px 0 0;border-top:1px solid var(--line);margin-top:34px}
+section:first-of-type{border-top:0;margin-top:26px}
+h2{font-weight:600;font-size:clamp(23px,2.4vw,28px);line-height:1.2;margin:0 0 14px;scroll-margin-top:96px}
+h3{font-weight:600;font-size:18.5px;margin:26px 0 10px}
+p{margin:0 0 16px}
+ul{margin:0 0 18px;padding-left:22px}
+li{margin:0 0 7px}
+.ex{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--violet);
+  border-radius:0 14px 14px 0;padding:14px 18px;margin:0 0 18px;color:var(--muted)}
+.ex .msg{display:inline-block;background:var(--violet);color:#fff;border-radius:16px 16px 16px 5px;
+  padding:6px 13px;margin:4px 0;font-size:16px}
+.legal{font-size:16.5px;color:var(--muted)}
+
+/* table of contents */
+aside{position:sticky;top:92px;font-size:15.5px;max-width:270px}
+aside .t{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--faint);margin-bottom:12px}
+aside ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+aside a{color:var(--muted);text-decoration:none;display:block;line-height:1.4}
+aside a:hover{color:var(--violet-deep)}
+details.motoc{display:none}
+
+/* footer */
+footer{margin-top:64px;border-top:1px solid var(--line);
+  padding:36px clamp(20px,5vw,56px) 44px;background:var(--bg)}
+.f-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:26px;
+  align-items:baseline;justify-content:space-between}
+.f-links{display:flex;gap:20px;flex-wrap:wrap;font-size:16px}
+.f-links a{color:var(--muted);text-decoration:none}
+.f-links a:hover{color:var(--violet-deep)}
+.f-note{flex:1 1 100%;font-size:13.5px;line-height:1.55;color:var(--faint);margin:0;max-width:56em}
+.copy{font-size:15px;color:var(--faint)}
+
+@media (max-width:1040px){
+  .wrap{grid-template-columns:minmax(0,1fr);justify-content:stretch}
+  aside{display:none}
+  details.motoc{display:block;background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:12px 16px;margin:24px 0 0;font-size:16px}
+  details.motoc summary{cursor:pointer;font-weight:600}
+  details.motoc ol{margin:12px 0 4px;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+  details.motoc a{color:var(--muted);text-decoration:none}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .bar nav{display:none}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="wordmark" href="/">Peppin</a>
+    <nav><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:team@berkeleystrategygroup.org">Contact</a></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <main>
+    <article>
+      <h1>Terms of Service</h1>
+      <p class="eff">Effective Date: August 29, 2026</p>
+      <p class="lede">These Terms of Service ("Terms") govern your use of Peppin, including:</p><p class="lede"><ul><li>peppin.ai</li><li>Peppin mobile or companion applications</li><li>Peppin messaging experiences</li><li>Peppin AI features</li><li>Peppin health and wellness tracking</li><li>connected integrations</li><li>related products and services that link to these Terms</li></ul></p><p class="lede">By accessing or using Peppin, you agree to these Terms. If you do not agree, do not use Peppin.</p><p class="lede">Questions may be sent to: <a href="mailto:team@berkeleystrategygroup.org">team@berkeleystrategygroup.org</a></p>
+      <details class="motoc"><summary>On this page</summary><ol><li><a href="#what-peppin-is">What Peppin Is</a></li><li><a href="#eligibility">Eligibility</a></li><li><a href="#not-medical-care">Not Medical Care</a></li><li><a href="#emergencies">Emergencies</a></li><li><a href="#medication-information">Medication Information</a></li><li><a href="#ai-generated-information">AI-Generated Information</a></li><li><a href="#nutrition-estimates">Nutrition Estimates</a></li><li><a href="#fitness-and-recovery">Fitness and Recovery</a></li><li><a href="#connected-devices">Connected Devices</a></li><li><a href="#messaging-features">Messaging Features</a></li><li><a href="#your-content">Your Content</a></li><li><a href="#acceptable-use">Acceptable Use</a></li><li><a href="#intellectual-property">Intellectual Property</a></li><li><a href="#xp-and-virtual-items">XP and Virtual Items</a></li><li><a href="#paid-services">Paid Services</a></li><li><a href="#disclaimers">Disclaimers</a></li><li><a href="#limitation-of-liability">Limitation of Liability</a></li><li><a href="#governing-law">Governing Law</a></li><li><a href="#contact">Contact</a></li></ol></details>
+      <section id="what-peppin-is">
+      <h2>1. What Peppin Is</h2>
+      <p>Peppin is a consumer health and wellness companion designed to make everyday tracking easier through natural conversation and connected data.</p>
+      <p>Depending on available features, Peppin may help users:</p>
+      <ul><li>track food and nutrition</li><li>track protein, fiber, calories, and macros</li><li>track hydration</li><li>track workouts and steps</li><li>track sleep</li><li>track weight</li><li>track symptoms</li><li>track mood and energy</li><li>track medications</li><li>track medication schedules</li><li>receive reminders</li><li>understand personal patterns</li><li>generate summaries</li><li>connect health and fitness services</li><li>earn XP</li><li>grow and interact with the Peppin penguin companion</li></ul>
+      <p>Features may change over time.</p>
+    </section>
+
+    <section id="eligibility">
+      <h2>2. Eligibility</h2>
+      <p>You must be at least 18 years old to use Peppin.</p>
+      <p>By using Peppin, you represent that:</p>
+      <ul><li>you are at least 18</li><li>you have the legal capacity to accept these Terms</li><li>information you provide is not knowingly false or misleading</li></ul>
+    </section>
+
+    <section id="not-medical-care">
+      <h2>3. Peppin Is Not Medical Care</h2>
+      <p>Peppin is designed for wellness, organization, education, and tracking.</p>
+      <p>Peppin is not:</p>
+      <ul><li>a doctor</li><li>a medical provider</li><li>a pharmacist</li><li>an emergency service</li><li>a substitute for professional medical care</li></ul>
+      <p>Peppin does not create a doctor-patient relationship.</p>
+      <p>Information provided by Peppin is not intended to constitute:</p>
+      <ul><li>diagnosis</li><li>treatment</li><li>medical advice</li><li>prescribing</li><li>medication changes</li><li>emergency guidance</li></ul>
+      <p>Always consult an appropriately qualified healthcare professional regarding medical questions, symptoms, diagnoses, treatment decisions, or medication changes.</p>
+    </section>
+
+    <section id="emergencies">
+      <h2>4. Emergencies</h2>
+      <p>Do not use Peppin for emergencies.</p>
+      <p>If you believe you are experiencing a medical emergency, contact emergency services or seek immediate professional medical attention.</p>
+      <p>Do not wait for Peppin to respond.</p>
+    </section>
+
+    <section id="medication-information">
+      <h2>5. Medication Information</h2>
+      <p>Peppin may help you record information such as:</p>
+      <ul><li>medication name</li><li>dose</li><li>shot date</li><li>injection site</li><li>medication schedule</li><li>supply</li></ul>
+      <p>Peppin does not independently determine which medication or dose you should take.</p>
+      <p>You are responsible for verifying medication information against instructions provided by your healthcare professional and medication labeling.</p>
+      <p>Never change medication timing or dose solely because of information generated by Peppin.</p>
+    </section>
+
+    <section id="ai-generated-information">
+      <h2>6. AI-Generated Information</h2>
+      <p>Peppin uses artificial intelligence.</p>
+      <p>Artificial intelligence may:</p>
+      <ul><li>misunderstand your message</li><li>misidentify food</li><li>estimate portions incorrectly</li><li>misunderstand dates or quantities</li><li>provide incomplete information</li><li>make factual mistakes</li><li>fail to recognize important context</li></ul>
+      <p>You should review important information before relying on it.</p>
+      <p>AI output should not be treated as guaranteed accurate.</p>
+    </section>
+
+    <section id="nutrition-estimates">
+      <h2>7. Nutrition Estimates</h2>
+      <p>Nutrition values may be generated from:</p>
+      <ul><li>your descriptions</li><li>photographs</li><li>food databases</li><li>restaurant information</li><li>serving estimates</li><li>artificial intelligence</li></ul>
+      <p>Nutrition information may be approximate.</p>
+      <p>For example, Peppin may estimate:</p>
+      <ul><li>calories</li><li>protein</li><li>carbohydrates</li><li>fat</li><li>fiber</li><li>serving sizes</li></ul>
+      <p>Actual nutritional content can differ materially based on:</p>
+      <ul><li>serving size</li><li>preparation</li><li>ingredients</li><li>restaurant recipes</li><li>cooking methods</li></ul>
+      <p>Peppin should not be used where exact nutritional measurement is medically necessary.</p>
+    </section>
+
+    <section id="fitness-and-recovery">
+      <h2>8. Fitness and Recovery Information</h2>
+      <p>Peppin may provide:</p>
+      <ul><li>workout plans</li><li>workout reminders</li><li>activity summaries</li><li>step goals</li><li>sleep summaries</li><li>general recovery suggestions</li></ul>
+      <p>Fitness activities involve risks.</p>
+      <p>You are responsible for selecting activities appropriate for your own abilities and circumstances.</p>
+      <p>Peppin cannot evaluate your physical condition remotely.</p>
+      <p>Stop an activity and seek appropriate professional guidance if you experience concerning symptoms or pain.</p>
+      <p>Recovery suggestions such as “lighter day” or “well recovered” are general wellness interpretations and are not medical assessments.</p>
+    </section>
+
+    <section id="connected-devices">
+      <h2>9. Connected Devices and Integrations</h2>
+      <p>Peppin may connect with third-party products or services such as:</p>
+      <ul><li>Apple Health</li><li>Health Connect</li><li>wearables</li><li>smart scales</li><li>fitness services</li><li>calendars</li><li>nutrition databases</li></ul>
+      <p>Third-party information may be:</p>
+      <ul><li>delayed</li><li>incomplete</li><li>inaccurate</li><li>unavailable</li><li>duplicated</li><li>changed by the provider</li></ul>
+      <p>Peppin is not responsible for the availability or accuracy of third-party services.</p>
+      <p>You are responsible for reviewing permissions granted to third-party integrations.</p>
+    </section>
+
+    <section id="messaging-features">
+      <h2>10. Messaging Features</h2>
+      <p>Peppin may provide functionality through messaging platforms.</p>
+      <p>Messages may include:</p>
+      <ul><li>logging confirmations</li><li>reminders</li><li>summaries</li><li>check-ins</li><li>educational information</li><li>product communications</li></ul>
+      <p>You are responsible for any messaging, carrier, or data charges imposed by your service provider.</p>
+      <p>Messaging delivery is not guaranteed.</p>
+      <p>Do not rely on Peppin messaging for emergency or time-critical medical communication.</p>
+    </section>
+
+    <section id="accounts">
+      <h2>11. Accounts</h2>
+      <p>Certain features may require an account.</p>
+      <p>You are responsible for:</p>
+      <ul><li>maintaining accurate account information</li><li>protecting your login credentials</li><li>maintaining control of devices used to access Peppin</li><li>notifying us of suspected unauthorized access</li></ul>
+      <p>You may not impersonate another person or access another user’s account without authorization.</p>
+    </section>
+
+    <section id="your-content">
+      <h2>12. Your Content</h2>
+      <p>You may provide Peppin with content such as:</p>
+      <ul><li>messages</li><li>photos</li><li>audio</li><li>journal entries</li><li>health information</li><li>feedback</li><li>preferences</li></ul>
+      <p>You retain ownership of content you submit.</p>
+      <p>You grant Peppin a limited, worldwide license to host, process, reproduce, modify, transmit, and otherwise use your content only as reasonably necessary to:</p>
+      <ul><li>operate the service</li><li>provide requested functionality</li><li>secure the service</li><li>improve the service as permitted by our Privacy Policy</li><li>comply with law</li></ul>
+      <p>This license ends when the content is deleted except where continued retention is technically or legally required.</p>
+    </section>
+
+    <section id="acceptable-use">
+      <h2>13. Acceptable Use</h2>
+      <p>You may not use Peppin to:</p>
+      <ul><li>violate applicable law</li><li>access another person’s account without permission</li><li>interfere with service operation</li><li>circumvent security protections</li><li>introduce malicious software</li><li>scrape the service at unreasonable scale</li><li>reverse engineer protected portions of the service except where law expressly permits</li><li>use automated systems in a way that materially disrupts Peppin</li><li>abuse or exploit Peppin’s infrastructure</li><li>use Peppin for fraudulent activity</li><li>falsely represent Peppin output as professional medical advice</li></ul>
+    </section>
+
+    <section id="intellectual-property">
+      <h2>14. Peppin Intellectual Property</h2>
+      <p>Peppin and its associated intellectual property are owned by us or our licensors.</p>
+      <p>This includes, where applicable:</p>
+      <ul><li>software</li><li>website design</li><li>brand elements</li><li>logos</li><li>Peppin penguin character</li><li>illustrations</li><li>animations</li><li>copy</li><li>interfaces</li><li>product features</li></ul>
+      <p>These Terms do not transfer ownership of Peppin intellectual property to you.</p>
+      <p>Subject to these Terms, we grant you a limited, personal, non-exclusive, non-transferable, revocable right to use Peppin for its intended purpose.</p>
+    </section>
+
+    <section id="xp-and-virtual-items">
+      <h2>15. Peppin XP and Virtual Items</h2>
+      <p>Peppin may provide:</p>
+      <ul><li>XP</li><li>points</li><li>coins</li><li>food</li><li>growth stages</li><li>clothing</li><li>accessories</li><li>virtual rewards</li><li>other virtual items</li></ul>
+      <p>Unless expressly stated otherwise:</p>
+      <ul><li>virtual items have no real-world monetary value</li><li>virtual items cannot be redeemed for cash</li><li>virtual items are not cryptocurrency</li><li>virtual items are not property</li><li>virtual items may be changed, removed, rebalanced, or discontinued</li></ul>
+      <p>Peppin may modify XP requirements or reward systems as the product evolves.</p>
+    </section>
+
+    <section id="paid-services">
+      <h2>16. Paid Services</h2>
+      <p>Peppin may offer paid features or subscriptions in the future.</p>
+      <p>If you purchase a paid service, additional pricing, billing, renewal, cancellation, and refund terms presented at purchase will apply.</p>
+      <p>Where subscriptions automatically renew, we will provide disclosures required by applicable law.</p>
+    </section>
+
+    <section id="third-party-services">
+      <h2>17. Third-Party Services</h2>
+      <p>Peppin may contain links to or integrations with third-party services.</p>
+      <p>We do not control third-party services and are not responsible for:</p>
+      <ul><li>their availability</li><li>their content</li><li>their security</li><li>their privacy practices</li><li>their terms</li><li>transactions you conduct through them</li></ul>
+      <p>Your use of a third-party service may be governed by separate terms.</p>
+    </section>
+
+    <section id="feedback">
+      <h2>18. Feedback</h2>
+      <p>If you submit suggestions, ideas, or feedback about Peppin, you grant us permission to use that feedback without restriction or compensation to you.</p>
+      <p>This does not give us ownership of unrelated personal content you submit to Peppin.</p>
+    </section>
+
+    <section id="service-changes">
+      <h2>19. Service Changes</h2>
+      <p>Peppin is an evolving product.</p>
+      <p>We may:</p>
+      <ul><li>add features</li><li>remove features</li><li>change functionality</li><li>modify integrations</li><li>alter Peppin XP systems</li><li>discontinue features</li><li>temporarily suspend the service</li><li>change availability</li></ul>
+      <p>We are not obligated to continue providing every feature indefinitely.</p>
+    </section>
+
+    <section id="suspension-and-termination">
+      <h2>20. Suspension and Termination</h2>
+      <p>We may suspend or terminate access to Peppin if reasonably necessary because of:</p>
+      <ul><li>violation of these Terms</li><li>fraud</li><li>abuse</li><li>security risks</li><li>legal requirements</li><li>technical threats</li><li>misuse of the service</li></ul>
+      <p>You may stop using Peppin at any time.</p>
+      <p>Where account deletion functionality is available, you may request deletion through Peppin or contact: <a href="mailto:team@berkeleystrategygroup.org">team@berkeleystrategygroup.org</a></p>
+    </section>
+
+    <section id="disclaimers">
+      <h2>21. Disclaimers</h2>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, PEPPIN IS PROVIDED “AS IS” AND “AS AVAILABLE.”</p>
+      <p>WE DISCLAIM WARRANTIES INCLUDING IMPLIED WARRANTIES OF:</p>
+      <ul><li>MERCHANTABILITY</li><li>FITNESS FOR A PARTICULAR PURPOSE</li><li>NON-INFRINGEMENT</li><li>ACCURACY</li><li>RELIABILITY</li><li>AVAILABILITY</li></ul>
+      <p>We do not guarantee that:</p>
+      <ul><li>Peppin will always be available</li><li>Peppin will be error-free</li><li>every health record will be accurate</li><li>AI responses will be correct</li><li>reminders will always be delivered</li><li>integrations will always synchronize</li><li>use of Peppin will produce a particular health outcome</li></ul>
+      <p>Some jurisdictions do not allow certain warranty disclaimers, so some of these provisions may not apply to you.</p>
+    </section>
+
+    <section id="limitation-of-liability">
+      <h2>22. Limitation of Liability</h2>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, PEPPIN AND ITS AFFILIATES, OFFICERS, EMPLOYEES, CONTRACTORS, AGENTS, AND LICENSORS WILL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES ARISING FROM OR RELATED TO YOUR USE OF PEPPIN.</p>
+      <p>THIS MAY INCLUDE:</p>
+      <ul><li>LOST PROFITS</li><li>LOST DATA</li><li>LOST BUSINESS</li><li>PERSONAL INJURY ARISING FROM RELIANCE ON NON-MEDICAL INFORMATION</li><li>DAMAGES RESULTING FROM THIRD-PARTY INTEGRATIONS</li></ul>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, OUR TOTAL LIABILITY ARISING OUT OF OR RELATING TO PEPPIN WILL NOT EXCEED THE GREATER OF:</p>
+      <ol><li>THE AMOUNT YOU PAID US FOR PEPPIN DURING THE 12 MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM; OR</li><li>US$100</li></ol>
+      <p>Some jurisdictions do not permit certain liability limitations, so these limits may not fully apply to you.</p>
+    </section>
+
+    <section id="indemnification">
+      <h2>23. Indemnification</h2>
+      <p>To the extent permitted by law, you agree to indemnify and hold harmless Peppin and its affiliates, officers, employees, contractors, and agents from claims arising from:</p>
+      <ul><li>your unlawful use of Peppin</li><li>your material violation of these Terms</li><li>content you submit that violates the rights of another person</li></ul>
+      <p>This section does not require indemnification where prohibited by applicable law.</p>
+    </section>
+
+    <section id="governing-law">
+      <h2>24. Governing Law</h2>
+      <p>These Terms are governed by the laws of the State of California, without regard to conflict-of-law principles, except where applicable law requires otherwise.</p>
+      <p>Any dispute that is not otherwise resolved must be brought in a court with appropriate jurisdiction in California, unless applicable consumer law provides otherwise.</p>
+    </section>
+
+    <section id="changes">
+      <h2>25. Changes to These Terms</h2>
+      <p>We may update these Terms from time to time.</p>
+      <p>If changes are material, we may provide notice through:</p>
+      <ul><li>the Peppin service</li><li>our website</li><li>email</li><li>another reasonable method</li></ul>
+      <p>Your continued use of Peppin after updated Terms take effect constitutes acceptance where permitted by law.</p>
+    </section>
+
+    <section id="severability">
+      <h2>26. Severability</h2>
+      <p>If any provision of these Terms is found unenforceable, the remaining provisions remain in effect.</p>
+    </section>
+
+    <section id="no-waiver">
+      <h2>27. No Waiver</h2>
+      <p>Our failure to enforce a provision of these Terms does not waive our right to enforce it later.</p>
+    </section>
+
+    <section id="entire-agreement">
+      <h2>28. Entire Agreement</h2>
+      <p>These Terms, together with the <a href="/privacy">Privacy Policy</a> and any additional terms presented for specific features, constitute the agreement governing your use of Peppin.</p>
+    </section>
+
+    <section id="contact">
+      <h2>29. Contact</h2>
+      <p>Questions about these Terms may be sent to:</p>
+      <p>Peppin<br>Email: <a href="mailto:team@berkeleystrategygroup.org">team@berkeleystrategygroup.org</a><br>Website: <a href="/">peppin.ai</a></p>
+    </section>
+    </article>
+  </main>
+  <aside aria-label="On this page">
+    <div class="t">On this page</div>
+    <ol><li><a href="#what-peppin-is">What Peppin Is</a></li><li><a href="#eligibility">Eligibility</a></li><li><a href="#not-medical-care">Not Medical Care</a></li><li><a href="#emergencies">Emergencies</a></li><li><a href="#medication-information">Medication Information</a></li><li><a href="#ai-generated-information">AI-Generated Information</a></li><li><a href="#nutrition-estimates">Nutrition Estimates</a></li><li><a href="#fitness-and-recovery">Fitness and Recovery</a></li><li><a href="#connected-devices">Connected Devices</a></li><li><a href="#messaging-features">Messaging Features</a></li><li><a href="#your-content">Your Content</a></li><li><a href="#acceptable-use">Acceptable Use</a></li><li><a href="#intellectual-property">Intellectual Property</a></li><li><a href="#xp-and-virtual-items">XP and Virtual Items</a></li><li><a href="#paid-services">Paid Services</a></li><li><a href="#disclaimers">Disclaimers</a></li><li><a href="#limitation-of-liability">Limitation of Liability</a></li><li><a href="#governing-law">Governing Law</a></li><li><a href="#contact">Contact</a></li></ol>
+  </aside>
+</div>
+
+<footer>
+  <div class="f-in">
+    <span class="copy">&copy; 2026 Peppin</span>
+    <div class="f-links">
+      <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:team@berkeleystrategygroup.org">Contact</a>
+    </div>
+    <p class="f-note">Peppin is a wellness and tracking tool and does not provide medical diagnosis or replace advice from your healthcare professional.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  try{
+    if(window.peppinTrack) window.peppinTrack('terms_page_view', {route:'/terms'});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
