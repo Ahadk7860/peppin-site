@@ -2,7 +2,9 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const ROOT = '/Users/ahadkhot/Documents/Claude/peppin-site/public';
+// Resolved from this file, not from an absolute home directory. The hardcoded
+// /Users/ahadkhot/... path meant the preview server only ran on one machine.
+const ROOT = path.join(__dirname, 'public');
 http.createServer((req, res) => {
   const url = decodeURIComponent(req.url.split('?')[0]);
   let file = path.join(ROOT, url === '/' ? 'index.html' : url);
