@@ -231,7 +231,8 @@ PRIVACY = {
     ("data-retention","Data Retention"),("your-choices","Your Choices"),
     ("state-privacy-rights","State Privacy Rights"),("consumer-health-data","Consumer Health Data"),
     ("security","Security"),("not-a-medical-records-system","Not a Medical Records System"),
-    ("hipaa","HIPAA"),("children","Children"),("contact","Contact Us"),
+    ("business-transfers","Business Transfers"),("legal-disclosures","Legal and Safety Disclosures"),
+    ("children","Children"),("contact","Contact Us"),
   ],
   "sections": [
     ("information-we-collect","Information We Collect",[
@@ -297,7 +298,7 @@ PRIVACY = {
       ("p","You can manage applicable communication preferences through available settings."),
       ("h3","Improve Peppin"),("p","We may use information to:"),
       ("ul",["understand feature usage","diagnose technical issues","improve product performance","improve user experience","evaluate feature effectiveness","develop new functionality"]),
-      ("p","Where appropriate, we may use aggregated or de-identified information for analytics and product development."),
+      ("p","We may create aggregated, statistical, or de-identified information from the data we hold, using reasonable measures to ensure it can no longer be linked to you, and we may retain and use that information indefinitely and without restriction — including to operate, analyze, evaluate, and improve Peppin, to develop new products and features, and to produce and publish aggregate statistics and research. We will not attempt to re-identify such information except to test the effectiveness of our de-identification."),
       ("h3","Protect Peppin"),("p","We may use information to:"),
       ("ul",["detect fraud","prevent abuse","secure accounts","enforce our Terms","investigate security incidents","comply with legal obligations"]),
     ]),
@@ -317,6 +318,16 @@ PRIVACY = {
       ("p","Third-party services have their own privacy policies and terms."),
       ("p","Peppin is not responsible for the privacy practices of third-party services."),
     ]),
+    ("business-transfers","Business Transfers",[
+      ("p","Peppin may grow, restructure, raise investment, or be acquired."),
+      ("p","If Peppin is involved in a merger, acquisition, financing, reorganization, sale of assets, or similar transaction, or in the evaluation or negotiation of one, information we hold may be reviewed by, disclosed to, or transferred to the other party and its advisers as part of that process, and may be among the assets transferred."),
+      ("p","Where required by applicable law, we will provide notice of any such transfer and honor the choices you have made about your information."),
+    ]),
+    ("legal-disclosures","Legal and Safety Disclosures",[
+      ("p","We may access, preserve, and disclose information where we believe in good faith that doing so is reasonably necessary to:"),
+      ("ul",["comply with applicable law, regulation, subpoena, court order, or other legal or governmental request","enforce our Terms of Service or other applicable agreements","investigate suspected fraud, abuse, security incidents, or technical issues","protect the rights, property, or safety of Peppin, our users, or the public","establish, exercise, or defend legal claims"]),
+      ("p","Where we are permitted to do so and it is reasonable in the circumstances, we may notify you of a legal request for your information."),
+    ]),
     ("no-sale-of-health-data","We Do Not Sell Your Health Data",[
       ("p","Peppin does not sell your health or wellness information."),
       ("p","We also do not use your health or wellness information to target you with third-party advertising."),
@@ -330,7 +341,7 @@ PRIVACY = {
       ("p","We retain information for as long as reasonably necessary to:"),
       ("ul",["provide Peppin","maintain your account","preserve your requested history","comply with legal obligations","resolve disputes","maintain security","enforce agreements"]),
       ("p","Different types of information may have different retention periods."),
-      ("p","If you delete information or your account, some information may remain temporarily in backups or where retention is required by law."),
+      ("p","If you delete information or your account, copies may persist in backups, logs, caches, and archival systems for a period, and we may retain information where we have a continuing legitimate or legal basis to do so — including to comply with legal obligations, resolve disputes, prevent fraud or abuse, enforce our agreements, or establish, exercise, or defend legal claims. We are under no obligation to store, retain, or return your information beyond the periods described in this Privacy Policy or required by law."),
     ]),
     ("your-choices","Your Choices",[
       ("p","Depending on the functionality available, you may be able to:"),
@@ -363,11 +374,10 @@ PRIVACY = {
       ("ul",["a healthcare provider","an insurer","a pharmacy","an emergency service","an electronic health record"]),
       ("p","Providing health information to Peppin does not create a doctor-patient relationship."),
       ("p","Peppin should not be used as your only repository for critical medical information."),
-    ]),
-    ("hipaa","HIPAA",[
-      ("p","The Health Insurance Portability and Accountability Act (“HIPAA”) applies to certain healthcare providers, health plans, healthcare clearinghouses, and their business associates."),
-      ("p","Peppin should not be assumed to be subject to HIPAA merely because the service processes health-related information."),
-      ("p","If Peppin enters into arrangements under which HIPAA applies, we will handle relevant protected health information according to applicable contractual and legal obligations."),
+      # HIPAA no longer carries its own numbered heading. The substance is kept verbatim because it
+      # is protective — it stops a user assuming HIPAA rights that do not attach to a consumer
+      # wellness product — but it reads as a note here rather than as a headline topic.
+      ("p",'<span id="hipaa"></span>Because Peppin is a consumer product rather than a healthcare provider, health plan, or healthcare clearinghouse, Peppin should not be assumed to be subject to the Health Insurance Portability and Accountability Act (“HIPAA”) merely because the service processes health-related information. If Peppin enters into arrangements under which HIPAA applies, we will handle relevant protected health information according to applicable contractual and legal obligations.'),
     ]),
     ("children","Children",[
       ("p","Peppin is intended for individuals who are 18 years of age or older."),
@@ -410,8 +420,9 @@ TERMS = {
     ("your-content","Your Content"),("acceptable-use","Acceptable Use"),
     ("intellectual-property","Intellectual Property"),("xp-and-virtual-items","XP and Virtual Items"),
     ("paid-services","Paid Services"),("disclaimers","Disclaimers"),
-    ("limitation-of-liability","Limitation of Liability"),("governing-law","Governing Law"),
-    ("contact","Contact"),
+    ("limitation-of-liability","Limitation of Liability"),
+    ("dispute-resolution","Arbitration and Class Waiver"),("time-limit","Time Limit for Claims"),
+    ("governing-law","Governing Law"),("contact","Contact"),
   ],
   "sections": [
     ("what-peppin-is","What Peppin Is",[
@@ -524,6 +535,7 @@ TERMS = {
       ("p","Peppin may offer paid features or subscriptions in the future."),
       ("p","If you purchase a paid service, additional pricing, billing, renewal, cancellation, and refund terms presented at purchase will apply."),
       ("p","Where subscriptions automatically renew, we will provide disclosures required by applicable law."),
+      ("p","Except where a refund is required by applicable law or expressly offered at the point of purchase, payments are non-refundable and there are no refunds or credits for partially used periods, unused features, or periods during which the service remained available to you but was not used. We may change our prices prospectively; where required, we will give notice before a price change takes effect."),
     ]),
     ("third-party-services","Third-Party Services",[
       ("p","Peppin may contain links to or integrations with third-party services."),
@@ -566,11 +578,43 @@ TERMS = {
     ("indemnification","Indemnification",[
       ("p","To the extent permitted by law, you agree to indemnify and hold harmless Peppin and its affiliates, officers, employees, contractors, and agents from claims arising from:"),
       ("ul",["your unlawful use of Peppin","your material violation of these Terms","content you submit that violates the rights of another person"]),
+      ("p","This includes reasonable attorneys’ fees, costs, and expenses. We may assume the exclusive defense and control of any matter otherwise subject to indemnification by you, in which case you agree to cooperate with our defense of that claim. You will not settle any such matter in a way that imposes any obligation or admission on us without our prior written consent."),
       ("p","This section does not require indemnification where prohibited by applicable law."),
+    ]),
+    ("dispute-resolution","Dispute Resolution, Arbitration, and Class Action Waiver",[
+      ("p","<strong>PLEASE READ THIS SECTION CAREFULLY. IT AFFECTS YOUR LEGAL RIGHTS, INCLUDING YOUR RIGHT TO FILE A LAWSUIT IN COURT AND TO HAVE A JURY HEAR YOUR CLAIMS. IT CONTAINS AN OPT-OUT YOU MAY EXERCISE WITHIN 30 DAYS.</strong>"),
+      ("h3","Informal resolution first"),
+      ("p","Most concerns can be resolved quickly. Before starting a formal proceeding, you agree to contact us at " + MAIL + " with a short written description of the dispute and the relief you seek, and to allow 60 days for us to resolve it informally. This step is a condition precedent to commencing arbitration."),
+      ("h3","Agreement to arbitrate"),
+      ("p","If the dispute is not resolved informally, you and Peppin agree that any dispute, claim, or controversy arising out of or relating to Peppin, these Terms, or their breach, termination, enforcement, interpretation, or validity will be resolved by binding individual arbitration administered by a recognized arbitration provider under its consumer arbitration rules, rather than in court, except as set out below."),
+      ("p","The arbitrator has exclusive authority to resolve any dispute about the interpretation, applicability, enforceability, or formation of this section, except that a court decides whether the class action waiver below is enforceable."),
+      ("h3","Class action waiver"),
+      ("p","<strong>YOU AND PEPPIN AGREE THAT EACH MAY BRING CLAIMS AGAINST THE OTHER ONLY IN AN INDIVIDUAL CAPACITY, AND NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY PURPORTED CLASS, COLLECTIVE, CONSOLIDATED, OR REPRESENTATIVE PROCEEDING.</strong> The arbitrator may not consolidate more than one person’s claims and may not preside over any form of representative or class proceeding. If this paragraph is found unenforceable as to a particular claim or request for relief, that claim or request will be severed and heard in court, and the remainder will proceed in arbitration."),
+      ("h3","Exceptions"),
+      ("p","Either party may bring an individual claim in small claims court if it qualifies, and either party may seek injunctive or other equitable relief in court to protect intellectual property or to address unauthorized access to or misuse of the service. Nothing here prevents you from reporting a matter to a government agency."),
+      ("h3","Your right to opt out"),
+      ("p","You may opt out of this Dispute Resolution section by emailing " + MAIL + " with your name, the email or phone number associated with your use of Peppin, and a clear statement that you are opting out of arbitration, within 30 days of first accepting these Terms. Opting out does not affect any other part of these Terms, and we will not treat it as a reason to restrict your access to Peppin."),
+    ]),
+    ("time-limit","Time Limit for Claims",[
+      ("p","To the extent permitted by applicable law, any claim arising out of or relating to Peppin or these Terms must be filed within one (1) year after the claim arose. Otherwise, that claim is permanently barred."),
+      ("p","Some jurisdictions do not permit contractual limitation periods, so this may not apply to you."),
+    ]),
+    ("availability-and-beta",u"Availability, Beta, and No Service Level",[
+      ("p","Peppin may be offered on a limited, early access, beta, or trial basis, and parts of the service may be identified as experimental."),
+      ("p","We do not commit to any particular uptime, response time, delivery time, or service level unless we have agreed to one with you in a separate written agreement. Reminders, messages, summaries, and integrations may be delayed, duplicated, or missed."),
+      ("p","We may impose or change reasonable usage limits, including limits on message volume, storage, photo uploads, or integration frequency."),
+    ]),
+    ("force-majeure","Events Outside Our Control",[
+      ("p","We are not liable for any failure or delay in performance caused by circumstances beyond our reasonable control, including acts of God, natural disasters, epidemics, war, terrorism, civil unrest, labor conditions, governmental action, internet or network failures, power outages, carrier or messaging platform outages, or the failure, suspension, or modification of any third-party service or provider on which Peppin depends."),
+    ]),
+    ("assignment","Assignment",[
+      ("p","You may not assign or transfer these Terms, or any rights or obligations under them, without our prior written consent, and any attempted assignment without that consent is void."),
+      ("p","We may assign or transfer these Terms, in whole or in part, without restriction and without notice, including to an affiliate or in connection with a merger, acquisition, financing, reorganization, or sale of assets."),
     ]),
     ("governing-law","Governing Law",[
       ("p","These Terms are governed by the laws of the State of California, without regard to conflict-of-law principles, except where applicable law requires otherwise."),
-      ("p","Any dispute that is not otherwise resolved must be brought in a court with appropriate jurisdiction in California, unless applicable consumer law provides otherwise."),
+      ("p",'Subject to the <a href="#dispute-resolution">Dispute Resolution</a> section above, any dispute that is not otherwise resolved must be brought exclusively in the state or federal courts located in California, and you and Peppin each consent to personal jurisdiction and venue there and waive any objection based on inconvenient forum, unless applicable consumer law provides otherwise.'),
+      ("p","TO THE EXTENT PERMITTED BY LAW, AND EXCEPT WHERE A CLAIM PROCEEDS IN ARBITRATION, YOU AND PEPPIN EACH WAIVE ANY RIGHT TO A TRIAL BY JURY."),
     ]),
     ("changes","Changes to These Terms",[
       ("p","We may update these Terms from time to time."),
@@ -578,7 +622,8 @@ TERMS = {
       ("ul",["the Peppin service","our website","email","another reasonable method"]),
       ("p","Your continued use of Peppin after updated Terms take effect constitutes acceptance where permitted by law."),
     ]),
-    ("severability","Severability",[("p","If any provision of these Terms is found unenforceable, the remaining provisions remain in effect.")]),
+    ("survival","Survival",[("p","Provisions that by their nature should survive termination will survive, including Your Content, Acceptable Use, Peppin Intellectual Property, Feedback, Disclaimers, Limitation of Liability, Indemnification, Dispute Resolution, Time Limit for Claims, Governing Law, and this section.")]),
+    ("severability","Severability",[("p","If any provision of these Terms is found unenforceable, that provision will be limited or severed to the minimum extent necessary and the remaining provisions remain in full force and effect.")]),
     ("no-waiver","No Waiver",[("p","Our failure to enforce a provision of these Terms does not waive our right to enforce it later.")]),
     ("entire-agreement","Entire Agreement",[("p",'These Terms, together with the <a href="/privacy">Privacy Policy</a> and any additional terms presented for specific features, constitute the agreement governing your use of Peppin.')]),
     ("contact","Contact",[
