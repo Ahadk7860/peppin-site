@@ -30,7 +30,15 @@ body{margin:0;background:var(--bg);color:var(--ink);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:32px 22px;text-align:center;overflow-wrap:break-word}
 .mark{font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em;
-  color:var(--ink);text-decoration:none;margin-bottom:34px}
+  color:var(--ink);text-decoration:none;margin-bottom:22px}
+/* The source art is a solid violet square with no alpha, so it is presented as a circular
+   avatar — the background becomes a brand-coloured disc rather than a box on the warm page. */
+.peng{width:clamp(112px,30vw,140px);height:auto;border-radius:50%;display:block;margin:0 0 18px;
+  box-shadow:0 16px 34px -18px rgba(35,32,43,.45)}
+@media (prefers-reduced-motion:no-preference){
+  .peng{animation:bob 5.5s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-8px) rotate(.6deg)}}
+}
 h1{font-family:Sora,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;line-height:1.08;
   font-size:clamp(30px,7vw,42px);margin:0 0 14px;max-width:14em}
 .sub{color:var(--muted);margin:0 0 26px;max-width:26em}
@@ -57,6 +65,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-off
 <body>
   <a class="mark" href="/">Peppin</a>
 
+  <picture>
+    <source srcset="/peppin-wave.webp" type="image/webp">
+    <img class="peng" src="/peppin-wave.png" width="320" height="320"
+         alt="Peppin the penguin, waving" decoding="async" fetchpriority="high">
+  </picture>
+
   <h1>Say hi to Peppin</h1>
   <p class="sub">We&rsquo;ll open Messages with your first text ready to send.</p>
 
@@ -64,7 +78,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-off
 
   <a class="go" id="go" href="#">Open Messages</a>
 
-  <p class="fallback" id="fallback" hidden>
+  <p class="fallback" id="fallback">
     If nothing opened, text this number:
     <br><span class="num" id="num"></span>
     <br><button class="copy" id="copy" type="button">Copy number</button>
@@ -103,21 +117,21 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-off
     }
   });
 
-  // Desktop has no SMS handler, so never auto-fire there — it just throws an error dialog.
-  // Touch devices get one automatic attempt; the button stays for when the browser blocks it,
-  // which in-app browsers (Facebook, Instagram) routinely do for non-http schemes.
+  // The number and copy button are always rendered rather than revealed on a timer. An earlier
+  // version unhid them 2.2s after the auto-attempt, but assigning location.href starts a
+  // navigation that cancels pending timers — so on exactly the browsers that block the sms:
+  // scheme, the fallback never appeared. Always-on is both simpler and more robust.
+  fallback.hidden = false;
+
+  // Desktop has no SMS handler, so never auto-fire there — it only produces an error dialog.
+  // Touch devices get one automatic attempt; the button remains for in-app browsers
+  // (Facebook, Instagram) that routinely block navigation to non-http schemes.
   var isTouch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
   if (isTouch) {
     setTimeout(function () {
       track("try_deeplink_auto");
       try { window.location.href = link; } catch (e) {}
     }, 350);
-    // If the handoff worked the page is backgrounded and this never runs.
-    setTimeout(function () {
-      if (!document.hidden) fallback.hidden = false;
-    }, 2200);
-  } else {
-    fallback.hidden = false;
   }
 })();
 </script>
