@@ -14,6 +14,9 @@ import os
 
 EFFECTIVE = "August 29, 2026"
 EMAIL = "team@berkeleystrategygroup.org"
+ENTITY = "Enterprise Strategy Solutions, LLC"
+PHONE = "(510) 890-6637"
+PHONE_E164 = "+15108906637"
 
 # ---------------------------------------------------------------- design tokens
 # Read off the live bundles so the legal pages match the marketing routes exactly.
@@ -148,7 +151,7 @@ PAGE = """<!DOCTYPE html>
 
 <footer>
   <div class="f-in">
-    <span class="copy">&copy; 2026 Peppin</span>
+    <span class="copy">&copy; 2026 {entity}</span>
     <div class="f-links">
       <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:{email}">Contact</a>
     </div>
@@ -205,18 +208,19 @@ def build(page):
     lede = "".join('<p class="lede">%s</p>' % p for p in page["lede"])
     return PAGE.format(
         title=esc(page["title"]), desc=esc(page["desc"]), slug=page["slug"],
-        effective=EFFECTIVE, email=EMAIL, css=CSS, toc=toc, lede=lede,
+        effective=EFFECTIVE, email=EMAIL, entity=esc(ENTITY), css=CSS, toc=toc, lede=lede,
         body="\n\n    ".join(secs), event=page["event"],
     )
 
 
 MAIL = '<a href="mailto:%s">%s</a>' % (EMAIL, EMAIL)
+TEL = '<a href="tel:%s">%s</a>' % (PHONE_E164, PHONE)
 
 PRIVACY = {
   "title": "Privacy Policy", "slug": "privacy", "event": "privacy_page_view",
   "desc": "Learn how Peppin collects, uses, protects, and handles personal and health-related information.",
   "lede": [
-    'Peppin ("Peppin," "we," "us," or "our") provides a text-forward health and wellness companion that helps users track information such as nutrition, hydration, physical activity, sleep, weight, symptoms, medications, habits, and other wellness information.',
+    'Peppin is a product of Enterprise Strategy Solutions, LLC ("Enterprise Strategy Solutions," "Peppin," "we," "us," or "our"). Peppin provides a text-forward health and wellness companion that helps users track information such as nutrition, hydration, physical activity, sleep, weight, symptoms, medications, habits, and other wellness information.',
     "This Privacy Policy explains how we collect, use, disclose, and protect information when you use:",
     '<ul><li>peppin.ai</li><li>Peppin’s mobile or companion applications</li><li>Peppin’s messaging experiences, including text-based or iMessage-compatible experiences</li><li>Peppin integrations with health, fitness, calendar, nutrition, wearable, and other services</li><li>Any other Peppin products or services that link to this Privacy Policy</li></ul>',
     "By using Peppin, you acknowledge the practices described in this Privacy Policy.",
@@ -397,7 +401,7 @@ PRIVACY = {
     ]),
     ("contact","Contact Us",[
       ("p","Questions or requests regarding this Privacy Policy can be sent to:"),
-      ("p","Peppin<br>Email: " + MAIL + '<br>Website: <a href="/">peppin.ai</a>'),
+      ("p",ENTITY + "<br>Peppin<br>Phone: " + TEL + "<br>Email: " + MAIL + '<br>Website: <a href="/">peppin.ai</a>'),
     ]),
   ],
 }
@@ -406,6 +410,7 @@ TERMS = {
   "title": "Terms of Service", "slug": "terms", "event": "terms_page_view",
   "desc": "Read the terms governing your use of Peppin’s health and wellness companion services.",
   "lede": [
+    'Peppin is a product of Enterprise Strategy Solutions, LLC ("Enterprise Strategy Solutions," "Peppin," "we," "us," or "our").',
     'These Terms of Service ("Terms") govern your use of Peppin, including:',
     '<ul><li>peppin.ai</li><li>Peppin mobile or companion applications</li><li>Peppin messaging experiences</li><li>Peppin AI features</li><li>Peppin health and wellness tracking</li><li>connected integrations</li><li>related products and services that link to these Terms</li></ul>',
     "By accessing or using Peppin, you agree to these Terms. If you do not agree, do not use Peppin.",
@@ -628,7 +633,7 @@ TERMS = {
     ("entire-agreement","Entire Agreement",[("p",'These Terms, together with the <a href="/privacy">Privacy Policy</a> and any additional terms presented for specific features, constitute the agreement governing your use of Peppin.')]),
     ("contact","Contact",[
       ("p","Questions about these Terms may be sent to:"),
-      ("p","Peppin<br>Email: " + MAIL + '<br>Website: <a href="/">peppin.ai</a>'),
+      ("p",ENTITY + "<br>Peppin<br>Phone: " + TEL + "<br>Email: " + MAIL + '<br>Website: <a href="/">peppin.ai</a>'),
     ]),
   ],
 }
