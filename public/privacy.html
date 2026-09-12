@@ -2,359 +2,586 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Meta Pixel Code -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '946091378537055'); fbq('track', 'PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=946091378537055&ev=PageView&noscript=1" alt=""/></noscript>
+<!-- End Meta Pixel Code -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Privacy Policy | Peppin</title>
-<meta name="description" content="Learn how Peppin collects, uses, protects, and handles personal and health-related information.">
+<meta name="description" content="How Peppin collects, uses, protects and handles your information.">
 <link rel="canonical" href="https://peppin.ai/privacy">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Peppin">
 <meta property="og:url" content="https://peppin.ai/privacy">
 <meta property="og:title" content="Privacy Policy | Peppin">
-<meta property="og:description" content="Learn how Peppin collects, uses, protects, and handles personal and health-related information.">
+<meta property="og:description" content="How Peppin collects, uses, protects and handles your information.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Privacy Policy | Peppin">
-<meta name="twitter:description" content="Learn how Peppin collects, uses, protects, and handles personal and health-related information.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/peppin/stage-4/beanie.webp">
+<link rel="preload" as="image" href="/assets/bg/cosy-corner.webp">
 <style>
-*{box-sizing:border-box}
-:root{
-  --bg:#FAF7F2; --surface:#fff; --ink:#23202B; --muted:#5C5766; --faint:#6B6675;
-  --violet:#7A5AF8; --violet-deep:#5B3BE0; --line:rgba(35,32,43,.10);
-  --measure:820px;
-}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
-  font-size:17.5px; line-height:1.7; overflow-wrap:break-word;
-}
-h1,h2,h3,.wordmark{font-family:Sora,system-ui,sans-serif;letter-spacing:-.02em}
-a{color:var(--violet-deep)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:4px}
-
-/* header */
-.bar{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.92);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.bar-in{max-width:1180px;margin:0 auto;padding:16px clamp(20px,5vw,56px);
-  display:flex;align-items:center;justify-content:space-between;gap:16px}
-.wordmark{font-weight:700;font-size:21px;color:var(--ink);text-decoration:none}
-.bar nav{display:flex;gap:22px;font-size:16px}
-.bar nav a{color:var(--muted);text-decoration:none}
-.bar nav a:hover{color:var(--violet-deep)}
-
-/* layout */
-.wrap{max-width:1180px;margin:0 auto;padding:clamp(34px,5vw,64px) clamp(20px,5vw,56px) 0;
-  display:grid;grid-template-columns:minmax(0,var(--measure)) 1fr;gap:clamp(24px,4vw,56px);
-  align-items:start;justify-content:center}
-main{min-width:0}
-h1{font-weight:600;font-size:clamp(34px,5vw,50px);line-height:1.06;margin:0 0 12px}
-.eff{color:var(--faint);font-size:16px;margin:0 0 8px}
-.lede{color:var(--muted);font-size:19px;margin:22px 0 0}
-section{margin:0;padding:34px 0 0;border-top:1px solid var(--line);margin-top:34px}
-section:first-of-type{border-top:0;margin-top:26px}
-h2{font-weight:600;font-size:clamp(23px,2.4vw,28px);line-height:1.2;margin:0 0 14px;scroll-margin-top:96px}
-h3{font-weight:600;font-size:18.5px;margin:26px 0 10px}
-p{margin:0 0 16px}
-ul{margin:0 0 18px;padding-left:22px}
-li{margin:0 0 7px}
-.ex{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--violet);
-  border-radius:0 14px 14px 0;padding:14px 18px;margin:0 0 18px;color:var(--muted)}
-.ex .msg{display:inline-block;background:var(--violet);color:#fff;border-radius:16px 16px 16px 5px;
-  padding:6px 13px;margin:4px 0;font-size:16px}
-.legal{font-size:16.5px;color:var(--muted)}
-
-/* table of contents */
-aside{position:sticky;top:92px;font-size:15.5px;max-width:270px}
-aside .t{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--faint);margin-bottom:12px}
-aside ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
-aside a{color:var(--muted);text-decoration:none;display:block;line-height:1.4}
-aside a:hover{color:var(--violet-deep)}
-details.motoc{display:none}
-
-/* footer */
-footer{margin-top:64px;border-top:1px solid var(--line);
-  padding:36px clamp(20px,5vw,56px) 44px;background:var(--bg)}
-.f-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:26px;
-  align-items:baseline;justify-content:space-between}
-.f-links{display:flex;gap:20px;flex-wrap:wrap;font-size:16px}
-.f-links a{color:var(--muted);text-decoration:none}
-.f-links a:hover{color:var(--violet-deep)}
-.f-note{flex:1 1 100%;font-size:13.5px;line-height:1.55;color:var(--faint);margin:0;max-width:56em}
-.copy{font-size:15px;color:var(--faint)}
-
-@media (max-width:1040px){
-  .wrap{grid-template-columns:minmax(0,1fr);justify-content:stretch}
-  aside{display:none}
-  details.motoc{display:block;background:var(--surface);border:1px solid var(--line);
-    border-radius:14px;padding:12px 16px;margin:24px 0 0;font-size:16px}
-  details.motoc summary{cursor:pointer;font-weight:600}
-  details.motoc ol{margin:12px 0 4px;padding-left:20px;display:flex;flex-direction:column;gap:8px}
-  details.motoc a{color:var(--muted);text-decoration:none}
-}
-@media (max-width:520px){
-  body{font-size:17px}
-  .bar nav{display:none}
-}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#F6F4F1;color:#2B2434;
+    font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;
+    overflow-x:hidden}
+  img{max-width:100%}
+  a:focus-visible,button:focus-visible{outline:3px solid #5D4BC7;outline-offset:3px;border-radius:6px}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+      transition-duration:.001ms!important;scroll-behavior:auto!important}
+  }
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="bar-in">
-    <a class="wordmark" href="/">Peppin</a>
-    <nav><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:team@berkeleystrategygroup.org">Contact</a></nav>
-  </div>
-</header>
+<div id="app"></div>
+<script>
+(function (global) {
+  "use strict";
 
-<div class="wrap">
-  <main>
-    <article>
-      <h1>Privacy Policy</h1>
-      <p class="eff">Effective Date: August 29, 2026</p>
-      <p class="lede">Peppin is a product of Enterprise Strategy Solutions, LLC ("Enterprise Strategy Solutions," "Peppin," "we," "us," or "our"). Peppin provides a text-forward health and wellness companion that helps users track information such as nutrition, hydration, physical activity, sleep, weight, symptoms, medications, habits, and other wellness information.</p><p class="lede">This Privacy Policy explains how we collect, use, disclose, and protect information when you use:</p><p class="lede"><ul><li>peppin.ai</li><li>Peppin’s mobile or companion applications</li><li>Peppin’s messaging experiences, including text-based or iMessage-compatible experiences</li><li>Peppin integrations with health, fitness, calendar, nutrition, wearable, and other services</li><li>Any other Peppin products or services that link to this Privacy Policy</li></ul></p><p class="lede">By using Peppin, you acknowledge the practices described in this Privacy Policy.</p><p class="lede">For privacy questions, contact: <a href="mailto:team@berkeleystrategygroup.org">team@berkeleystrategygroup.org</a></p>
-      <details class="motoc"><summary>On this page</summary><ol><li><a href="#information-we-collect">Information We Collect</a></li><li><a href="#information-you-send">Information You Send</a></li><li><a href="#photos-and-images">Photos and Images</a></li><li><a href="#voice-information">Voice Information</a></li><li><a href="#connected-services">Connected Services</a></li><li><a href="#apple-health">Apple Health</a></li><li><a href="#how-we-use-information">How We Use Information</a></li><li><a href="#how-we-share-information">How We Share Information</a></li><li><a href="#ai-service-providers">AI Service Providers</a></li><li><a href="#no-sale-of-health-data">We Do Not Sell Health Data</a></li><li><a href="#data-retention">Data Retention</a></li><li><a href="#your-choices">Your Choices</a></li><li><a href="#state-privacy-rights">State Privacy Rights</a></li><li><a href="#consumer-health-data">Consumer Health Data</a></li><li><a href="#security">Security</a></li><li><a href="#not-a-medical-records-system">Not a Medical Records System</a></li><li><a href="#business-transfers">Business Transfers</a></li><li><a href="#legal-disclosures">Legal and Safety Disclosures</a></li><li><a href="#children">Children</a></li><li><a href="#contact">Contact Us</a></li></ol></details>
-      <section id="information-we-collect">
-      <h2>1. Information We Collect</h2>
-      <p>The information we collect depends on how you use Peppin.</p>
-      <h3>A. Account and Contact Information</h3>
-      <p>We may collect information such as:</p>
-      <ul><li>name</li><li>email address</li><li>phone number</li><li>account identifier</li><li>authentication information</li><li>profile preferences</li><li>timezone</li><li>notification preferences</li></ul>
-      <h3>B. Health and Wellness Information</h3>
-      <p>Peppin is designed to help you track and understand your health and wellness habits. Depending on the features you use, you may provide information relating to:</p>
-      <ul><li>food and meals</li><li>calories</li><li>protein</li><li>fiber</li><li>carbohydrates</li><li>fat</li><li>hydration</li><li>weight</li><li>exercise</li><li>workouts</li><li>steps</li><li>sleep</li><li>mood</li><li>energy</li><li>symptoms</li><li>hunger</li><li>wellness notes</li><li>medications</li><li>medication dose</li><li>medication schedule</li><li>injection dates and sites</li><li>other health or wellness information you choose to share</li></ul>
-      <p>Some of this information may be considered sensitive personal information or consumer health data under applicable law.</p>
-    </section>
+  function lookup(scope, path) {
+    var parts = path.split("."), v = scope;
+    for (var i = 0; i < parts.length; i++) {
+      if (v === null || v === undefined) return undefined;
+      v = v[parts[i]];
+    }
+    return v;
+  }
 
-    <section id="information-you-send">
-      <h2>2. Information You Send to Peppin</h2>
-      <p>Peppin may process information you send through conversations with the service. This may include:</p>
-      <ul><li>text messages</li><li>photos</li><li>meal photos</li><li>voice recordings, where supported</li><li>voice transcripts</li><li>diary or journal entries</li><li>questions</li><li>corrections</li><li>feedback</li><li>other information you voluntarily provide</li></ul>
-      <div class="ex">For example, if you send <span class="msg">had eggs and toast</span> Peppin may interpret that message and create a structured food record.</div>
-      <div class="ex">If you send <span class="msg">took my shot</span> Peppin may create a medication tracking record based on the information available to the service.</div>
-    </section>
+  // {{ x }} -> value. Literal true/false appear only in the design tool's hint- attributes,
+  // which are stripped before this ever runs, but they are cheap to support.
+  function evalExpr(scope, expr) {
+    expr = expr.trim();
+    if (expr === "true") return true;
+    if (expr === "false") return false;
+    return lookup(scope, expr);
+  }
 
-    <section id="photos-and-images">
-      <h2>3. Photos and Images</h2>
-      <p>If you use photo-based features, we may process images you upload in order to provide features such as:</p>
-      <ul><li>meal recognition</li><li>nutrition estimation</li><li>food logging</li><li>progress tracking</li><li>other image-based functionality</li></ul>
-      <p>Peppin may use artificial intelligence systems to interpret images.</p>
-      <p>Nutrition or other information inferred from images may be approximate.</p>
-    </section>
+  var HOLE = /\{\{([^}]+)\}\}/;
+  var HOLE_G = /\{\{([^}]+)\}\}/g;
 
-    <section id="voice-information">
-      <h2>4. Voice Information</h2>
-      <p>Where voice features are available, we may process:</p>
-      <ul><li>audio recordings</li><li>speech-to-text transcripts</li><li>commands or information contained in your recording</li></ul>
-      <p>For example, you may be able to describe a meal by voice and have Peppin convert that description into a nutrition record.</p>
-      <p>We may retain the transcript and, where necessary to provide the feature, the original audio according to our retention practices.</p>
-    </section>
+  function interpolate(scope, str) {
+    // A lone hole returns the raw value so functions and numbers survive; mixed text stringifies.
+    var only = str.match(/^\s*\{\{([^}]+)\}\}\s*$/);
+    if (only) return evalExpr(scope, only[1]);
+    return str.replace(HOLE_G, function (_, e) {
+      var v = evalExpr(scope, e);
+      return v === undefined || v === null ? "" : String(v);
+    });
+  }
 
-    <section id="connected-services">
-      <h2>5. Information From Connected Services</h2>
-      <p>You may choose to connect Peppin with third-party services. Depending on the integrations available, these may include services such as:</p>
-      <ul><li>Apple Health</li><li>Android Health Connect</li><li>Apple Watch</li><li>Oura</li><li>WHOOP</li><li>Fitbit</li><li>Garmin</li><li>Strava</li><li>Withings</li><li>Google Calendar</li><li>nutrition databases</li><li>smart scales</li><li>other health, fitness, wearable, calendar, or wellness services</li></ul>
-      <p>When you connect a service, Peppin may receive information that you authorize the provider to share. Examples may include:</p>
-      <ul><li>steps</li><li>workouts</li><li>activity</li><li>weight</li><li>sleep</li><li>heart rate</li><li>recovery information</li><li>calendar availability</li><li>nutrition information</li></ul>
-      <p>The information we receive depends on the permissions you grant. You may be able to disconnect integrations through Peppin or the third-party service.</p>
-    </section>
+  var EVENTS = { onclick: "click", oninput: "input", onchange: "change", onsubmit: "submit" };
 
-    <section id="apple-health">
-      <h2>6. Apple Health Information</h2>
-      <p>If Peppin accesses information from Apple Health or HealthKit, we use that information only to provide health and wellness functionality requested by you and as permitted by Apple’s requirements.</p>
-      <p>We do not sell Apple Health or HealthKit data.</p>
-      <p>We do not use Apple Health or HealthKit data for targeted advertising.</p>
-    </section>
+  function walk(node, scope, mounted) {
+    var i, child;
 
-    <section id="automatically-collected">
-      <h2>7. Automatically Collected Information</h2>
-      <p>When you use our website or applications, we may automatically collect information such as:</p>
-      <ul><li>IP address</li><li>device type</li><li>browser type</li><li>operating system</li><li>application version</li><li>referring page</li><li>pages viewed</li><li>feature interactions</li><li>timestamps</li><li>crash information</li><li>diagnostic information</li><li>approximate location derived from IP address</li></ul>
-      <p>We may use cookies or similar technologies on our website for functionality, analytics, security, and performance.</p>
-    </section>
+    if (node.nodeType === 3) { // text
+      if (HOLE.test(node.nodeValue)) {
+        var out = interpolate(scope, node.nodeValue);
+        node.nodeValue = out === undefined || out === null ? "" : String(out);
+      }
+      return;
+    }
+    if (node.nodeType !== 1) return;
 
-    <section id="how-we-use-information">
-      <h2>8. How We Use Information</h2>
-      <p>We may use information to:</p>
-      <h3>Provide Peppin</h3>
-      <p>Including to:</p>
-      <ul><li>create and maintain your account</li><li>log information you provide</li><li>maintain your health and wellness dashboard</li><li>calculate nutrition totals</li><li>track habits</li><li>track medication information</li><li>generate summaries</li><li>provide reminders</li><li>maintain Peppin XP and growth</li><li>synchronize connected services</li></ul>
-      <h3>Personalize Peppin</h3>
-      <p>Peppin may remember information such as:</p>
-      <ul><li>your usual breakfast</li><li>recurring meals</li><li>your water bottle size</li><li>workout routines</li><li>sleep habits</li><li>medication schedule</li><li>common symptoms</li><li>preferences</li><li>goals</li></ul>
-      <p>This allows Peppin to reduce repetitive logging and provide more relevant responses.</p>
-      <h3>Generate Insights</h3>
-      <p>We may use your information to identify patterns within your own history. For example:</p>
-      <ul><li>changes in sleep over time</li><li>workout consistency</li><li>nutrition patterns</li><li>recurring symptoms</li><li>hydration patterns</li><li>changes around medication cycles</li></ul>
-      <p>These insights are informational and should not be treated as medical diagnoses.</p>
-      <h3>Operate AI Features</h3>
-      <p>We may process information through artificial intelligence systems to:</p>
-      <ul><li>understand natural-language messages</li><li>recognize foods</li><li>interpret images</li><li>transcribe speech</li><li>classify health events</li><li>generate summaries</li><li>answer questions</li><li>personalize responses</li></ul>
-      <p>AI-generated information may contain errors.</p>
-      <h3>Communicate With You</h3>
-      <p>We may use your information to provide:</p>
-      <ul><li>reminders</li><li>service messages</li><li>onboarding communications</li><li>account notices</li><li>support responses</li><li>product updates</li><li>other communications you request or authorize</li></ul>
-      <p>You can manage applicable communication preferences through available settings.</p>
-      <h3>Improve Peppin</h3>
-      <p>We may use information to:</p>
-      <ul><li>understand feature usage</li><li>diagnose technical issues</li><li>improve product performance</li><li>improve user experience</li><li>evaluate feature effectiveness</li><li>develop new functionality</li></ul>
-      <p>We may create aggregated, statistical, or de-identified information from the data we hold, using reasonable measures to ensure it can no longer be linked to you, and we may retain and use that information indefinitely and without restriction — including to operate, analyze, evaluate, and improve Peppin, to develop new products and features, and to produce and publish aggregate statistics and research. We will not attempt to re-identify such information except to test the effectiveness of our de-identification.</p>
-      <h3>Protect Peppin</h3>
-      <p>We may use information to:</p>
-      <ul><li>detect fraud</li><li>prevent abuse</li><li>secure accounts</li><li>enforce our Terms</li><li>investigate security incidents</li><li>comply with legal obligations</li></ul>
-    </section>
+    var tag = node.tagName.toLowerCase();
 
-    <section id="how-we-share-information">
-      <h2>9. How We Share Information</h2>
-      <p>We may share personal information with service providers that help us operate Peppin. These may include providers of:</p>
-      <ul><li>cloud hosting</li><li>databases</li><li>authentication</li><li>artificial intelligence</li><li>analytics</li><li>messaging</li><li>email</li><li>customer support</li><li>security</li><li>error monitoring</li><li>payment processing, if applicable</li></ul>
-      <p>These providers process information on our behalf or according to their applicable agreements and privacy obligations.</p>
-    </section>
+    if (tag === "sc-if") {
+      var keep = !!interpolate(scope, node.getAttribute("value") || "");
+      var frag = document.createDocumentFragment();
+      if (keep) {
+        while (node.firstChild) frag.appendChild(node.firstChild);
+        var kids = [].slice.call(frag.childNodes);
+        node.parentNode.replaceChild(frag, node);
+        for (i = 0; i < kids.length; i++) walk(kids[i], scope, mounted);
+      } else {
+        node.parentNode.removeChild(node);
+      }
+      return;
+    }
 
-    <section id="ai-service-providers">
-      <h2>10. AI Service Providers</h2>
-      <p>Certain Peppin features may rely on third-party artificial intelligence infrastructure.</p>
-      <p>Information you submit may be sent to AI service providers when necessary to:</p>
-      <ul><li>interpret a message</li><li>analyze a meal photo</li><li>transcribe audio</li><li>produce a response</li><li>structure health information</li></ul>
-      <p>We seek to limit information shared to what is reasonably necessary to provide the relevant functionality.</p>
-    </section>
+    if (tag === "sc-for") {
+      var list = interpolate(scope, node.getAttribute("list") || "") || [];
+      var alias = node.getAttribute("as") || "item";
+      var outFrag = document.createDocumentFragment();
+      var made = [];
+      for (i = 0; i < list.length; i++) {
+        var inner = Object.create(scope);
+        inner[alias] = list[i];
+        inner[alias + "Index"] = i;
+        for (var c = 0; c < node.childNodes.length; c++) {
+          var copy = node.childNodes[c].cloneNode(true);
+          outFrag.appendChild(copy);
+          made.push([copy, inner]);
+        }
+      }
+      node.parentNode.replaceChild(outFrag, node);
+      for (i = 0; i < made.length; i++) walk(made[i][0], made[i][1], mounted);
+      return;
+    }
 
-    <section id="third-party-integrations">
-      <h2>11. Third-Party Integrations</h2>
-      <p>If you connect Peppin to another service, information may flow between Peppin and that provider according to your authorization.</p>
-      <p>Third-party services have their own privacy policies and terms.</p>
-      <p>Peppin is not responsible for the privacy practices of third-party services.</p>
-    </section>
+    // attributes
+    var attrs = [].slice.call(node.attributes);
+    for (i = 0; i < attrs.length; i++) {
+      var name = attrs[i].name, val = attrs[i].value;
+      var lower = name.toLowerCase();
 
-    <section id="business-transfers">
-      <h2>12. Business Transfers</h2>
-      <p>Peppin may grow, restructure, raise investment, or be acquired.</p>
-      <p>If Peppin is involved in a merger, acquisition, financing, reorganization, sale of assets, or similar transaction, or in the evaluation or negotiation of one, information we hold may be reviewed by, disclosed to, or transferred to the other party and its advisers as part of that process, and may be among the assets transferred.</p>
-      <p>Where required by applicable law, we will provide notice of any such transfer and honor the choices you have made about your information.</p>
-    </section>
+      if (lower.indexOf("hint-") === 0) { node.removeAttribute(name); continue; }
 
-    <section id="legal-disclosures">
-      <h2>13. Legal and Safety Disclosures</h2>
-      <p>We may access, preserve, and disclose information where we believe in good faith that doing so is reasonably necessary to:</p>
-      <ul><li>comply with applicable law, regulation, subpoena, court order, or other legal or governmental request</li><li>enforce our Terms of Service or other applicable agreements</li><li>investigate suspected fraud, abuse, security incidents, or technical issues</li><li>protect the rights, property, or safety of Peppin, our users, or the public</li><li>establish, exercise, or defend legal claims</li></ul>
-      <p>Where we are permitted to do so and it is reasonable in the circumstances, we may notify you of a legal request for your information.</p>
-    </section>
+      if (lower === "ref") {
+        var fn = interpolate(scope, val);
+        node.removeAttribute(name);
+        if (typeof fn === "function") fn(node);
+        continue;
+      }
 
-    <section id="no-sale-of-health-data">
-      <h2>14. We Do Not Sell Your Health Data</h2>
-      <p>Peppin does not sell your health or wellness information.</p>
-      <p>We also do not use your health or wellness information to target you with third-party advertising.</p>
-      <p>If our practices materially change, we will update this Privacy Policy and provide any notice or consent required by law.</p>
-    </section>
+      // Handlers are STORED on the node, not bound with addEventListener. patch() keeps existing
+      // elements and copies this map across, so a re-render swaps the handler without ever
+      // detaching a listener — and without leaking one per render.
+      if (EVENTS[lower] && HOLE.test(val)) {
+        var handler = interpolate(scope, val);
+        node.removeAttribute(name);
+        if (typeof handler === "function") {
+          node.__dcOn = node.__dcOn || {};
+          node.__dcOn[EVENTS[lower]] = handler;
+        }
+        continue;
+      }
 
-    <section id="advertising">
-      <h2>15. Advertising</h2>
-      <p>Peppin may use ordinary website analytics or marketing measurement technologies to understand how people discover Peppin.</p>
-      <p>We do not use sensitive health information you provide to Peppin to build third-party advertising profiles.</p>
-    </section>
+      // style-hover is a design-tool affordance; carried as data and applied by bind().
+      if (lower === "style-hover") {
+        node.removeAttribute(name);
+        node.__dcHover = val;
+        continue;
+      }
 
-    <section id="data-retention">
-      <h2>16. Data Retention</h2>
-      <p>We retain information for as long as reasonably necessary to:</p>
-      <ul><li>provide Peppin</li><li>maintain your account</li><li>preserve your requested history</li><li>comply with legal obligations</li><li>resolve disputes</li><li>maintain security</li><li>enforce agreements</li></ul>
-      <p>Different types of information may have different retention periods.</p>
-      <p>If you delete information or your account, copies may persist in backups, logs, caches, and archival systems for a period, and we may retain information where we have a continuing legitimate or legal basis to do so — including to comply with legal obligations, resolve disputes, prevent fraud or abuse, enforce our agreements, or establish, exercise, or defend legal claims. We are under no obligation to store, retain, or return your information beyond the periods described in this Privacy Policy or required by law.</p>
-    </section>
+      if (HOLE.test(val)) {
+        var resolved = interpolate(scope, val);
+        if (resolved === undefined || resolved === null || resolved === false) node.removeAttribute(name);
+        else node.setAttribute(name, String(resolved));
+      }
+    }
 
-    <section id="your-choices">
-      <h2>17. Your Choices</h2>
-      <p>Depending on the functionality available, you may be able to:</p>
-      <ul><li>edit logged information</li><li>delete logged information</li><li>disconnect integrations</li><li>change notification preferences</li><li>remove uploaded images</li><li>update account information</li><li>request deletion of your account</li><li>request access to certain personal information</li></ul>
-      <p>To make a privacy request, contact: <a href="mailto:team@berkeleystrategygroup.org">team@berkeleystrategygroup.org</a></p>
-      <p>We may need to verify your identity before completing certain requests.</p>
-    </section>
+    var kids2 = [].slice.call(node.childNodes);
+    for (i = 0; i < kids2.length; i++) walk(kids2[i], scope, mounted);
+  }
 
-    <section id="state-privacy-rights">
-      <h2>18. State Privacy Rights</h2>
-      <p>Depending on where you live, applicable privacy laws may give you rights such as:</p>
-      <ul><li>requesting access to personal information</li><li>requesting deletion</li><li>requesting correction</li><li>obtaining a copy of certain information</li><li>learning about categories of information collected</li><li>learning about categories of recipients</li><li>opting out of certain forms of sale or sharing</li><li>limiting certain uses of sensitive personal information</li><li>appealing certain privacy decisions</li></ul>
-      <p>Peppin will honor applicable rights as required by law.</p>
-      <p>To submit a request: <a href="mailto:team@berkeleystrategygroup.org">team@berkeleystrategygroup.org</a></p>
-    </section>
+  function DCLogic() {}
+  DCLogic.prototype.setState = function (patch) {
+    var next = typeof patch === "function" ? patch(this.state) : patch;
+    for (var k in next) this.state[k] = next[k];
+    this._render();
+  };
+  DCLogic.prototype.componentDidMount = function () {};
+  DCLogic.prototype.componentWillUnmount = function () {};
 
-    <section id="consumer-health-data">
-      <h2>19. Consumer Health Data</h2>
-      <p>Certain U.S. states provide additional protections for consumer health data.</p>
-      <p>Where applicable, we will process consumer health data according to applicable legal requirements.</p>
-      <p>We collect and use consumer health data primarily to:</p>
-      <ul><li>provide Peppin’s requested features</li><li>maintain user-entered health history</li><li>personalize the service</li><li>synchronize authorized integrations</li><li>provide reminders and summaries</li><li>operate health and wellness functionality</li></ul>
-      <p>We do not sell consumer health data.</p>
-    </section>
+  // Attaches one real listener per element, dispatching to whatever __dcOn currently holds.
+  function bind(root) {
+    var all = root.querySelectorAll ? root.querySelectorAll("*") : [];
+    for (var i = -1; i < all.length; i++) {
+      var el = i === -1 ? root : all[i];
+      if (el.nodeType !== 1 || el.__dcBound) continue;
+      el.__dcBound = true;
+      if (el.__dcOn) {
+        for (var type in el.__dcOn) {
+          (function (node, t) {
+            node.addEventListener(t, function (ev) {
+              var h = node.__dcOn && node.__dcOn[t];
+              if (h) h(ev);
+            });
+          })(el, type);
+        }
+      }
+      if (el.__dcHover) {
+        (function (node) {
+          node.addEventListener("mouseenter", function () {
+            node.setAttribute("style", (node.__dcBase || node.getAttribute("style") || "") + ";" + node.__dcHover);
+          });
+          node.addEventListener("mouseleave", function () {
+            node.setAttribute("style", node.__dcBase || "");
+          });
+        })(el);
+      }
+    }
+  }
 
-    <section id="security">
-      <h2>20. Security</h2>
-      <p>We use reasonable administrative, technical, and organizational safeguards designed to protect personal information.</p>
-      <p>However, no electronic system is completely secure.</p>
-      <p>We cannot guarantee that unauthorized third parties will never be able to defeat our safeguards.</p>
-      <p>Users should avoid sending information to Peppin that they do not want processed by the service.</p>
-    </section>
+  // In-place reconcile. A full innerHTML swap recreated the two stacked hero <img> layers at
+  // their target opacity, so the 0.9s crossfade the handoff specifies never ran — it cut hard.
+  // Keeping nodes also preserves scroll, focus, and the decoded images.
+  function patch(oldNode, newNode) {
+    if (oldNode.nodeType !== newNode.nodeType ||
+        (oldNode.nodeType === 1 && oldNode.tagName !== newNode.tagName)) {
+      oldNode.parentNode.replaceChild(newNode, oldNode);
+      bind(newNode);
+      return;
+    }
+    if (oldNode.nodeType === 3) {
+      if (oldNode.nodeValue !== newNode.nodeValue) oldNode.nodeValue = newNode.nodeValue;
+      return;
+    }
+    if (oldNode.nodeType !== 1) return;
 
-    <section id="not-a-medical-records-system">
-      <h2>21. Peppin Is Not a Medical Records System</h2>
-      <p>Peppin is a consumer wellness and tracking product.</p>
-      <p>Unless expressly stated otherwise, Peppin is not:</p>
-      <ul><li>a healthcare provider</li><li>an insurer</li><li>a pharmacy</li><li>an emergency service</li><li>an electronic health record</li></ul>
-      <p>Providing health information to Peppin does not create a doctor-patient relationship.</p>
-      <p>Peppin should not be used as your only repository for critical medical information.</p>
-      <p><span id="hipaa"></span>Because Peppin is a consumer product rather than a healthcare provider, health plan, or healthcare clearinghouse, Peppin should not be assumed to be subject to the Health Insurance Portability and Accountability Act (“HIPAA”) merely because the service processes health-related information. If Peppin enters into arrangements under which HIPAA applies, we will handle relevant protected health information according to applicable contractual and legal obligations.</p>
-    </section>
+    // carry handlers and hover styling forward onto the node we are keeping
+    oldNode.__dcOn = newNode.__dcOn;
+    oldNode.__dcHover = newNode.__dcHover;
 
-    <section id="children">
-      <h2>22. Children</h2>
-      <p>Peppin is intended for individuals who are 18 years of age or older.</p>
-      <p>We do not knowingly collect personal information from children under 18.</p>
-      <p>If you believe a minor has provided information to Peppin, contact: <a href="mailto:team@berkeleystrategygroup.org">team@berkeleystrategygroup.org</a></p>
-    </section>
+    var i, a = [].slice.call(oldNode.attributes), b = newNode.attributes;
+    for (i = 0; i < a.length; i++) {
+      if (!newNode.hasAttribute(a[i].name)) oldNode.removeAttribute(a[i].name);
+    }
+    for (i = 0; i < b.length; i++) {
+      if (oldNode.getAttribute(b[i].name) !== b[i].value) oldNode.setAttribute(b[i].name, b[i].value);
+    }
+    oldNode.__dcBase = oldNode.getAttribute("style") || "";
+    bind(oldNode);
 
-    <section id="international-users">
-      <h2>23. International Users</h2>
-      <p>Peppin may process information in the United States and other countries where our service providers operate.</p>
-      <p>Those jurisdictions may have data protection laws different from those in your jurisdiction.</p>
-      <p>Where required, we will use appropriate safeguards for international transfers.</p>
-    </section>
+    var oc = [].slice.call(oldNode.childNodes), nc = [].slice.call(newNode.childNodes);
+    var n = Math.min(oc.length, nc.length);
+    for (i = 0; i < n; i++) patch(oc[i], nc[i]);
+    for (i = n; i < nc.length; i++) { oldNode.appendChild(nc[i]); bind(nc[i]); }
+    for (i = oc.length - 1; i >= n; i--) oldNode.removeChild(oc[i]);
+  }
 
-    <section id="changes">
-      <h2>24. Changes to This Privacy Policy</h2>
-      <p>We may update this Privacy Policy periodically.</p>
-      <p>If we make material changes, we may provide notice through:</p>
-      <ul><li>the Peppin service</li><li>our website</li><li>email</li><li>another appropriate method</li></ul>
-      <p>The date at the top indicates when this Privacy Policy was last updated.</p>
-    </section>
+  function mount(el, template, Klass, props) {
+    var inst = new Klass();
+    // The design documents declare props in data-props; renderVals() reads this.props.
+    inst.props = props || {};
+    if (!inst.state) inst.state = {};
+    var first = true;
+    inst._render = function () {
+      var frag = document.createElement("div");
+      frag.innerHTML = template;
+      walk(frag, inst.renderVals(), true);
+      if (first) {
+        el.innerHTML = "";
+        while (frag.firstChild) el.appendChild(frag.firstChild);
+        bind(el);
+        first = false;
+      } else {
+        patch(el, frag);
+        // patch() syncs attributes too; the mount point keeps its own id.
+        el.setAttribute("id", "app");
+      }
+    };
+    inst._render();
+    inst.componentDidMount();
+    return inst;
+  }
 
-    <section id="contact">
-      <h2>25. Contact Us</h2>
-      <p>Questions or requests regarding this Privacy Policy can be sent to:</p>
-      <p>Enterprise Strategy Solutions, LLC<br>Peppin<br>Phone: <a href="tel:+15108906637">(510) 890-6637</a><br>Email: <a href="mailto:team@berkeleystrategygroup.org">team@berkeleystrategygroup.org</a><br>Website: <a href="/">peppin.ai</a></p>
-    </section>
-    </article>
-  </main>
-  <aside aria-label="On this page">
-    <div class="t">On this page</div>
-    <ol><li><a href="#information-we-collect">Information We Collect</a></li><li><a href="#information-you-send">Information You Send</a></li><li><a href="#photos-and-images">Photos and Images</a></li><li><a href="#voice-information">Voice Information</a></li><li><a href="#connected-services">Connected Services</a></li><li><a href="#apple-health">Apple Health</a></li><li><a href="#how-we-use-information">How We Use Information</a></li><li><a href="#how-we-share-information">How We Share Information</a></li><li><a href="#ai-service-providers">AI Service Providers</a></li><li><a href="#no-sale-of-health-data">We Do Not Sell Health Data</a></li><li><a href="#data-retention">Data Retention</a></li><li><a href="#your-choices">Your Choices</a></li><li><a href="#state-privacy-rights">State Privacy Rights</a></li><li><a href="#consumer-health-data">Consumer Health Data</a></li><li><a href="#security">Security</a></li><li><a href="#not-a-medical-records-system">Not a Medical Records System</a></li><li><a href="#business-transfers">Business Transfers</a></li><li><a href="#legal-disclosures">Legal and Safety Disclosures</a></li><li><a href="#children">Children</a></li><li><a href="#contact">Contact Us</a></li></ol>
-  </aside>
-</div>
-
-<footer>
-  <div class="f-in">
-    <span class="copy">&copy; 2026 Enterprise Strategy Solutions, LLC</span>
-    <div class="f-links">
-      <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:team@berkeleystrategygroup.org">Contact</a>
-    </div>
-    <p class="f-note">Peppin is a wellness and tracking tool and does not provide medical diagnosis or replace advice from your healthcare professional.</p>
-  </div>
-</footer>
+  global.DCLogic = DCLogic;
+  global.dcMount = mount;
+})(window);
+</script>
 <script>
 (function(){
-  try{
-    if(window.peppinTrack) window.peppinTrack('privacy_page_view', {route:'/privacy'});
-  }catch(e){}
+"use strict";
+
+  // The CTAs. iOS wants sms:<number>&body=, Android wants ?body= — the iOS form on Android
+  // silently drops the prefilled text, which is the entire point of the link.
+  var NUMBER = "+12135398443", MESSAGE = "wait a health companion that logs and grows with me?";
+  var SMS = "sms:" + NUMBER + (/Android/i.test(navigator.userAgent) ? "?" : "&") +
+            "body=" + encodeURIComponent(MESSAGE);
+  // Substituted into the template once, before any render. Wiring it onto live nodes instead
+  // would be undone on the next render, because patch() syncs href back from the template.
+  function withSms(tpl) { return tpl.split('href="#" data-sms="1"').join('href="' + SMS + '" data-sms="1"'); }
+  function wireSms(root) {
+    root.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("[data-sms]");
+      if (a) ping("cta_text_peppin_click");
+    });
+  }
+  function ping(name) {
+    try { if (window.fbq) window.fbq("trackCustom", name, { route: location.pathname }); } catch (e) {}
+    try { if (window.peppinTrack) window.peppinTrack(name, { route: location.pathname }); } catch (e) {}
+  }
+
+var TPL = withSms(`<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#F6F4F1;-webkit-font-smoothing:antialiased}
+  a{color:#5D4BC7}a:hover{color:#4E3EB0}
+  #legal-grid{display:grid;grid-template-columns:228px minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+  #legal-toc{position:sticky;top:24px}
+  #legal-toc nav{display:flex}
+  #toc-toggle{display:none}
+  @media (max-width:900px){
+    #legal-grid{grid-template-columns:minmax(0,1fr)}
+    #legal-toc{position:static}
+    #toc-toggle{display:block}
+    #legal-toc nav[data-open="false"]{display:none}
+  }
+</style>
+</helmet>
+<div style="box-sizing:border-box;background:#F6F4F1;color:#2B2434;font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+
+  <sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}">
+  <nav style="box-sizing:border-box;border-bottom:1px solid rgba(43,36,52,0.06);background:#F6F4F1">
+    <div style="box-sizing:border-box;max-width:1140px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <a href="/" style="display:flex;align-items:center;gap:9px;min-width:0;text-decoration:none">
+        <img src="/assets/peppin/logo.webp" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;display:block;flex:none">
+        <span style="font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#2B2434">Peppin</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:18px">
+        <span style="font-size:15px;font-weight:600;color:#2B2434">Privacy</span>
+        <a href="/terms" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Terms</a>
+      </div>
+    </div>
+  </nav>
+  </sc-if>
+
+  <main style="box-sizing:border-box;max-width:1140px;margin:0 auto;padding:clamp(28px,5vw,60px) 22px clamp(40px,7vw,84px)">
+
+    <div style="box-sizing:border-box;max-width:720px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#5F5770">Legal</div>
+      <h1 style="font-size:clamp(32px,5vw,48px);font-weight:700;line-height:1.06;letter-spacing:-0.025em;margin:12px 0 0">Peppin Privacy Policy</h1>
+      <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:20px">
+        <span style="font-size:14px;font-weight:500;line-height:1.3;color:#5F5770;background:#EFEDF3;border-radius:9px;padding:8px 12px">Effective September 12, 2026</span>
+        <span style="font-size:14px;font-weight:500;line-height:1.3;color:#5F5770;background:#EFEDF3;border-radius:9px;padding:8px 12px">Last updated September 12, 2026</span>
+        <span style="font-size:14px;font-weight:500;line-height:1.3;color:#5F5770;background:#EFEDF3;border-radius:9px;padding:8px 12px">Version 1.0</span>
+      </div>
+      <p style="font-size:18px;font-weight:400;line-height:1.65;color:#3D3648;margin:22px 0 0;text-wrap:pretty">Peppin is a general-purpose habit-tracking and accountability service. This Privacy Policy explains how Enterprise Strategy Solutions LLC, doing business as Peppin (“Peppin,” “we,” “us,” or “our”), collects, uses, discloses, and protects information when you use Peppin.</p>
+      <p style="font-size:18px;font-weight:400;line-height:1.65;color:#3D3648;margin:16px 0 0;text-wrap:pretty">You choose what habits, goals, messages, photos, and other information to provide.</p>
+      <p style="font-size:18px;font-weight:600;line-height:1.6;color:#2B2434;margin:16px 0 0;text-wrap:pretty">Peppin does not require users to provide health information to use its general habit-tracking features.</p>
+    </div>
+
+    <div style="box-sizing:border-box;max-width:760px;background:#F1EEFB;border:1px solid rgba(93,75,199,0.18);border-radius:18px;padding:clamp(16px,2.2vw,22px);margin-top:clamp(22px,3vw,30px)">
+      <div style="font-size:16px;font-weight:600;line-height:1.3;color:#3F3280">Notice at collection</div>
+      <div style="font-size:17px;font-weight:400;line-height:1.6;color:#3D3648;margin-top:9px;text-wrap:pretty">Peppin processes what you send — including messages and any photos you choose to share — so it can respond, remember your habits, keep track of progress, personalize your experience, maintain security, and operate the Service. The sections below explain this in full.</div>
+    </div>
+
+    <div id="legal-grid" style="margin-top:clamp(26px,4vw,44px)">
+      <aside id="legal-toc">
+        <button type="button" id="toc-toggle" onClick="{{ toggleToc }}" style="width:100%;border:1px solid rgba(43,36,52,0.10);background:#FFFFFF;cursor:pointer;border-radius:13px;padding:13px 15px;font-family:'Instrument Sans',sans-serif;font-size:15px;font-weight:600;color:#2B2434;text-align:left">{{ tocLabel }}</button>
+        <nav ref="{{ tocListRef }}" style="flex-direction:column;gap:2px;margin-top:10px">
+          <sc-for list="{{ sections }}" as="s" hint-placeholder-count="16">
+            <a href="#{{ s.anchor }}" style="font-size:14px;font-weight:500;line-height:1.4;color:#5F5770;text-decoration:none;padding:7px 9px;border-radius:8px;display:block" style-hover="background:#EFEDF3;color:#2B2434">{{ s.n }}. {{ s.title }}</a>
+          </sc-for>
+        </nav>
+      </aside>
+
+      <div style="box-sizing:border-box;min-width:0;max-width:720px">
+        <sc-for list="{{ sections }}" as="s" hint-placeholder-count="16">
+          <section id="{{ s.anchor }}" style="box-sizing:border-box;padding-top:clamp(22px,3vw,32px);margin-top:clamp(22px,3vw,32px);border-top:1px solid rgba(43,36,52,0.11);scroll-margin-top:24px">
+            <h2 style="font-size:clamp(21px,2.4vw,27px);font-weight:600;line-height:1.2;letter-spacing:-0.015em;margin:0;text-wrap:pretty">{{ s.n }}. {{ s.title }}</h2>
+
+            <sc-for list="{{ s.blocks }}" as="b" hint-placeholder-count="3">
+              <sc-if value="{{ b.isText }}" hint-placeholder-val="{{ true }}">
+                <p style="font-size:18px;font-weight:400;line-height:1.65;color:#3D3648;margin:16px 0 0;text-wrap:pretty">{{ b.text }}</p>
+              </sc-if>
+              <sc-if value="{{ b.isStrong }}" hint-placeholder-val="{{ false }}">
+                <p style="font-size:18px;font-weight:600;line-height:1.6;color:#2B2434;margin:16px 0 0;text-wrap:pretty">{{ b.text }}</p>
+              </sc-if>
+              <sc-if value="{{ b.isCat }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#FFFFFF;border:1px solid rgba(43,36,52,0.07);border-radius:16px;padding:16px 18px;margin-top:12px">
+                  <div style="font-size:12px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:#5D4BC7">{{ b.label }}</div>
+                  <div style="font-size:17px;font-weight:600;line-height:1.35;color:#2B2434;margin-top:7px">{{ b.text }}</div>
+                  <ul style="margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:5px">
+                    <sc-for list="{{ b.items }}" as="i" hint-placeholder-count="4">
+                      <li style="font-size:16px;font-weight:400;line-height:1.55;color:#3D3648;text-wrap:pretty">{{ i.text }}</li>
+                    </sc-for>
+                  </ul>
+                </div>
+              </sc-if>
+              <sc-if value="{{ b.isList }}" hint-placeholder-val="{{ false }}">
+                <ul style="margin:14px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:7px">
+                  <sc-for list="{{ b.items }}" as="i" hint-placeholder-count="4">
+                    <li style="font-size:18px;font-weight:400;line-height:1.6;color:#3D3648;text-wrap:pretty">{{ i.text }}</li>
+                  </sc-for>
+                </ul>
+              </sc-if>
+              <sc-if value="{{ b.isSub }}" hint-placeholder-val="{{ false }}">
+                <h3 style="font-size:18px;font-weight:600;line-height:1.3;color:#2B2434;margin:24px 0 0">{{ b.text }}</h3>
+              </sc-if>
+              <sc-if value="{{ b.isNote }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#FBF0D8;border:1px solid rgba(138,106,30,0.22);border-radius:16px;padding:16px 18px;margin-top:18px">
+                  <div style="font-size:12px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:#8A6A1E">{{ b.label }}</div>
+                  <div style="font-size:16px;font-weight:400;line-height:1.6;color:#5C4710;margin-top:8px;text-wrap:pretty">{{ b.text }}</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ b.isOption }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#FFFFFF;border:1px solid rgba(43,36,52,0.09);border-left:3px solid #5D4BC7;border-radius:0 16px 16px 0;padding:16px 18px;margin-top:14px">
+                  <div style="font-size:12px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:#5D4BC7">{{ b.label }}</div>
+                  <div style="font-size:17px;font-weight:400;line-height:1.6;color:#2B2434;margin-top:9px;text-wrap:pretty">{{ b.text }}</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ b.isContact }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+                  <sc-for list="{{ b.items }}" as="i" hint-placeholder-count="3">
+                    <span style="font-size:18px;font-weight:500;line-height:1.5;color:{{ i.ink }};background:{{ i.bg }};border-radius:7px;padding:8px 12px;align-self:flex-start">{{ i.text }}</span>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </sc-for>
+          </section>
+        </sc-for>
+      </div>
+    </div>
+
+  </main>
+
+  <sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}">
+  <footer style="box-sizing:border-box;border-top:1px solid rgba(43,36,52,0.08)">
+    <div style="box-sizing:border-box;max-width:1140px;margin:0 auto;padding:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+      <div style="display:flex;align-items:center;gap:9px">
+        <img src="/assets/peppin/logo.webp" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover;display:block;flex:none">
+        <span style="font-size:15px;font-weight:600;color:#2B2434">Peppin</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+        <a href="/privacy" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Privacy</a>
+        <a href="/terms" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Terms</a>
+        <a href="mailto:team@peppin.ai" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">team@peppin.ai</a>
+        <span style="font-size:15px;font-weight:400;color:#5F5770">© 2026 Peppin</span>
+      </div>
+    </div>
+  </footer>
+  </sc-if>
+
+</div>`);
+const T = (text) => ({ kind: "text", text });
+const STRONG = (text) => ({ kind: "strong", text });
+const SUB = (text) => ({ kind: "sub", text });
+const L = (...items) => ({ kind: "list", items });
+const CAT = (label, text, ...items) => ({ kind: "cat", label, text, items });
+const NOTE = (label, text) => ({ kind: "note", label, text });
+const OPT = (label, text) => ({ kind: "option", label, text });
+const CONTACT = (...items) => ({ kind: "contact", items });
+const FILLED = (t) => !/\[/.test(t);
+
+const SECTIONS = [
+  { title: "Information We Collect", blocks: [
+    T("We organize the information we collect into the categories below."),
+    CAT("A", "Account information", "name;", "phone number;", "email address;", "authentication data."),
+    CAT("B", "Habits and goals", "selected habit;", "habit description;", "schedule;", "reminders;", "check-in times;", "completion history."),
+    CAT("C", "Conversation content", "messages;", "commands;", "replies;", "conversation context."),
+    CAT("D", "Photos and attachments", "images and files you voluntarily send to Peppin;", "timestamp and file metadata;", "verification results and signals inferred from the image."),
+    CAT("E", "Progress and reward data", "Shell balance;", "Days Together;", "virtual items;", "growth stage;", "reward history."),
+    CAT("F", "Group data", "content and participation data where group challenges exist."),
+    CAT("G", "Device and usage data", "IP address;", "browser;", "device type;", "operating system;", "logs and timestamps;", "referring pages;", "crash data;", "analytics."),
+    CAT("H", "Subscription data", "plan;", "billing status;", "payment transaction metadata."),
+    T("Payments are processed by third-party payment providers. We may receive transaction metadata such as subscription status, identifier, amount and payment status, but we do not receive full payment-card numbers."),
+  ]},
+  { title: "Information You Choose to Include", blocks: [
+    T("Because Peppin lets you describe habits and goals in your own words, you may voluntarily include information that is sensitive or relates to topics such as health, fitness, nutrition, medication routines, sleep, mental wellness, finances, relationships, or other personal matters."),
+    STRONG("Peppin does not require this information for its general habit-tracking service."),
+    T("Peppin does not require or intentionally solicit health information as part of its general habit-tracking experience, but users may voluntarily include it in content they provide."),
+    T("If you choose to provide such information, we process it as part of the content you submit and for the purposes described in this Privacy Policy."),
+
+  ]},
+  { title: "How We Use Information", blocks: [
+    T("We may use information to:"),
+    L("provide the Service;", "respond to messages;", "remember your habits;", "schedule reminders;", "provide accountability;", "track completion;", "manage rewards;", "grow and customize your Peppin;", "personalize the experience;", "operate group challenges;", "analyze photos you voluntarily submit;", "provide support;", "troubleshoot;", "maintain security;", "detect abuse and fraud;", "improve product functionality;", "analyze usage;", "comply with law;", "enforce our Terms;", "communicate with you."),
+  ]},
+  { title: "AI Processing", blocks: [
+    T("Peppin uses AI models, automated systems, image-analysis systems, and service providers to process content."),
+    T("Information you submit may be processed by providers that supply AI, infrastructure, messaging, hosting, analytics, or related functionality on Peppin's behalf."),
+    T("These providers process data according to our instructions and applicable contractual restrictions."),
+  ]},
+  { title: "Model Training and Product Improvement", blocks: [
+    STRONG("Peppin does not use private conversation content to train general-purpose AI models without your permission."),
+    T("We do review how Peppin is performing — for example, whether reminders are landing, whether check-ins are being recognized correctly, and where the Service is failing — so that we can fix problems and improve the product."),
+    T("Where applicable law requires additional consent for a particular use of your information, we will request it."),
+  ]},
+  { title: "Human Access", blocks: [
+    T("Most content processing may be automated."),
+    STRONG("In limited circumstances, authorized personnel or service providers may access information where reasonably necessary for customer support, debugging, security, abuse prevention, legal compliance, quality assurance, or protecting Peppin and its users."),
+    T("Access is limited by role and business need, and manual access to conversation content is logged with a reason."),
+  ]},
+  { title: "How We Share Information", blocks: [
+    SUB("Service providers"),
+    T("Companies that help us provide hosting, AI processing, messaging, databases, analytics, payments, support, and security."),
+    SUB("Legal and safety"),
+    T("We may disclose information where reasonably necessary to respond to lawful requests, enforce rights, investigate abuse, protect people, or protect Peppin."),
+    SUB("Corporate events"),
+    T("Information may be transferred in connection with an acquisition, merger, financing, restructuring, asset sale, or due diligence."),
+    SUB("User-directed sharing"),
+    T("We share information where you direct Peppin to share it."),
+    T("We do not otherwise disclose your information to third parties for their own independent purposes."),
+  ]},
+  { title: "Sale and Advertising", blocks: [
+    STRONG("Peppin does not sell the contents of your private conversations."),
+    T("We use analytics services to understand how the Service is used. If we ever introduce a practice that qualifies as selling or sharing personal information under applicable state law, we will update this Privacy Policy and provide the opt-out required by that law."),
+  ]},
+  { title: "Data Retention", blocks: [
+    T("We retain information for as long as reasonably necessary to provide Peppin, maintain personalization and history requested by users, protect security, comply with legal obligations, resolve disputes, and maintain legitimate business records."),
+    T("When information is no longer reasonably necessary, we may delete, aggregate, or de-identify it, subject to legal, backup, security, and technical requirements."),
+  ]},
+  { title: "Security", blocks: [
+    T("We use administrative, technical, and organizational measures designed to protect information."),
+    T("No security system is perfect, and we cannot guarantee absolute security."),
+  ]},
+  { title: "Your Rights and Choices", blocks: [
+    T("Depending on your jurisdiction, you may have rights to:"),
+    L("access your information;", "delete it;", "correct it;", "export it;", "opt out of certain processing;", "object to processing;", "restrict processing;", "withdraw consent where processing is consent-based."),
+    T("You can submit a request to:"),
+    CONTACT("team@peppin.ai"),
+    T("We may need to verify your identity before completing certain requests."),
+  ]},
+  { title: "Account Deletion", blocks: [
+    T("You can ask us to delete your account, and where technically available you can start deletion from the product's settings."),
+    T("Subject to legal and technical exceptions, deletion covers your:"),
+    L("account;", "habits;", "messages;", "photos;", "progress;", "rewards;", "AI memory;", "personalization."),
+    T("Some records may remain where we are legally permitted or required to keep them, and copies may persist briefly in backups before they expire on their normal schedule."),
+  ]},
+  { title: "Children", blocks: [
+    T("Peppin is intended for adults aged 18 and older."),
+    T("We do not knowingly collect personal information from children under 13."),
+  ]},
+  { title: "International Users", blocks: [
+    T("Information may be processed in countries other than where you live."),
+    T("Where required, we use appropriate legal mechanisms for international transfers."),
+  ]},
+  { title: "Changes to This Policy", blocks: [
+    T("We may update this Privacy Policy, and we maintain a version history."),
+    T("Material changes will receive appropriate notice where required by law."),
+  ]},
+  { title: "Contact", blocks: [
+    CONTACT("Enterprise Strategy Solutions LLC", "6005 Christie Avenue", "team@peppin.ai"),
+  ]},
+];
+
+class Component extends DCLogic {
+  state = { toc: false };
+
+  renderVals() {
+    const open = this.state.toc;
+    return {
+      toggleToc: () => this.setState((s) => ({ toc: !s.toc })),
+      tocLabel: open ? "Hide contents" : "Contents",
+      showChrome: !this.props.embedded,
+      tocListRef: (el) => { if (el) el.setAttribute("data-open", open ? "true" : "false"); },
+      sections: SECTIONS.map((s, idx) => ({
+        n: idx + 1,
+        title: s.title,
+        anchor: "s" + (idx + 1),
+        blocks: s.blocks.map((b) => ({
+          text: b.text,
+          label: b.label,
+          isText: b.kind === "text",
+          isStrong: b.kind === "strong",
+          isSub: b.kind === "sub",
+          isList: b.kind === "list",
+          isCat: b.kind === "cat",
+          isNote: b.kind === "note",
+          isOption: b.kind === "option",
+          isContact: b.kind === "contact",
+          items: (b.items || []).map((text) => ({
+            text,
+            ink: FILLED(text) ? "#2B2434" : "#8A6A1E",
+            bg: FILLED(text) ? "#EFEDF3" : "#FBF0D8",
+          })),
+        })),
+      })),
+    };
+  }
+}
+var app = document.getElementById('app');
+window.dcMount(app, TPL, Component, { embedded: false });
+wireSms(app);
 })();
 </script>
 </body>

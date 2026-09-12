@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#F6F4F1;-webkit-font-smoothing:antialiased}
+  a{color:#5D4BC7}a:hover{color:#4E3EB0}
+  #legal-grid{display:grid;grid-template-columns:228px minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+  #legal-toc{position:sticky;top:24px}
+  #legal-toc nav{display:flex}
+  #toc-toggle{display:none}
+  @media (max-width:900px){
+    #legal-grid{grid-template-columns:minmax(0,1fr)}
+    #legal-toc{position:static}
+    #toc-toggle{display:block}
+    #legal-toc nav[data-open="false"]{display:none}
+  }
+</style>
+</helmet>
+<div style="box-sizing:border-box;background:#F6F4F1;color:#2B2434;font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+
+  <sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}">
+  <nav style="box-sizing:border-box;border-bottom:1px solid rgba(43,36,52,0.06);background:#F6F4F1">
+    <div style="box-sizing:border-box;max-width:1140px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <a href="Peppin.ai - Trust &amp; Social Proof V1.dc.html" style="display:flex;align-items:center;gap:9px;min-width:0;text-decoration:none">
+        <img src="assets/peppin/logo.png" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;display:block;flex:none">
+        <span style="font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#2B2434">Peppin</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:18px">
+        <a href="Peppin Privacy Policy V2.dc.html" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Privacy</a>
+        <span style="font-size:15px;font-weight:600;color:#2B2434">Terms</span>
+      </div>
+    </div>
+  </nav>
+  </sc-if>
+
+  <main style="box-sizing:border-box;max-width:1140px;margin:0 auto;padding:clamp(28px,5vw,60px) 22px clamp(40px,7vw,84px)">
+
+    <div style="box-sizing:border-box;max-width:720px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#5F5770">Legal</div>
+      <h1 style="font-size:clamp(32px,5vw,48px);font-weight:700;line-height:1.06;letter-spacing:-0.025em;margin:12px 0 0">Peppin Terms of Service</h1>
+      <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:20px">
+        <span style="font-size:14px;font-weight:500;line-height:1.3;color:#5F5770;background:#EFEDF3;border-radius:9px;padding:8px 12px">Effective September 12, 2026</span>
+        <span style="font-size:14px;font-weight:500;line-height:1.3;color:#5F5770;background:#EFEDF3;border-radius:9px;padding:8px 12px">Last updated September 12, 2026</span>
+        <span style="font-size:14px;font-weight:500;line-height:1.3;color:#5F5770;background:#EFEDF3;border-radius:9px;padding:8px 12px">Version 1.0</span>
+      </div>
+    </div>
+
+    <div id="legal-grid" style="margin-top:clamp(26px,4vw,44px)">
+      <aside id="legal-toc">
+        <button type="button" id="toc-toggle" onClick="{{ toggleToc }}" style="width:100%;border:1px solid rgba(43,36,52,0.10);background:#FFFFFF;cursor:pointer;border-radius:13px;padding:13px 15px;font-family:'Instrument Sans',sans-serif;font-size:15px;font-weight:600;color:#2B2434;text-align:left">{{ tocLabel }}</button>
+        <nav ref="{{ tocListRef }}" style="flex-direction:column;gap:2px;margin-top:10px">
+          <sc-for list="{{ sections }}" as="s" hint-placeholder-count="24">
+            <a href="#{{ s.anchor }}" style="font-size:14px;font-weight:500;line-height:1.4;color:#5F5770;text-decoration:none;padding:7px 9px;border-radius:8px;display:block" style-hover="background:#EFEDF3;color:#2B2434">{{ s.n }}. {{ s.title }}</a>
+          </sc-for>
+        </nav>
+      </aside>
+
+      <div style="box-sizing:border-box;min-width:0;max-width:720px">
+        <p style="font-size:18px;font-weight:400;line-height:1.65;color:#3D3648;margin:0;text-wrap:pretty">These Terms of Service (“Terms”) govern your access to and use of Peppin, including our website, messaging experience, applications, software, virtual companion features, habit tracking features, and related services (collectively, the “Service”).</p>
+        <p style="font-size:18px;font-weight:400;line-height:1.65;color:#3D3648;margin:16px 0 0;text-wrap:pretty">The Service is operated by Enterprise Strategy Solutions LLC (“Peppin,” “we,” “us,” or “our”).</p>
+        <p style="font-size:18px;font-weight:400;line-height:1.65;color:#3D3648;margin:16px 0 0;text-wrap:pretty">By accessing or using Peppin, you agree to these Terms and acknowledge our Privacy Policy. If you do not agree, do not use the Service.</p>
+
+        <sc-for list="{{ sections }}" as="s" hint-placeholder-count="24">
+          <section id="{{ s.anchor }}" style="box-sizing:border-box;padding-top:clamp(26px,3.4vw,38px);margin-top:clamp(26px,3.4vw,38px);border-top:1px solid rgba(43,36,52,0.11);scroll-margin-top:24px">
+            <h2 style="font-size:clamp(21px,2.4vw,27px);font-weight:600;line-height:1.2;letter-spacing:-0.015em;margin:0;text-wrap:pretty">{{ s.n }}. {{ s.title }}</h2>
+
+            <sc-for list="{{ s.blocks }}" as="b" hint-placeholder-count="3">
+              <sc-if value="{{ b.isText }}" hint-placeholder-val="{{ true }}">
+                <p style="font-size:18px;font-weight:400;line-height:1.65;color:#3D3648;margin:16px 0 0;text-wrap:pretty">{{ b.text }}</p>
+              </sc-if>
+              <sc-if value="{{ b.isSub }}" hint-placeholder-val="{{ false }}">
+                <h3 style="font-size:18px;font-weight:600;line-height:1.3;color:#2B2434;margin:24px 0 0">{{ b.text }}</h3>
+              </sc-if>
+              <sc-if value="{{ b.isList }}" hint-placeholder-val="{{ false }}">
+                <ul style="margin:14px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:7px">
+                  <sc-for list="{{ b.items }}" as="i" hint-placeholder-count="4">
+                    <li style="font-size:18px;font-weight:400;line-height:1.6;color:#3D3648;text-wrap:pretty">{{ i.text }}</li>
+                  </sc-for>
+                </ul>
+              </sc-if>
+              <sc-if value="{{ b.isCaps }}" hint-placeholder-val="{{ false }}">
+                <p style="font-size:16px;font-weight:500;line-height:1.6;color:#3D3648;margin:16px 0 0;letter-spacing:0.01em;text-wrap:pretty">{{ b.text }}</p>
+              </sc-if>
+              <sc-if value="{{ b.isNote }}" hint-placeholder-val="{{ false }}">
+                <div style="background:#FBF0D8;border:1px solid rgba(138,106,30,0.22);border-radius:16px;padding:16px 18px;margin-top:18px">
+                  <div style="font-size:12px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:#8A6A1E">{{ b.label }}</div>
+                  <div style="font-size:16px;font-weight:400;line-height:1.6;color:#5C4710;margin-top:8px;text-wrap:pretty">{{ b.text }}</div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ b.isContact }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+                  <sc-for list="{{ b.items }}" as="i" hint-placeholder-count="3">
+                    <span style="font-size:18px;font-weight:500;line-height:1.5;color:{{ i.ink }};background:{{ i.bg }};border-radius:7px;padding:8px 12px;align-self:flex-start">{{ i.text }}</span>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </sc-for>
+          </section>
+        </sc-for>
+      </div>
+    </div>
+
+  </main>
+
+  <sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}">
+  <footer style="box-sizing:border-box;border-top:1px solid rgba(43,36,52,0.08)">
+    <div style="box-sizing:border-box;max-width:1140px;margin:0 auto;padding:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+      <div style="display:flex;align-items:center;gap:9px">
+        <img src="assets/peppin/logo.png" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover;display:block;flex:none">
+        <span style="font-size:15px;font-weight:600;color:#2B2434">Peppin</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+        <a href="Peppin Privacy Policy V2.dc.html" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Privacy</a>
+        <a href="Peppin Terms of Service V2.dc.html" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Terms</a>
+        <a href="mailto:team@peppin.ai" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">team@peppin.ai</a>
+        <span style="font-size:15px;font-weight:400;color:#5F5770">© 2026 Peppin</span>
+      </div>
+    </div>
+  </footer>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;embedded&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
+const T = (text) => ({ kind: "text", text });
+const SUB = (text) => ({ kind: "sub", text });
+const L = (...items) => ({ kind: "list", items });
+const CAPS = (text) => ({ kind: "caps", text });
+const NOTE = (label, text) => ({ kind: "note", label, text });
+const CONTACT = (...items) => ({ kind: "contact", items });
+const FILLED = (t) => !/\[/.test(t);
+
+const SECTIONS = [
+  { title: "Eligibility", blocks: [
+    T("You must be at least 18 years old to use Peppin unless we expressly make a version of the Service available to younger users."),
+    T("You represent that you have the legal capacity to enter into these Terms."),
+  ]},
+  { title: "What Peppin Is", blocks: [
+    T("Peppin is a general-purpose habit-tracking and accountability companion designed to help users create habits, receive reminders and check-ins, track progress, and interact with a virtual companion."),
+    T("Habits may relate to things such as exercise, studying, reading, cleaning, hobbies, routines, productivity, hydration, sleep schedules, self-care, or other user-selected activities."),
+    T("Features may include:"),
+    L("habits and goals;", "reminders;", "check-ins;", "messages;", "progress tracking;", "AI-generated responses;", "Shells;", "Days Together;", "virtual clothing;", "virtual items;", "companion growth;", "optional photo check-ins;", "group challenges;", "experimental features."),
+    T("Features may change, be added, removed, limited, or discontinued at any time."),
+  ]},
+  { title: "No Guaranteed Results", blocks: [
+    T("Peppin does not guarantee that you will establish, maintain, or complete any habit, goal, routine, streak, or desired outcome."),
+    T("Habit recommendations, reminders, and other features are tools only. You remain responsible for your own choices and actions."),
+  ]},
+  { title: "Not Professional Advice", blocks: [
+    T("Peppin is not a provider of medical, legal, financial, psychological, or other professional advice."),
+    T("If you choose to use Peppin for a habit related to health or another professional domain, Peppin should not be treated as a substitute for qualified professional advice."),
+  ]},
+  { title: "AI Features", blocks: [
+    T("Peppin uses artificial intelligence and automated systems."),
+    T("AI may:"),
+    L("misunderstand you;", "misunderstand photos;", "generate inaccurate responses;", "misinterpret habits;", "miss relevant context;", "produce incomplete information."),
+    T("AI-generated responses may contain errors and should not be treated as guaranteed facts."),
+    T("You are responsible for evaluating information provided through the Service before acting on it, and we are not responsible for decisions made solely on the basis of AI output."),
+  ]},
+  { title: "Your Content", blocks: [
+    T("“User Content” includes messages, habits, goals, photos, videos, attachments, feedback, usernames, prompts, check-ins, group messages submitted to Peppin, and other content you provide."),
+    T("You retain ownership of your User Content."),
+    T("You grant Peppin a worldwide, non-exclusive, royalty-free, transferable and sublicensable license to host, store, reproduce, process, transmit, analyze, format, and display User Content as reasonably necessary to:"),
+    L("operate and provide the Service;", "display content back to you when you request it;", "personalize your experience;", "troubleshoot errors;", "maintain and secure the Service;", "prevent fraud, abuse, or misuse;", "improve product functionality;", "comply with law; and", "enforce these Terms."),
+    T("This license is limited to these legitimate product purposes and lasts for as long as reasonably necessary to carry them out, subject to applicable law and our Privacy Policy."),
+  ]},
+  { title: "Content Processing and Human Access", blocks: [
+    T("To provide and maintain the Service, Peppin processes content you send to it. Most processing may be automated. In limited circumstances, authorized personnel or service providers may access content when reasonably necessary for support, debugging, security, abuse prevention, legal compliance, quality assurance, or protecting the Service and its users."),
+    T("Access is restricted based on business need."),
+  ]},
+  { title: "Photos and Check-In Verification", blocks: [
+    T("Some accountability features let you send photos. Where you do, Peppin may analyze the image content, its timestamp, file metadata, and AI verification signals to help determine whether an activity occurred."),
+    T("Habit verification is imperfect and may incorrectly accept or reject a check-in."),
+    T("Peppin may:"),
+    L("request a retry;", "correct rewards;", "reverse rewards caused by abuse or bugs;", "modify or discontinue verification rules and methods."),
+    T("Verification is informational and recreational. We are not obligated to investigate whether a user actually completed a habit."),
+  ]},
+  { title: "Virtual Items and Shells", blocks: [
+    T("Peppin may offer virtual items and rewards such as Shells, clothing, virtual food, accessories, environments, streak freezes, bonuses, companion growth, and other digital items."),
+    T("Unless we expressly state otherwise, virtual items:"),
+    L("have no monetary value;", "are not currency;", "are not property;", "cannot be redeemed for money;", "cannot be transferred unless Peppin allows it;", "may be modified, rebalanced, removed, or become unavailable."),
+    T("Peppin may correct balances affected by bugs, fraud, exploitation, duplicate rewards, or technical errors."),
+    T("We may modify or discontinue virtual economies at any time, subject to applicable law."),
+  ]},
+  { title: "Acceptable Use", blocks: [
+    T("You may not:"),
+    L("use Peppin unlawfully;", "harass, threaten, or harm others;", "commit fraud;", "manipulate rewards or exploit verification;", "use automated systems to abuse, scrape, or overload the Service;", "reverse engineer the Service;", "attempt security attacks or unauthorized system access;", "impersonate another person;", "upload content you do not have the rights to provide;", "interfere with other users."),
+    T("We may investigate, restrict, suspend, or terminate accounts in connection with suspected violations."),
+  ]},
+  { title: "Reminders and Messages", blocks: [
+    T("You authorize Peppin to send messages necessary to provide the features you request, including habit reminders, accountability check-ins, service messages, progress notices, group challenge messages, and account notices."),
+    T("Message and data rates may apply."),
+    T("You can change or disable eligible reminders through available settings or commands."),
+    T("Marketing messages are handled separately and as required by applicable law."),
+  ]},
+  { title: "Subscriptions and Payment", blocks: [
+    T("Certain features may require payment. Before you purchase, we will clearly disclose the applicable:"),
+    L("price;", "renewal cadence;", "trial period;", "date paid billing begins;", "automatic renewal terms; and", "cancellation process."),
+    T("Subscriptions renew until canceled where stated at purchase."),
+    T("You can cancel through the same general method you used to subscribe, and cancelling stops future charges. We will show the price, billing cadence, trial length and renewal terms at checkout before you are charged."),
+  ]},
+  { title: "Beta and Experimental Features", blocks: [
+    T("Peppin is an early-stage product and may offer beta, preview, experimental, or early-access features."),
+    T("Such features may:"),
+    L("change substantially;", "contain bugs;", "fail;", "lose state or data;", "be discontinued;", "behave unexpectedly."),
+    T("You use beta and experimental features at your own risk."),
+  ]},
+  { title: "Intellectual Property", blocks: [
+    T("Except for User Content, Peppin and its licensors own the Service, including the:"),
+    L("Peppin mascot and character design;", "art and virtual item designs;", "wordmark and branding;", "website and interfaces;", "software and code;", "game mechanics to the extent protectable;", "original copy; and", "other proprietary systems."),
+    T("These Terms do not grant you ownership of Peppin intellectual property or of any virtual item."),
+  ]},
+  { title: "Feedback", blocks: [
+    T("You may submit feature ideas, feedback, suggestions, or bug reports."),
+    T("If you do, you grant Peppin the unrestricted right to use them without payment, attribution, or any other obligation to you."),
+  ]},
+  { title: "Suspension and Termination", blocks: [
+    T("We may suspend, restrict, or terminate access when reasonably necessary, including for:"),
+    L("violations of these Terms;", "fraud;", "security concerns;", "abuse;", "legal requirements;", "risk to users or to Peppin;", "discontinuation of the product."),
+    T("You may stop using Peppin at any time."),
+    T("Provisions that by their nature should survive termination will survive."),
+  ]},
+  { title: "Disclaimers", blocks: [
+    CAPS("TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE SERVICE IS PROVIDED “AS IS” AND “AS AVAILABLE.”"),
+    CAPS("PEPPIN DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF:"),
+    L("MERCHANTABILITY;", "FITNESS FOR A PARTICULAR PURPOSE;", "NON-INFRINGEMENT;", "ACCURACY;", "AVAILABILITY; AND", "RELIABILITY."),
+    T("We do not warrant uninterrupted or error-free operation."),
+  ]},
+  { title: "Limitation of Liability", blocks: [
+    CAPS("TO THE MAXIMUM EXTENT PERMITTED BY LAW, PEPPIN AND ITS AFFILIATES, OFFICERS, EMPLOYEES, CONTRACTORS, LICENSORS, AND SERVICE PROVIDERS WILL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR LOSS OF PROFITS, DATA, GOODWILL, OR BUSINESS OPPORTUNITY."),
+    CAPS("TO THE MAXIMUM EXTENT PERMITTED BY LAW, PEPPIN'S TOTAL LIABILITY FOR CLAIMS ARISING FROM THE SERVICE WILL NOT EXCEED THE GREATER OF: (A) $100; OR (B) THE AMOUNT YOU PAID PEPPIN DURING THE 12 MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM."),
+    T("Some jurisdictions do not allow certain limitations, so these limitations apply only to the extent legally permitted."),
+  ]},
+  { title: "Indemnification", blocks: [
+    T("To the extent permitted by law, you agree to indemnify and hold harmless Peppin and its affiliates, officers, employees, and agents from claims arising from:"),
+    L("your unlawful use of the Service;", "your User Content;", "your violation of these Terms; or", "your infringement of third-party rights."),
+  ]},
+  { title: "Changes to the Service", blocks: [
+    T("We may modify, suspend, or discontinue features or portions of Peppin."),
+    T("We do not guarantee that any feature, reward, virtual item, integration, or interface will remain permanently available."),
+  ]},
+  { title: "Changes to These Terms", blocks: [
+    T("We may update these Terms, and we maintain a version history."),
+    T("When legally required, we will provide appropriate notice before material changes take effect, and where a material change requires renewed consent we will ask for it."),
+    T("Continued use after an effective update constitutes acceptance to the extent permitted by law."),
+  ]},
+  { title: "Disputes", blocks: [
+    T("If you have a concern about Peppin, please contact us first at team@peppin.ai. Most issues can be resolved quickly and informally, and we ask that you give us 30 days to try before starting a formal proceeding."),
+    T("If we cannot resolve a dispute informally, it will be brought in the courts located in [GOVERNING LAW STATE], and you and Peppin each agree to the exclusive jurisdiction of those courts."),
+    T("Nothing in this section prevents either of us from bringing a qualifying claim in small-claims court, or from seeking injunctive relief where available."),
+  ]},
+  { title: "Governing Law", blocks: [
+    T("These Terms are governed by the laws of [GOVERNING LAW STATE], without regard to conflict-of-law rules, except where applicable law requires otherwise."),
+  ]},
+  { title: "Contact", blocks: [
+    CONTACT("Enterprise Strategy Solutions LLC", "6005 Christie Avenue", "team@peppin.ai"),
+  ]},
+];
+
+class Component extends DCLogic {
+  state = { toc: false };
+
+  renderVals() {
+    const open = this.state.toc;
+    return {
+      toggleToc: () => this.setState((s) => ({ toc: !s.toc })),
+      tocLabel: open ? "Hide contents" : "Contents",
+      showChrome: !this.props.embedded,
+      tocListRef: (el) => { if (el) el.setAttribute("data-open", open ? "true" : "false"); },
+      sections: SECTIONS.map((s, idx) => ({
+        n: idx + 1,
+        title: s.title,
+        anchor: "s" + (idx + 1),
+        blocks: s.blocks.map((b) => ({
+          text: b.text,
+          label: b.label,
+          isText: b.kind === "text",
+          isSub: b.kind === "sub",
+          isList: b.kind === "list",
+          isCaps: b.kind === "caps",
+          isNote: b.kind === "note",
+          isContact: b.kind === "contact",
+          items: (b.items || []).map((text) => ({
+            text,
+            ink: FILLED(text) ? "#2B2434" : "#8A6A1E",
+            bg: FILLED(text) ? "#EFEDF3" : "#FBF0D8",
+          })),
+        })),
+      })),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

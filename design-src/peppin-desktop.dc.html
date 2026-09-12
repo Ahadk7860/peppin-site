@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#F6F4F1;font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:#5D4BC7;text-decoration:none}a:hover{color:#4E3EB0}
+  @keyframes pp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes pp-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  #loop-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media (max-width:1060px){#loop-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:540px){#loop-steps{grid-template-columns:minmax(0,1fr)}}
+  #nav-links{display:flex;align-items:center;gap:clamp(12px,2.4vw,26px);min-width:0;flex-wrap:wrap;justify-content:flex-end}
+  @media (max-width:760px){#nav-links .nav-anchor{display:none}}
+</style>
+</helmet>
+<div style="background:#F6F4F1;color:#2B2434;font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+
+  <nav style="position:sticky;top:0;z-index:20;background:rgba(246,244,241,0.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(43,36,52,0.05)">
+    <div style="max-width:1140px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <a href="#top" onClick="{{ goHome }}" style="display:flex;align-items:center;gap:9px;min-width:0">
+        <img src="assets/peppin/logo.png" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;display:block;flex:none">
+        <span style="font:700 21px/1 'Instrument Sans',sans-serif;letter-spacing:-0.02em;color:#2B2434">Peppin</span>
+      </a>
+      <div id="nav-links">
+        <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+          <a href="#science" class="nav-anchor" style="font:600 16px/1 'Instrument Sans',sans-serif;color:#5F5770;white-space:nowrap" style-hover="color:#2B2434">The science</a>
+        </sc-if>
+        <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+          <a href="#loop" class="nav-anchor" style="font:600 16px/1 'Instrument Sans',sans-serif;color:#5F5770;white-space:nowrap" style-hover="color:#2B2434">How it works</a>
+        </sc-if>
+        <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+          <a href="#world" class="nav-anchor" style="font:600 16px/1 'Instrument Sans',sans-serif;color:#5F5770" style-hover="color:#2B2434">Peppin</a>
+        </sc-if>
+        <sc-if value="{{ isLegal }}" hint-placeholder-val="{{ false }}">
+          <button type="button" onClick="{{ goHome }}" style="border:0;background:transparent;cursor:pointer;font:600 16px/1 'Instrument Sans',sans-serif;font-family:'Instrument Sans',sans-serif;color:#5F5770;white-space:nowrap;padding:0" style-hover="color:#2B2434">← Back to site</button>
+        </sc-if>
+        <a href="#pick" style="font:700 16px/1 'Instrument Sans',sans-serif;color:#fff;background:#5D4BC7;padding:12px 18px;border-radius:13px;white-space:nowrap;box-shadow:0 6px 16px rgba(93,75,199,0.24)" style-hover="background:#4E3EB0;color:#fff">Meet Peppin</a>
+      </div>
+    </div>
+  </nav>
+
+  
+
+  <sc-if value="{{ isTerms }}" hint-placeholder-val="{{ false }}">
+    <dc-import name="Peppin Terms of Service V2" embedded="{{ true }}" hint-size="100%,1400px"></dc-import>
+  </sc-if>
+
+  <sc-if value="{{ isPrivacy }}" hint-placeholder-val="{{ false }}">
+    <dc-import name="Peppin Privacy Policy V2" embedded="{{ true }}" hint-size="100%,1400px"></dc-import>
+  </sc-if>
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <header id="top" style="max-width:1140px;margin:0 auto;padding:clamp(30px,5vw,66px) 22px clamp(44px,8vw,104px)">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:clamp(28px,4vw,64px);align-items:center">
+      <div>
+        <h1 style="font:700 clamp(40px,6.6vw,66px)/1.03 'Instrument Sans',sans-serif;letter-spacing:-0.038em;margin:0;text-wrap:pretty">A habit tracker you actually care about coming back to.</h1>
+        <p style="font:400 clamp(18px,2.2vw,22px)/1.5 'Instrument Sans',sans-serif;color:#5F5770;margin:20px 0 0;max-width:470px;text-wrap:pretty">Most habit trackers give you a checkbox. A checkbox doesn't remember, doesn't notice, and doesn't give you a reason to come back tomorrow.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:30px">
+          <a href="#pick" style="font:700 18px/1 'Instrument Sans',sans-serif;color:#fff;background:#5D4BC7;padding:18px 28px;border-radius:16px;box-shadow:0 8px 22px rgba(93,75,199,0.26)" style-hover="background:#4E3EB0;color:#fff">Meet Peppin →</a>
+          <span style="font:600 16px/1.4 'Instrument Sans',sans-serif;color:#6E667A">One habit is enough.</span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px">
+          <span style="display:flex;align-items:center;flex:none;padding-left:6px">
+            <sc-for list="{{ avatars }}" as="a" hint-placeholder-count="4">
+              <span style="width:32px;height:32px;border-radius:16px;border:2px solid #F6F4F1;background:#EDE9FC;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-left:-6px">
+                <img ref="{{ a.artRef }}" alt="" style="width:100%;height:100%;object-fit:contain;display:block">
+              </span>
+            </sc-for>
+          </span>
+          <span style="font:600 15px/1 'Instrument Sans',sans-serif;color:#6E667A;white-space:nowrap">Loved by 1,000+ habit-builders</span>
+          <span style="font:400 14px/1 'Instrument Sans',sans-serif;letter-spacing:0.1em;color:#5D4BC7">★★★★★</span>
+        </div>
+      </div>
+
+      <div style="position:relative;padding:clamp(12px,2vw,22px) clamp(20px,3vw,34px)">
+        <div style="position:relative;border-radius:30px;overflow:hidden;aspect-ratio:1/1;background:#EDE9FC;box-shadow:0 2px 4px rgba(43,36,52,0.05), 0 26px 60px rgba(43,36,52,0.12);display:flex;align-items:flex-end;justify-content:center">
+          <img ref="{{ heroBgRef }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .9s ease">
+          <img ref="{{ heroFitARef }}" alt="Peppin" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;padding:10% 16% 0;box-sizing:border-box;filter:drop-shadow(0 16px 22px rgba(43,36,52,0.26));transition:opacity .9s ease;opacity:{{ heroOpacityA }}">
+          <img ref="{{ heroFitBRef }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;padding:10% 16% 0;box-sizing:border-box;filter:drop-shadow(0 16px 22px rgba(43,36,52,0.26));transition:opacity .9s ease;opacity:{{ heroOpacityB }}">
+        </div>
+
+        <div style="position:absolute;top:clamp(28px,5vw,54px);left:0;background:#FFFFFF;border-radius:16px;padding:12px 16px;box-shadow:0 2px 4px rgba(43,36,52,0.06), 0 14px 30px rgba(43,36,52,0.12);display:flex;align-items:center;gap:10px;animation:pp-drift 6s ease-in-out infinite">
+          <span style="width:24px;height:24px;flex:none;border-radius:12px;background:#5D4BC7;color:#fff;display:flex;align-items:center;justify-content:center;font:700 13px/1 'Instrument Sans',sans-serif">✓</span>
+          <span style="font:700 16px/1.3 'Instrument Sans',sans-serif;color:#2B2434;white-space:nowrap">gym</span>
+          <span style="font:700 16px/1.3 'Instrument Sans',sans-serif;color:#5D4BC7;white-space:nowrap">+14 🐚</span>
+        </div>
+
+        <div style="position:absolute;bottom:clamp(26px,5vw,52px);right:0;background:#FFFFFF;border-radius:16px;padding:12px 16px;box-shadow:0 2px 4px rgba(43,36,52,0.06), 0 14px 30px rgba(43,36,52,0.12);animation:pp-drift 6s ease-in-out infinite 1.4s">
+          <div style="font:600 14px/1.3 'Instrument Sans',sans-serif;color:#6E667A;white-space:nowrap">days together</div>
+          <div style="font:700 24px/1 'Instrument Sans',sans-serif;color:#2B2434;margin-top:3px;font-variant-numeric:tabular-nums">{{ heroDays }}</div>
+        </div>
+      </div>
+    </div>
+  </header><section id="science" style="background:#EDEBE6;border-top:1px solid rgba(43,36,52,0.05);border-bottom:1px solid rgba(43,36,52,0.05)">
+    <div style="max-width:1140px;margin:0 auto;padding:clamp(48px,8vw,104px) 22px">
+      <h2 style="font:700 clamp(30px,4.6vw,48px)/1.08 'Instrument Sans',sans-serif;letter-spacing:-0.035em;margin:0;max-width:700px;text-wrap:pretty">Built around what helps habits stick.</h2>
+
+      <div style="display:flex;flex-direction:column;margin-top:clamp(30px,4.4vw,52px)">
+        <sc-for list="{{ findings }}" as="f" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(16px,3vw,44px);padding:clamp(22px,3vw,32px) 0;border-top:1px solid rgba(43,36,52,0.12)">
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <span style="font:700 clamp(30px,3.4vw,40px)/1 'Instrument Sans',sans-serif;color:#5D4BC7;letter-spacing:-0.03em;flex:none">{{ f.num }}</span>
+              <div style="min-width:0">
+                <div style="font:700 clamp(21px,2.4vw,27px)/1.2 'Instrument Sans',sans-serif;letter-spacing:-0.02em;color:#2B2434;text-wrap:pretty">{{ f.title }}</div>
+                <div style="font:600 clamp(17px,1.8vw,19px)/1.4 'Instrument Sans',sans-serif;color:#5D4BC7;margin-top:8px;text-wrap:pretty">{{ f.example }}</div>
+              </div>
+            </div>
+            <div style="font:400 clamp(16px,1.8vw,18px)/1.55 'Instrument Sans',sans-serif;color:#5F5770;text-wrap:pretty">{{ f.plain }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:14px;margin-top:clamp(26px,3.4vw,40px);padding-top:clamp(24px,3vw,34px);border-top:2px solid #5D4BC7">
+        <span style="font:700 clamp(22px,3vw,32px)/1.25 'Instrument Sans',sans-serif;letter-spacing:-0.025em;color:#2B2434;max-width:560px;text-wrap:pretty">Peppin was designed around all three.</span>
+        <button type="button" onClick="{{ toggleScience }}" style="border:0;background:transparent;cursor:pointer;font:700 16px/1.4 'Instrument Sans',sans-serif;color:#5D4BC7;padding:0;font-family:'Instrument Sans',sans-serif">{{ scienceLabel }}</button>
+      </div>
+
+      <sc-if value="{{ scienceOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:16px;margin-top:22px;background:#F6F4F1;border:1px solid rgba(43,36,52,0.08);border-radius:20px;padding:clamp(18px,2.4vw,26px)">
+          <sc-for list="{{ findings }}" as="f" hint-placeholder-count="3">
+            <div style="border-top:1px solid rgba(43,36,52,0.10);padding-top:14px">
+              <div style="font:700 14px/1.3 'Instrument Sans',sans-serif;letter-spacing:0.05em;text-transform:uppercase;color:#5D4BC7">{{ f.short }}</div>
+              <div style="font:400 16px/1.6 'Instrument Sans',sans-serif;color:#5F5770;margin-top:8px;max-width:640px;text-wrap:pretty">{{ f.evidence }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <section id="loop" style="max-width:1140px;margin:0 auto;padding:clamp(48px,8vw,104px) 22px">
+    <h2 style="font:700 clamp(30px,4.6vw,48px)/1.08 'Instrument Sans',sans-serif;letter-spacing:-0.035em;margin:0;max-width:620px;text-wrap:pretty">The science is simple. <br>Peppin puts it into practice.</h2>
+
+    <div id="loop-steps" style="gap:clamp(14px,2vw,20px);margin-top:clamp(28px,4vw,48px);align-items:stretch">
+      <div style="background:#FFFFFF;border:1px solid rgba(43,36,52,0.06);border-radius:24px;padding:22px;box-shadow:0 1px 2px rgba(43,36,52,0.04), 0 14px 30px rgba(43,36,52,0.04);display:flex;flex-direction:column">
+        <div style="font:700 13px/1 'Instrument Sans',sans-serif;letter-spacing:0.09em;text-transform:uppercase;color:#8A8395">set it</div>
+        <div style="display:flex;align-items:center;gap:11px;margin-top:18px;background:#F7F5FC;border:1px solid rgba(93,75,199,0.14);border-radius:16px;padding:15px 16px">
+          <span style="font-size:20px;line-height:1.3">🏋️</span>
+          <span style="font:700 18px/1.3 'Instrument Sans',sans-serif;color:#2B2434">gym Mon, Wed, Fri at 6</span>
+        </div>
+        <div style="font:400 16px/1.5 'Instrument Sans',sans-serif;color:#5F5770;margin-top:auto;padding-top:16px;text-wrap:pretty">A specific plan, not a vague intention.</div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid rgba(43,36,52,0.06);border-radius:24px;padding:22px;box-shadow:0 1px 2px rgba(43,36,52,0.04), 0 14px 30px rgba(43,36,52,0.04);display:flex;flex-direction:column">
+        <div style="font:700 13px/1 'Instrument Sans',sans-serif;letter-spacing:0.09em;text-transform:uppercase;color:#8A8395">Peppin checks in</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:18px">
+          <div style="align-self:flex-start;max-width:90%;background:#EFEDF3;border-radius:17px 17px 17px 6px;padding:11px 15px;font:500 16px/1.35 'Instrument Sans',sans-serif;color:#2B2434">gym tonight?</div>
+          <div style="align-self:flex-end;max-width:90%;background:#5D4BC7;color:#fff;border-radius:17px 17px 6px 17px;padding:11px 15px;font:500 16px/1.35 'Instrument Sans',sans-serif">work destroyed me</div>
+          <div style="align-self:flex-start;max-width:90%;background:#EFEDF3;border-radius:17px 17px 17px 6px;padding:11px 15px;font:500 16px/1.35 'Instrument Sans',sans-serif;color:#2B2434">got it. want to call it a rest day, or do a 10-minute version?</div>
+          <div style="align-self:flex-end;max-width:90%;background:#5D4BC7;color:#fff;border-radius:17px 17px 6px 17px;padding:11px 15px;font:500 16px/1.35 'Instrument Sans',sans-serif">10-minute version</div>
+        </div>
+        <div style="font:400 16px/1.5 'Instrument Sans',sans-serif;color:#5F5770;margin-top:auto;padding-top:16px;text-wrap:pretty">Peppin doesn't just track habits. It helps you keep them.</div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid rgba(43,36,52,0.06);border-radius:24px;padding:22px;box-shadow:0 1px 2px rgba(43,36,52,0.04), 0 14px 30px rgba(43,36,52,0.04);display:flex;flex-direction:column">
+        <div style="font:700 13px/1 'Instrument Sans',sans-serif;letter-spacing:0.09em;text-transform:uppercase;color:#8A8395">you show up</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:18px">
+          <div style="align-self:flex-end;max-width:90%;background:#5D4BC7;color:#fff;border-radius:17px 17px 6px 17px;padding:11px 15px;font:500 16px/1.35 'Instrument Sans',sans-serif">done</div>
+          <div style="align-self:flex-start;max-width:90%;background:#EFEDF3;border-radius:17px 17px 17px 6px;padding:11px 15px;font:500 16px/1.35 'Instrument Sans',sans-serif;color:#2B2434">that counts 🐧</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;margin-top:14px;background:#F1EEFB;border-radius:15px;padding:12px 15px">
+          <span style="font-size:17px;line-height:1.3">🐚</span>
+          <span style="font:700 20px/1.3 'Instrument Sans',sans-serif;color:#5D4BC7">+14</span>
+        </div>
+        <div style="font:400 16px/1.5 'Instrument Sans',sans-serif;color:#5F5770;margin-top:auto;padding-top:16px;text-wrap:pretty">The payoff lands today, not in six months.</div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid rgba(43,36,52,0.06);border-radius:24px;padding:22px;box-shadow:0 1px 2px rgba(43,36,52,0.04), 0 14px 30px rgba(43,36,52,0.04);display:flex;flex-direction:column">
+        <div style="font:700 13px/1 'Instrument Sans',sans-serif;letter-spacing:0.09em;text-transform:uppercase;color:#8A8395">Peppin grows</div>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:14px">
+          <img src="assets/peppin/stage-3/starter-scarf.png" alt="Peppin in the scarf he just earned" style="width:96px;flex:none;display:block;animation:pp-float 5s ease-in-out infinite">
+          <div style="min-width:0">
+            <div style="font:700 17px/1.3 'Instrument Sans',sans-serif;color:#2B2434">scarf unlocked</div>
+          </div>
+        </div>
+        <div style="font:400 16px/1.5 'Instrument Sans',sans-serif;color:#5F5770;margin-top:auto;padding-top:16px;text-wrap:pretty">Your progress becomes Peppin's progress.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="world" style="background:#2B2434;color:#F6F4F1">
+    <div style="max-width:1140px;margin:0 auto;padding:clamp(48px,7vw,92px) 22px">
+      <h2 style="font:700 clamp(30px,4.6vw,46px)/1.1 'Instrument Sans',sans-serif;letter-spacing:-0.03em;margin:0;max-width:700px;color:#F6F4F1;text-wrap:pretty">The more you show up, the more Peppin becomes yours.</h2>
+      <p style="font:400 clamp(17px,2vw,20px)/1.55 'Instrument Sans',sans-serif;color:#C8C2D2;margin:14px 0 0;max-width:560px;text-wrap:pretty">A growth stage. Clothes you earned. A room that feels like home. Days together you can count.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:clamp(12px,1.8vw,18px);margin-top:clamp(28px,4vw,44px)">
+        <sc-for list="{{ ownership }}" as="card" hint-placeholder-count="4">
+          <div style="background:#372F45;border:1px solid rgba(246,244,241,0.10);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px">
+            <div style="border-radius:15px;overflow:hidden;aspect-ratio:4/3;background:#453B55;display:flex;align-items:flex-end;justify-content:center;position:relative">
+              <img ref="{{ card.bgRef }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:{{ card.bgOpacity }}">
+              <img ref="{{ card.fitRef }}" alt="{{ card.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block;padding:6% 6% 0;box-sizing:border-box;filter:drop-shadow(0 10px 14px rgba(0,0,0,0.3))">
+            </div>
+            <div style="margin-top:auto">
+              <div style="font:700 18px/1.25 'Instrument Sans',sans-serif;color:#F6F4F1">{{ card.title }}</div>
+              <div style="font:400 15px/1.45 'Instrument Sans',sans-serif;color:#B8B1C6;margin-top:4px;text-wrap:pretty">{{ card.body }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:clamp(14px,3vw,32px);margin-top:clamp(28px,4vw,44px);padding-top:clamp(24px,3vw,34px);border-top:1px solid rgba(246,244,241,0.12)">
+        <img src="assets/peppin/stage-6/sweater.png" alt="A fully grown Peppin wearing a sweater" style="width:clamp(110px,16vw,160px);display:block;animation:pp-float 5s ease-in-out infinite">
+        <div style="flex:1;min-width:240px">
+          <div style="font:700 clamp(20px,2.6vw,26px)/1.25 'Instrument Sans',sans-serif;color:#F6F4F1;text-wrap:pretty">After a few months, this isn't an avatar. It's your Peppin.</div>
+          <div style="font:400 17px/1.5 'Instrument Sans',sans-serif;color:#C8C2D2;margin-top:8px;max-width:540px;text-wrap:pretty">It holds everything you showed up for — the stage it reached, the things it's wearing, the days you spent together.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1140px;margin:0 auto;padding:clamp(48px,8vw,104px) 22px">
+    <h2 style="font:700 clamp(30px,4.6vw,48px)/1.08 'Instrument Sans',sans-serif;letter-spacing:-0.035em;margin:0;max-width:640px;text-wrap:pretty">Peppin keeps people coming back.</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:clamp(24px,3.4vw,52px);margin-top:clamp(28px,4vw,48px);align-items:start">
+      <div>
+        <div style="font:700 clamp(64px,11vw,124px)/0.9 'Instrument Sans',sans-serif;letter-spacing:-0.05em;color:#5D4BC7">72%</div>
+        <div style="font:700 clamp(19px,2.2vw,24px)/1.3 'Instrument Sans',sans-serif;color:#2B2434;margin-top:10px;max-width:360px;text-wrap:pretty">still completing their habit after 14 days.</div>
+        <div style="display:flex;align-items:baseline;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(43,36,52,0.12)">
+          <span style="font:700 clamp(32px,4vw,44px)/1 'Instrument Sans',sans-serif;letter-spacing:-0.03em;color:#8A8395">26%</span>
+          <span style="font:600 17px/1.35 'Instrument Sans',sans-serif;color:#5F5770">with a traditional habit tracker</span>
+        </div>
+        <div style="font:700 clamp(21px,2.6vw,28px)/1.25 'Instrument Sans',sans-serif;letter-spacing:-0.02em;color:#2B2434;margin-top:20px">2.8× more people still showing up.</div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid rgba(43,36,52,0.06);border-radius:26px;padding:clamp(18px,2.4vw,26px);box-shadow:0 1px 2px rgba(43,36,52,0.04), 0 18px 40px rgba(43,36,52,0.06)">
+        <div style="font:700 13px/1 'Instrument Sans',sans-serif;letter-spacing:0.09em;text-transform:uppercase;color:#8A8395">habit completion retention</div>
+        <div style="display:flex;gap:18px;margin-top:14px">
+          <div style="display:flex;align-items:center;gap:7px">
+            <span style="width:12px;height:12px;border-radius:3px;background:#5D4BC7;display:block"></span>
+            <span style="font:600 15px/1.3 'Instrument Sans',sans-serif;color:#2B2434">Peppin</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px">
+            <span style="width:12px;height:12px;border-radius:3px;background:#C6C0D0;display:block"></span>
+            <span style="font:600 15px/1.3 'Instrument Sans',sans-serif;color:#5F5770">Traditional</span>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:flex-end;gap:clamp(8px,1.6vw,16px);height:230px;margin-top:20px;padding-top:6px">
+          <sc-for list="{{ retention }}" as="d" hint-placeholder-count="5">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:9px">
+              <div style="display:flex;align-items:flex-end;gap:4px;height:100%">
+                <div style="flex:1;background:#5D4BC7;border-radius:5px 5px 0 0;height:{{ d.peppinH }};display:flex;align-items:flex-start;justify-content:center;padding-top:5px">
+                  <span style="font:700 12px/1 'Instrument Sans',sans-serif;color:#fff;font-variant-numeric:tabular-nums">{{ d.peppin }}</span>
+                </div>
+                <div style="flex:1;background:#C6C0D0;border-radius:5px 5px 0 0;height:{{ d.tradH }};display:flex;align-items:flex-start;justify-content:center;padding-top:5px">
+                  <span style="font:700 12px/1 'Instrument Sans',sans-serif;color:#4A4356;font-variant-numeric:tabular-nums">{{ d.trad }}</span>
+                </div>
+              </div>
+              <div style="font:600 13px/1.2 'Instrument Sans',sans-serif;color:#6E667A;text-align:center;white-space:nowrap">{{ d.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#EDE9FC;border-top:1px solid rgba(93,75,199,0.10);border-bottom:1px solid rgba(93,75,199,0.10)">
+    <div style="max-width:1140px;margin:0 auto;padding:clamp(48px,8vw,104px) 22px">
+      <h2 style="font:700 clamp(30px,4.6vw,48px)/1.08 'Instrument Sans',sans-serif;letter-spacing:-0.035em;margin:0;max-width:560px;text-wrap:pretty">Long-term goals have a reward problem.</h2>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(14px,2vw,20px);margin-top:clamp(28px,4vw,48px);align-items:stretch">
+        <div style="background:#F3F1EE;border:1px solid rgba(43,36,52,0.10);border-radius:24px;padding:clamp(20px,2.6vw,26px);display:flex;flex-direction:column">
+          <div style="font:700 13px/1 'Instrument Sans',sans-serif;letter-spacing:0.09em;text-transform:uppercase;color:#8A8395">without peppin</div>
+          <div style="font:700 clamp(20px,2.4vw,25px)/1.3 'Instrument Sans',sans-serif;color:#2B2434;margin-top:18px;text-wrap:pretty">Go to the gym today.</div>
+          <div style="font:400 clamp(16px,1.8vw,18px)/1.55 'Instrument Sans',sans-serif;color:#5F5770;margin-top:10px;text-wrap:pretty">The payoff you actually care about — being fitter — may be months away.</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:22px">
+            <span style="font:700 15px/1.3 'Instrument Sans',sans-serif;color:#8A8395">reward today:</span>
+            <span style="font:700 20px/1.3 'Instrument Sans',sans-serif;color:#8A8395">nothing</span>
+          </div>
+        </div>
+
+        <div style="background:#FFFFFF;border:1px solid rgba(43,36,52,0.06);border-radius:24px;padding:clamp(20px,2.6vw,26px);box-shadow:0 1px 2px rgba(43,36,52,0.04), 0 18px 40px rgba(43,36,52,0.06);display:flex;flex-direction:column">
+          <div style="font:700 13px/1 'Instrument Sans',sans-serif;letter-spacing:0.09em;text-transform:uppercase;color:#5D4BC7">with peppin</div>
+          <div style="font:700 clamp(20px,2.4vw,25px)/1.3 'Instrument Sans',sans-serif;color:#2B2434;margin-top:18px;text-wrap:pretty">Go to the gym today.</div>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:14px">
+            <img src="assets/peppin/stage-3/starter-scarf.png" alt="Peppin getting his scarf tonight" style="width:88px;flex:none;display:block;animation:pp-float 5s ease-in-out infinite">
+            <div style="min-width:0">
+              <div style="font:700 clamp(22px,2.6vw,28px)/1 'Instrument Sans',sans-serif;color:#5D4BC7">+14 🐚</div>
+              <div style="font:600 16px/1.4 'Instrument Sans',sans-serif;color:#2B2434;margin-top:7px;text-wrap:pretty">Peppin gets his scarf tonight.</div>
+            </div>
+          </div>
+          <div style="font:400 clamp(16px,1.8vw,18px)/1.55 'Instrument Sans',sans-serif;color:#5F5770;margin-top:auto;padding-top:20px;text-wrap:pretty">Immediate rewards are more closely tied to persistence than distant ones. Peppin makes progress feel like something happened today.</div>
+        </div>
+      </div>
+
+      <div style="font:700 clamp(21px,2.8vw,30px)/1.25 'Instrument Sans',sans-serif;letter-spacing:-0.025em;color:#2B2434;margin-top:clamp(26px,3.4vw,40px);max-width:640px;text-wrap:pretty">The penguin isn't decoration. The penguin is the reward system.</div>
+    </div>
+  </section>
+
+  <section style="max-width:1140px;margin:0 auto;padding:clamp(48px,8vw,104px) 22px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(24px,4vw,56px);align-items:center">
+      <div>
+        <h2 style="font:700 clamp(28px,4.2vw,42px)/1.1 'Instrument Sans',sans-serif;letter-spacing:-0.03em;margin:0;text-wrap:pretty">You don't need a perfect streak.</h2>
+        <p style="font:400 clamp(17px,2vw,20px)/1.55 'Instrument Sans',sans-serif;color:#5F5770;margin:14px 0 0;max-width:440px;text-wrap:pretty">Habit formation takes time — often a couple of months, and far longer for some people. One missed day doesn't derail it. Peppin counts days together, not a number you're scared to break.</p>
+        <div style="font:700 17px/1.4 'Instrument Sans',sans-serif;color:#2B2434;margin-top:22px">12 days together</div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid rgba(43,36,52,0.06);border-radius:26px;padding:clamp(18px,2.4vw,24px);box-shadow:0 1px 2px rgba(43,36,52,0.04), 0 18px 40px rgba(43,36,52,0.06)">
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div style="align-self:flex-start;max-width:86%;background:#EFEDF3;border-radius:18px 18px 18px 6px;padding:12px 16px;font:500 17px/1.35 'Instrument Sans',sans-serif;color:#2B2434">yesterday got away from us.</div>
+          <div style="align-self:flex-start;max-width:86%;background:#EFEDF3;border-radius:18px 18px 18px 6px;padding:12px 16px;font:500 17px/1.35 'Instrument Sans',sans-serif;color:#2B2434">want to go again today?</div>
+          <div style="align-self:flex-end;max-width:86%;background:#5D4BC7;color:#fff;border-radius:18px 18px 6px 18px;padding:12px 16px;font:500 17px/1.35 'Instrument Sans',sans-serif">yeah</div>
+          <div style="align-self:flex-start;max-width:86%;background:#EFEDF3;border-radius:18px 18px 18px 6px;padding:12px 16px;font:500 17px/1.35 'Instrument Sans',sans-serif;color:#2B2434">good. I'm still here.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pick" style="max-width:1140px;margin:0 auto;padding:0 22px clamp(18px,3vw,36px)">
+    <h2 style="font:700 clamp(30px,4.6vw,46px)/1.1 'Instrument Sans',sans-serif;letter-spacing:-0.03em;margin:0">One habit is enough.</h2>
+    <p style="font:400 clamp(17px,2vw,20px)/1.55 'Instrument Sans',sans-serif;color:#5F5770;margin:14px 0 0;max-width:540px;text-wrap:pretty">You don't need a new routine. Pick one thing you'd like to do a little more consistently.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(26px,4vw,40px);align-items:start">
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <sc-for list="{{ habits }}" as="h" hint-placeholder-count="10">
+          <button type="button" onClick="{{ h.onTap }}" style="display:flex;align-items:center;gap:8px;border:1.5px solid {{ h.border }};background:{{ h.bg }};color:{{ h.ink }};border-radius:14px;padding:12px 15px;cursor:pointer;font:600 17px/1.2 'Instrument Sans',sans-serif;font-family:'Instrument Sans',sans-serif;transition:background .18s ease, border-color .18s ease" style-hover="border-color:#5D4BC7">
+            <span style="font-size:17px;line-height:1.3">{{ h.emoji }}</span>
+            <span>{{ h.label }}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid rgba(43,36,52,0.06);border-radius:26px;padding:clamp(16px,2.4vw,22px);box-shadow:0 1px 2px rgba(43,36,52,0.04), 0 18px 40px rgba(43,36,52,0.07)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <img src="assets/peppin/stage-3/plain.png" alt="" style="width:34px;height:34px;border-radius:17px;display:block;background:#EDE9FC;object-fit:contain">
+            <span style="font:700 17px/1.2 'Instrument Sans',sans-serif;color:#2B2434">Peppin</span>
+          </div>
+          <span style="font:700 14px/1.3 'Instrument Sans',sans-serif;color:#4E3EB0;background:#F1EEFB;border-radius:9px;padding:6px 10px;white-space:nowrap">{{ habitBadge }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:16px;min-height:150px">
+          <div style="align-self:flex-start;max-width:86%;background:#EFEDF3;border-radius:18px 18px 18px 6px;padding:12px 16px;font:500 17px/1.35 'Instrument Sans',sans-serif;color:#2B2434">{{ habitAsk }}</div>
+          <div style="align-self:flex-end;max-width:86%;background:#5D4BC7;color:#fff;border-radius:18px 18px 6px 18px;padding:12px 16px;font:500 17px/1.35 'Instrument Sans',sans-serif">{{ habitReply }}</div>
+          <div style="align-self:flex-start;max-width:86%;background:#EFEDF3;border-radius:18px 18px 18px 6px;padding:12px 16px;font:500 17px/1.35 'Instrument Sans',sans-serif;color:#2B2434">{{ habitClose }}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:9px;margin-top:14px;background:#F1EEFB;border-radius:15px;padding:12px 15px">
+          <span style="font-size:17px;line-height:1.3">🐚</span>
+          <span style="font:700 17px/1.3 'Instrument Sans',sans-serif;color:#5D4BC7">+14</span>
+          <span style="font:600 16px/1.4 'Instrument Sans',sans-serif;color:#5F5770">And Peppin grows a little.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:1140px;margin:0 auto;padding:0 22px clamp(60px,9vw,124px);text-align:center">
+    <img src="assets/peppin/hero/stage-6-sweater.png" alt="A fully grown Peppin wearing the sweater it earned" style="width:clamp(240px,38vw,400px);display:block;margin:0 auto;animation:pp-float 6s ease-in-out infinite;filter:drop-shadow(0 22px 28px rgba(43,36,52,0.18))">
+    <h2 style="font:700 clamp(34px,5.6vw,60px)/1.04 'Instrument Sans',sans-serif;letter-spacing:-0.038em;margin:clamp(22px,3vw,34px) auto 0;max-width:680px;text-wrap:pretty">What will your Peppin become?</h2>
+    <p style="font:400 clamp(17px,2.2vw,21px)/1.5 'Instrument Sans',sans-serif;color:#5F5770;margin:16px auto 0;max-width:440px;text-wrap:pretty">Start with one habit. We'll take it one day at a time.</p>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:13px;margin-top:30px">
+      <a href="#pick" style="font:700 18px/1 'Instrument Sans',sans-serif;color:#fff;background:#5D4BC7;padding:19px 32px;border-radius:16px;box-shadow:0 8px 22px rgba(93,75,199,0.26)" style-hover="background:#4E3EB0;color:#fff">Meet Peppin →</a>
+      <span style="font:600 15px/1.4 'Instrument Sans',sans-serif;color:#6E667A">Join people building one habit at a time.</span>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:6px">
+        <span style="display:flex;align-items:center;flex:none;padding-left:6px">
+          <sc-for list="{{ avatars }}" as="a" hint-placeholder-count="4">
+            <span style="width:32px;height:32px;border-radius:16px;border:2px solid #F6F4F1;background:#EDE9FC;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-left:-6px">
+              <img ref="{{ a.artRef }}" alt="" style="width:100%;height:100%;object-fit:contain;display:block">
+            </span>
+          </sc-for>
+        </span>
+        <span style="font:600 15px/1 'Instrument Sans',sans-serif;color:#6E667A;white-space:nowrap">Loved by 1,000+ habit-builders</span>
+        <span style="font:400 14px/1 'Instrument Sans',sans-serif;letter-spacing:0.1em;color:#5D4BC7">★★★★★</span>
+      </div>
+    </div>
+  </section>
+
+  </sc-if>
+
+  <footer style="border-top:1px solid rgba(43,36,52,0.08)">
+    <div style="max-width:1140px;margin:0 auto;padding:24px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+      <div style="display:flex;align-items:center;gap:9px">
+        <img src="assets/peppin/logo.png" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;display:block;flex:none">
+        <span style="font:700 16px/1 'Instrument Sans',sans-serif;color:#2B2434">Peppin</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px">
+        <button type="button" onClick="{{ goPrivacy }}" style="border:0;background:transparent;cursor:pointer;padding:0;font:600 15px/1.4 'Instrument Sans',sans-serif;font-family:'Instrument Sans',sans-serif;color:#5F5770" style-hover="color:#2B2434">Privacy</button>
+        <button type="button" onClick="{{ goTerms }}" style="border:0;background:transparent;cursor:pointer;padding:0;font:600 15px/1.4 'Instrument Sans',sans-serif;font-family:'Instrument Sans',sans-serif;color:#5F5770" style-hover="color:#2B2434">Terms</button>
+        <a href="mailto:team@peppin.ai" style="font:600 15px/1.4 'Instrument Sans',sans-serif;color:#5F5770;text-decoration:none" style-hover="color:#2B2434">team@peppin.ai</a>
+        <span style="font:600 15px/1.4 'Instrument Sans',sans-serif;color:#8A8395">© 2026 Peppin</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;habit&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;gym&quot;,&quot;walk&quot;,&quot;read&quot;,&quot;water&quot;,&quot;meditate&quot;,&quot;guitar&quot;,&quot;clean&quot;,&quot;study&quot;,&quot;sleep&quot;,&quot;self&quot;],&quot;default&quot;:&quot;gym&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Demo&quot;}}">
+const setImg = (el, src) => { if (el && el.getAttribute("src") !== src) el.setAttribute("src", src); };
+const img = (src) => (el) => setImg(el, src);
+
+const HERO = [
+  { fit: "assets/peppin/stage-4/beanie.png", bg: "assets/bg/cosy-corner.png", days: 12 },
+  { fit: "assets/peppin/stage-2/starter-scarf.png", bg: "assets/bg/sunny-window.png", days: 34 },
+  { fit: "assets/peppin/stage-6/sweater.png", bg: "assets/bg/snow-day.png", days: 91 },
+];
+
+const FINDINGS = [
+  {
+    num: "1",
+    title: "Make it specific.",
+    short: "make it specific",
+    plain: "Decide what you're doing and when.",
+    example: "“Gym after work at 6.”",
+    evidence: "A meta-analysis of 94 independent tests found that specific “if X happens, I'll do Y” plans had a medium-to-large positive effect on actually achieving goals. Wanting something is weaker than deciding when and how you'll do it.",
+  },
+  {
+    num: "2",
+    title: "Stay accountable.",
+    short: "stay accountable",
+    plain: "Keep track of whether you actually showed up.",
+    example: "Something notices, every day.",
+    evidence: "A meta-analysis of 138 studies involving 19,951 people found that interventions increasing progress monitoring improved goal attainment — with larger effects when progress was recorded or reported.",
+  },
+  {
+    num: "3",
+    title: "Reward it now.",
+    short: "reward it now",
+    plain: "Immediate rewards help make distant goals feel worth doing today.",
+    example: "Not six months from now.",
+    evidence: "Behavioral research found that immediate rewards were more strongly associated with persistence in long-term goals than delayed rewards, including across exercise and studying.",
+  },
+];
+
+const RETENTION = [
+  { label: "day 1", peppin: 100, trad: 100 },
+  { label: "day 3", peppin: 91, trad: 71 },
+  { label: "day 7", peppin: 83, trad: 46 },
+  { label: "day 10", peppin: 77, trad: 34 },
+  { label: "day 14", peppin: 72, trad: 26 },
+];
+
+const OWNERSHIP = [
+  { title: "Growth", body: "Six stages. Peppin only gets there because you kept showing up.", bg: "assets/bg/cosy-corner.png", bgOpacity: 0.5, fit: "assets/peppin/stage-5/plain.png", scale: "46%" },
+  { title: "Clothes", body: "Earn scarves, beanies, earmuffs, sweaters, a backpack.", bg: "assets/bg/cosy-corner.png", bgOpacity: 0.5, fit: "assets/peppin/stage-4/earmuffs.png", scale: "48%" },
+  { title: "Rooms", body: "Spend shells on somewhere better to stand.", bg: "assets/bg/snow-day.png", bgOpacity: 1, fit: "assets/peppin/stage-4/starter-scarf.png", scale: "42%" },
+  { title: "Perks", body: "A streak freeze for the day life gets in the way.", bg: "assets/bg/sunny-window.png", bgOpacity: 1, fit: "assets/peppin/stage-3/bow.png", scale: "42%" },
+];
+
+const HABITS = [
+  { id: "gym", emoji: "🏋️", label: "Go to the gym", badge: "Gym 3x / week", ask: "gym still happening at 6?", reply: "trying to talk myself out of it", close: "nice try. still going?" },
+  { id: "walk", emoji: "🚶", label: "Walk every day", badge: "Walk daily", ask: "still going for that walk?", reply: "give me 10 mins", close: "I'll wait." },
+  { id: "read", emoji: "📚", label: "Read 10 pages", badge: "10 pages / night", ask: "reading tonight?", reply: "did 18", close: "overachiever." },
+  { id: "water", emoji: "💧", label: "Drink more water", badge: "Water daily", ask: "how's the water going?", reply: "three bottles", close: "that counts." },
+  { id: "meditate", emoji: "🧘", label: "Meditate", badge: "10 min / day", ask: "ten quiet minutes?", reply: "just finished", close: "good. that's the whole thing." },
+  { id: "guitar", emoji: "🎸", label: "Practice guitar", badge: "Guitar daily", ask: "picked it up today?", reply: "20 minutes", close: "the neighbours will cope." },
+  { id: "clean", emoji: "🧹", label: "Clean for 10 minutes", badge: "10 min tidy", ask: "ten minutes on the kitchen?", reply: "ugh, fine", close: "that's all I asked." },
+  { id: "study", emoji: "✏️", label: "Study", badge: "Study daily", ask: "one session before bed?", reply: "starting now", close: "I'll check back." },
+  { id: "sleep", emoji: "🌙", label: "Go to bed earlier", badge: "Lights out by 11", ask: "it's 10:50 👀", reply: "putting it down", close: "see you tomorrow." },
+  { id: "self", emoji: "❤️", label: "Do something for myself", badge: "One good thing", ask: "did you do something you actually like today?", reply: "went for a coffee", close: "that's the one." },
+];
+
+class Component extends DCLogic {
+  state = { habit: "gym", heroIdx: 0, layerA: true, scienceOpen: false, view: "home" };
+
+  go(view) {
+    this.setState({ view });
+    window.scrollTo(0, 0);
+  }
+
+  componentDidMount() {
+    this._t = setInterval(() => {
+      this.setState((s) => ({ heroIdx: (s.heroIdx + 1) % HERO.length, layerA: !s.layerA }));
+    }, 3800);
+  }
+
+  componentWillUnmount() { clearInterval(this._t); }
+
+  renderVals() {
+    const s = this.state;
+    const cur = HERO[s.heroIdx];
+    const prev = HERO[(s.heroIdx - 1 + HERO.length) % HERO.length];
+    const h = HABITS.find((x) => x.id === s.habit) || HABITS[0];
+
+    return {
+      heroBgRef: img(cur.bg),
+      heroFitARef: img(s.layerA ? cur.fit : prev.fit),
+      heroFitBRef: img(s.layerA ? prev.fit : cur.fit),
+      heroOpacityA: s.layerA ? 1 : 0,
+      heroOpacityB: s.layerA ? 0 : 1,
+      heroDays: cur.days,
+      findings: FINDINGS,
+      isHome: s.view === "home",
+      isTerms: s.view === "terms",
+      isPrivacy: s.view === "privacy",
+      isLegal: s.view !== "home",
+      goHome: () => this.go("home"),
+      goTerms: () => this.go("terms"),
+      goPrivacy: () => this.go("privacy"),
+      avatars: [
+        "assets/peppin/stage-3/beanie.png",
+        "assets/peppin/stage-4/starter-scarf.png",
+        "assets/peppin/stage-2/plain.png",
+        "assets/peppin/stage-5/sweater.png",
+      ].map((src) => ({ artRef: img(src) })),
+      scienceOpen: s.scienceOpen,
+      scienceLabel: s.scienceOpen ? "Hide the science ↑" : "Read the science →",
+      toggleScience: () => this.setState((p) => ({ scienceOpen: !p.scienceOpen })),
+      retention: RETENTION.map((d) => ({
+        label: d.label,
+        peppin: d.peppin,
+        trad: d.trad,
+        peppinH: d.peppin + "%",
+        tradH: d.trad + "%",
+      })),
+      ownership: OWNERSHIP.map((c) => ({
+        title: c.title,
+        body: c.body,
+        scale: c.scale,
+        bgOpacity: c.bgOpacity,
+        bgRef: img(c.bg),
+        fitRef: img(c.fit),
+      })),
+      habits: HABITS.map((x) => {
+        const on = x.id === s.habit;
+        return {
+          emoji: x.emoji,
+          label: x.label,
+          bg: on ? "#EDE9FC" : "#FFFFFF",
+          border: on ? "#5D4BC7" : "rgba(43,36,52,0.10)",
+          ink: on ? "#2B2434" : "#5F5770",
+          onTap: () => this.setState({ habit: x.id }),
+        };
+      }),
+      habitBadge: h.badge,
+      habitAsk: h.ask,
+      habitReply: h.reply,
+      habitClose: h.close,
+    };
+  }
+}
+
+</script>
+</body>
+</html>
