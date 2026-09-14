@@ -185,10 +185,14 @@ RUNTIME = r"""
     var all = root.querySelectorAll ? root.querySelectorAll("*") : [];
     for (var i = -1; i < all.length; i++) {
       var el = i === -1 ? root : all[i];
-      if (el.nodeType !== 1 || el.__dcBound) continue;
-      el.__dcBound = true;
+      if (el.nodeType !== 1) continue;
+      // Tracked per event type, not per element: a node patch() keeps can gain a handler type on a
+      // later render, and a single "already bound" flag would silently never listen for it.
+      el.__dcBound = el.__dcBound || {};
       if (el.__dcOn) {
         for (var type in el.__dcOn) {
+          if (el.__dcBound[type]) continue;
+          el.__dcBound[type] = true;
           (function (node, t) {
             node.addEventListener(t, function (ev) {
               var h = node.__dcOn && node.__dcOn[t];
@@ -197,7 +201,12 @@ RUNTIME = r"""
           })(el, type);
         }
       }
-      if (el.__dcHover) {
+      if (el.__dcHover && !el.__dcBound.__hover) {
+        el.__dcBound.__hover = true;
+        // The resting style must be captured here. patch() also sets __dcBase, but a node that is
+        // never patched (anything on a page that does not re-render, like the legal pages) had it
+        // undefined, so mouseleave restored "" and wiped every inline style off the element.
+        if (el.__dcBase === undefined) el.__dcBase = el.getAttribute("style") || "";
         (function (node) {
           node.addEventListener("mouseenter", function () {
             node.setAttribute("style", (node.__dcBase || node.getAttribute("style") || "") + ";" + node.__dcHover);
@@ -322,12 +331,18 @@ def rewrite(markup):
 
 
 def fix_logic(js):
+    js = js.replace('"Peppin Privacy Policy V2.dc.html"', '"/privacy"')
+    js = js.replace('"Peppin Terms of Service V2.dc.html"', '"/terms"')
     js = re.sub(r'("|\')assets/', r"\1/assets/", js)
     js = js.replace(".png\"", ".webp\"").replace(".png'", ".webp'")
     # The handoff's one unfilled placeholder (Terms sections 22 and 23). California matches
     # the governing law already chosen in the previous Terms of Service for this entity.
     return js.replace('[GOVERNING LAW STATE]', 'California')
 
+
+PRELOAD = """<link rel="preload" as="image" href="/assets/peppin/stage-4/beanie.webp">
+<link rel="preload" as="image" href="/assets/bg/cosy-corner.webp">
+"""
 
 HEAD = """<meta charset="utf-8">
 {pixel}
@@ -345,9 +360,7 @@ HEAD = """<meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/assets/peppin/stage-4/beanie.webp">
-<link rel="preload" as="image" href="/assets/bg/cosy-corner.webp">
-<style>
+{preload}<style>
   *{{box-sizing:border-box}}
   html{{-webkit-text-size-adjust:100%}}
   body{{margin:0;background:#F6F4F1;color:#2B2434;
@@ -387,7 +400,8 @@ SMS_WIRING = r"""
 def page(route, title, desc, body, robots="index, follow"):
     return (
         "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
-        + HEAD.format(pixel=PIXEL, title=title, desc=desc, route=route, robots=robots)
+        + HEAD.format(pixel=PIXEL, title=title, desc=desc, route=route, robots=robots,
+                      preload=(PRELOAD if route == "/" else ""))
         + "</head>\n<body>\n" + body + "\n</body>\n</html>\n"
     )
 
@@ -402,9 +416,10 @@ def main():
     mob_m, mob_js = extract("peppin-mobile.dc.html")
     priv_m, priv_js = extract("peppin-privacy.dc.html")
     term_m, term_js = extract("peppin-terms.dc.html")
+    supp_m, supp_js = extract("peppin-support.dc.html")
 
-    desk_m, mob_m, priv_m, term_m = map(rewrite, (desk_m, mob_m, priv_m, term_m))
-    desk_js, mob_js, priv_js, term_js = map(fix_logic, (desk_js, mob_js, priv_js, term_js))
+    desk_m, mob_m, priv_m, term_m, supp_m = map(rewrite, (desk_m, mob_m, priv_m, term_m, supp_m))
+    desk_js, mob_js, priv_js, term_js, supp_js = map(fix_logic, (desk_js, mob_js, priv_js, term_js, supp_js))
 
     # ---- homepage: two deliberate compositions, one URL -------------------------------------
     # The handoff calls mobile "a deliberate recomposition, not a narrowed desktop", so this
@@ -452,6 +467,10 @@ def main():
         ("/privacy", "privacy.html", "Privacy Policy | Peppin",
          "How Peppin collects, uses, protects and handles your information.",
          legal(priv_m, priv_js), "index, follow"),
+        ("/support", "support.html", "Support | Peppin",
+         "Answers to common Peppin questions about getting started, logging, reminders, billing and "
+         "your data, plus how to reach the Peppin team at team@peppin.ai.",
+         legal(supp_m, supp_js), "index, follow"),
         ("/terms", "terms.html", "Terms of Service | Peppin",
          "The terms governing your use of Peppin.",
          legal(term_m, term_js), "index, follow"),

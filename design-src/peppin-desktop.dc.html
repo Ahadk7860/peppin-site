@@ -378,17 +378,21 @@
   </sc-if>
 
   <footer style="border-top:1px solid rgba(43,36,52,0.08)">
-    <div style="max-width:1140px;margin:0 auto;padding:24px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+    <div style="max-width:1140px;margin:0 auto;padding:24px 22px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
       <div style="display:flex;align-items:center;gap:9px">
         <img src="assets/peppin/logo.png" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;display:block;flex:none">
         <span style="font:700 16px/1 'Instrument Sans',sans-serif;color:#2B2434">Peppin</span>
       </div>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px">
+        <a href="/support" style="font:600 15px/1.4 'Instrument Sans',sans-serif;color:#5F5770;text-decoration:none" style-hover="color:#2B2434">Support</a>
         <button type="button" onClick="{{ goPrivacy }}" style="border:0;background:transparent;cursor:pointer;padding:0;font:600 15px/1.4 'Instrument Sans',sans-serif;font-family:'Instrument Sans',sans-serif;color:#5F5770" style-hover="color:#2B2434">Privacy</button>
         <button type="button" onClick="{{ goTerms }}" style="border:0;background:transparent;cursor:pointer;padding:0;font:600 15px/1.4 'Instrument Sans',sans-serif;font-family:'Instrument Sans',sans-serif;color:#5F5770" style-hover="color:#2B2434">Terms</button>
         <a href="mailto:team@peppin.ai" style="font:600 15px/1.4 'Instrument Sans',sans-serif;color:#5F5770;text-decoration:none" style-hover="color:#2B2434">team@peppin.ai</a>
-        <span style="font:600 15px/1.4 'Instrument Sans',sans-serif;color:#8A8395">© 2026 Peppin</span>
       </div>
+    </div>
+    <div style="max-width:1140px;margin:0 auto;padding:0 22px 22px;display:flex;flex-wrap:wrap;gap:4px 14px">
+      <span style="font-size:13px;font-weight:400;line-height:1.5;color:#5F5770">Copyright © 2026 Peppin</span>
+      <span style="font-size:13px;font-weight:400;line-height:1.5;color:#5F5770">Owned by Enterprise Strategy Solutions</span>
     </div>
   </footer>
 
@@ -464,6 +468,13 @@ class Component extends DCLogic {
   state = { habit: "gym", heroIdx: 0, layerA: true, scienceOpen: false, view: "home" };
 
   go(view) {
+    // The legal views were mounted in place with <dc-import>, a design-tool component loader that
+    // production does not have, so on the live site Privacy and Terms swapped the page to an empty
+    // body. They are real pages with their own URLs; go there. Mobile already links to them.
+    if (view === "privacy" || view === "terms") {
+      window.location.assign("/" + view);
+      return;
+    }
     this.setState({ view });
     window.scrollTo(0, 0);
   }

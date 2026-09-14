@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Meta Pixel Code -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '946091378537055'); fbq('track', 'PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=946091378537055&ev=PageView&noscript=1" alt=""/></noscript>
+<!-- End Meta Pixel Code -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support | Peppin</title>
+<meta name="description" content="Answers to common Peppin questions about getting started, logging, reminders, billing and your data, plus how to reach the Peppin team at team@peppin.ai.">
+<link rel="canonical" href="https://peppin.ai/support">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Peppin">
+<meta property="og:url" content="https://peppin.ai/support">
+<meta property="og:title" content="Support | Peppin">
+<meta property="og:description" content="Answers to common Peppin questions about getting started, logging, reminders, billing and your data, plus how to reach the Peppin team at team@peppin.ai.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#F6F4F1;color:#2B2434;
+    font-family:'Instrument Sans',system-ui,-apple-system,sans-serif;
+    overflow-x:hidden}
+  img{max-width:100%}
+  a:focus-visible,button:focus-visible{outline:3px solid #5D4BC7;outline-offset:3px;border-radius:6px}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+      transition-duration:.001ms!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function (global) {
+  "use strict";
+
+  function lookup(scope, path) {
+    var parts = path.split("."), v = scope;
+    for (var i = 0; i < parts.length; i++) {
+      if (v === null || v === undefined) return undefined;
+      v = v[parts[i]];
+    }
+    return v;
+  }
+
+  // {{ x }} -> value. Literal true/false appear only in the design tool's hint- attributes,
+  // which are stripped before this ever runs, but they are cheap to support.
+  function evalExpr(scope, expr) {
+    expr = expr.trim();
+    if (expr === "true") return true;
+    if (expr === "false") return false;
+    return lookup(scope, expr);
+  }
+
+  var HOLE = /\{\{([^}]+)\}\}/;
+  var HOLE_G = /\{\{([^}]+)\}\}/g;
+
+  function interpolate(scope, str) {
+    // A lone hole returns the raw value so functions and numbers survive; mixed text stringifies.
+    var only = str.match(/^\s*\{\{([^}]+)\}\}\s*$/);
+    if (only) return evalExpr(scope, only[1]);
+    return str.replace(HOLE_G, function (_, e) {
+      var v = evalExpr(scope, e);
+      return v === undefined || v === null ? "" : String(v);
+    });
+  }
+
+  var EVENTS = { onclick: "click", oninput: "input", onchange: "change", onsubmit: "submit" };
+
+  function walk(node, scope, mounted) {
+    var i, child;
+
+    if (node.nodeType === 3) { // text
+      if (HOLE.test(node.nodeValue)) {
+        var out = interpolate(scope, node.nodeValue);
+        node.nodeValue = out === undefined || out === null ? "" : String(out);
+      }
+      return;
+    }
+    if (node.nodeType !== 1) return;
+
+    var tag = node.tagName.toLowerCase();
+
+    if (tag === "sc-if") {
+      var keep = !!interpolate(scope, node.getAttribute("value") || "");
+      var frag = document.createDocumentFragment();
+      if (keep) {
+        while (node.firstChild) frag.appendChild(node.firstChild);
+        var kids = [].slice.call(frag.childNodes);
+        node.parentNode.replaceChild(frag, node);
+        for (i = 0; i < kids.length; i++) walk(kids[i], scope, mounted);
+      } else {
+        node.parentNode.removeChild(node);
+      }
+      return;
+    }
+
+    if (tag === "sc-for") {
+      var list = interpolate(scope, node.getAttribute("list") || "") || [];
+      var alias = node.getAttribute("as") || "item";
+      var outFrag = document.createDocumentFragment();
+      var made = [];
+      for (i = 0; i < list.length; i++) {
+        var inner = Object.create(scope);
+        inner[alias] = list[i];
+        inner[alias + "Index"] = i;
+        for (var c = 0; c < node.childNodes.length; c++) {
+          var copy = node.childNodes[c].cloneNode(true);
+          outFrag.appendChild(copy);
+          made.push([copy, inner]);
+        }
+      }
+      node.parentNode.replaceChild(outFrag, node);
+      for (i = 0; i < made.length; i++) walk(made[i][0], made[i][1], mounted);
+      return;
+    }
+
+    // attributes
+    var attrs = [].slice.call(node.attributes);
+    for (i = 0; i < attrs.length; i++) {
+      var name = attrs[i].name, val = attrs[i].value;
+      var lower = name.toLowerCase();
+
+      if (lower.indexOf("hint-") === 0) { node.removeAttribute(name); continue; }
+
+      if (lower === "ref") {
+        var fn = interpolate(scope, val);
+        node.removeAttribute(name);
+        if (typeof fn === "function") fn(node);
+        continue;
+      }
+
+      // Handlers are STORED on the node, not bound with addEventListener. patch() keeps existing
+      // elements and copies this map across, so a re-render swaps the handler without ever
+      // detaching a listener — and without leaking one per render.
+      if (EVENTS[lower] && HOLE.test(val)) {
+        var handler = interpolate(scope, val);
+        node.removeAttribute(name);
+        if (typeof handler === "function") {
+          node.__dcOn = node.__dcOn || {};
+          node.__dcOn[EVENTS[lower]] = handler;
+        }
+        continue;
+      }
+
+      // style-hover is a design-tool affordance; carried as data and applied by bind().
+      if (lower === "style-hover") {
+        node.removeAttribute(name);
+        node.__dcHover = val;
+        continue;
+      }
+
+      if (HOLE.test(val)) {
+        var resolved = interpolate(scope, val);
+        if (resolved === undefined || resolved === null || resolved === false) node.removeAttribute(name);
+        else node.setAttribute(name, String(resolved));
+      }
+    }
+
+    var kids2 = [].slice.call(node.childNodes);
+    for (i = 0; i < kids2.length; i++) walk(kids2[i], scope, mounted);
+  }
+
+  function DCLogic() {}
+  DCLogic.prototype.setState = function (patch) {
+    var next = typeof patch === "function" ? patch(this.state) : patch;
+    for (var k in next) this.state[k] = next[k];
+    this._render();
+  };
+  DCLogic.prototype.componentDidMount = function () {};
+  DCLogic.prototype.componentWillUnmount = function () {};
+
+  // Attaches one real listener per element, dispatching to whatever __dcOn currently holds.
+  function bind(root) {
+    var all = root.querySelectorAll ? root.querySelectorAll("*") : [];
+    for (var i = -1; i < all.length; i++) {
+      var el = i === -1 ? root : all[i];
+      if (el.nodeType !== 1) continue;
+      // Tracked per event type, not per element: a node patch() keeps can gain a handler type on a
+      // later render, and a single "already bound" flag would silently never listen for it.
+      el.__dcBound = el.__dcBound || {};
+      if (el.__dcOn) {
+        for (var type in el.__dcOn) {
+          if (el.__dcBound[type]) continue;
+          el.__dcBound[type] = true;
+          (function (node, t) {
+            node.addEventListener(t, function (ev) {
+              var h = node.__dcOn && node.__dcOn[t];
+              if (h) h(ev);
+            });
+          })(el, type);
+        }
+      }
+      if (el.__dcHover && !el.__dcBound.__hover) {
+        el.__dcBound.__hover = true;
+        // The resting style must be captured here. patch() also sets __dcBase, but a node that is
+        // never patched (anything on a page that does not re-render, like the legal pages) had it
+        // undefined, so mouseleave restored "" and wiped every inline style off the element.
+        if (el.__dcBase === undefined) el.__dcBase = el.getAttribute("style") || "";
+        (function (node) {
+          node.addEventListener("mouseenter", function () {
+            node.setAttribute("style", (node.__dcBase || node.getAttribute("style") || "") + ";" + node.__dcHover);
+          });
+          node.addEventListener("mouseleave", function () {
+            node.setAttribute("style", node.__dcBase || "");
+          });
+        })(el);
+      }
+    }
+  }
+
+  // In-place reconcile. A full innerHTML swap recreated the two stacked hero <img> layers at
+  // their target opacity, so the 0.9s crossfade the handoff specifies never ran — it cut hard.
+  // Keeping nodes also preserves scroll, focus, and the decoded images.
+  function patch(oldNode, newNode) {
+    if (oldNode.nodeType !== newNode.nodeType ||
+        (oldNode.nodeType === 1 && oldNode.tagName !== newNode.tagName)) {
+      oldNode.parentNode.replaceChild(newNode, oldNode);
+      bind(newNode);
+      return;
+    }
+    if (oldNode.nodeType === 3) {
+      if (oldNode.nodeValue !== newNode.nodeValue) oldNode.nodeValue = newNode.nodeValue;
+      return;
+    }
+    if (oldNode.nodeType !== 1) return;
+
+    // carry handlers and hover styling forward onto the node we are keeping
+    oldNode.__dcOn = newNode.__dcOn;
+    oldNode.__dcHover = newNode.__dcHover;
+
+    var i, a = [].slice.call(oldNode.attributes), b = newNode.attributes;
+    for (i = 0; i < a.length; i++) {
+      if (!newNode.hasAttribute(a[i].name)) oldNode.removeAttribute(a[i].name);
+    }
+    for (i = 0; i < b.length; i++) {
+      if (oldNode.getAttribute(b[i].name) !== b[i].value) oldNode.setAttribute(b[i].name, b[i].value);
+    }
+    oldNode.__dcBase = oldNode.getAttribute("style") || "";
+    bind(oldNode);
+
+    var oc = [].slice.call(oldNode.childNodes), nc = [].slice.call(newNode.childNodes);
+    var n = Math.min(oc.length, nc.length);
+    for (i = 0; i < n; i++) patch(oc[i], nc[i]);
+    for (i = n; i < nc.length; i++) { oldNode.appendChild(nc[i]); bind(nc[i]); }
+    for (i = oc.length - 1; i >= n; i--) oldNode.removeChild(oc[i]);
+  }
+
+  function mount(el, template, Klass, props) {
+    var inst = new Klass();
+    // The design documents declare props in data-props; renderVals() reads this.props.
+    inst.props = props || {};
+    if (!inst.state) inst.state = {};
+    var first = true;
+    inst._render = function () {
+      var frag = document.createElement("div");
+      frag.innerHTML = template;
+      walk(frag, inst.renderVals(), true);
+      if (first) {
+        el.innerHTML = "";
+        while (frag.firstChild) el.appendChild(frag.firstChild);
+        bind(el);
+        first = false;
+      } else {
+        patch(el, frag);
+        // patch() syncs attributes too; the mount point keeps its own id.
+        el.setAttribute("id", "app");
+      }
+    };
+    inst._render();
+    inst.componentDidMount();
+    return inst;
+  }
+
+  global.DCLogic = DCLogic;
+  global.dcMount = mount;
+})(window);
+</script>
+<script>
+(function(){
+"use strict";
+
+  // The CTAs. iOS wants sms:<number>&body=, Android wants ?body= — the iOS form on Android
+  // silently drops the prefilled text, which is the entire point of the link.
+  var NUMBER = "+12135398443", MESSAGE = "wait a health companion that logs and grows with me?";
+  var SMS = "sms:" + NUMBER + (/Android/i.test(navigator.userAgent) ? "?" : "&") +
+            "body=" + encodeURIComponent(MESSAGE);
+  // Substituted into the template once, before any render. Wiring it onto live nodes instead
+  // would be undone on the next render, because patch() syncs href back from the template.
+  function withSms(tpl) { return tpl.split('href="#" data-sms="1"').join('href="' + SMS + '" data-sms="1"'); }
+  function wireSms(root) {
+    root.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("[data-sms]");
+      if (a) ping("cta_text_peppin_click");
+    });
+  }
+  function ping(name) {
+    try { if (window.fbq) window.fbq("trackCustom", name, { route: location.pathname }); } catch (e) {}
+    try { if (window.peppinTrack) window.peppinTrack(name, { route: location.pathname }); } catch (e) {}
+  }
+
+var TPL = withSms(`<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#F6F4F1;-webkit-font-smoothing:antialiased}
+  a{color:#5D4BC7}a:hover{color:#4E3EB0}
+  /* Same grid and contents rail as the legal pages, so Support reads as part of that family. */
+  #legal-grid{display:grid;grid-template-columns:228px minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+  #legal-toc{position:sticky;top:24px}
+  #legal-toc nav{display:flex}
+  #toc-toggle{display:none}
+  .faq-q{transition:background .18s}
+  .faq-q:hover{background:#EFEDF3}
+  .faq-chev{transition:transform .18s}
+  .faq-q[aria-expanded="true"] .faq-chev{transform:rotate(45deg)}
+  @media (max-width:900px){
+    #legal-grid{grid-template-columns:minmax(0,1fr)}
+    #legal-toc{position:static}
+    #toc-toggle{display:block}
+    #legal-toc nav[data-open="false"]{display:none}
+  }
+  .faq-a > :last-child{margin-bottom:0!important}
+  @media (prefers-reduced-motion:reduce){.faq-q,.faq-chev{transition:none}}
+</style>
+</helmet>
+<div style="box-sizing:border-box;background:#F6F4F1;color:#2B2434;font-family:'Instrument Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+
+  <nav style="box-sizing:border-box;border-bottom:1px solid rgba(43,36,52,0.06);background:#F6F4F1">
+    <div style="box-sizing:border-box;max-width:1140px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <a href="/" style="display:flex;align-items:center;gap:9px;min-width:0;text-decoration:none">
+        <img src="/assets/peppin/logo.webp" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;display:block;flex:none">
+        <span style="font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#2B2434">Peppin</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:18px">
+        <span aria-current="page" style="font-size:15px;font-weight:600;color:#2B2434">Support</span>
+        <a href="/privacy" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Privacy</a>
+        <a href="/terms" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Terms</a>
+      </div>
+    </div>
+  </nav>
+
+  <main style="box-sizing:border-box;max-width:1140px;margin:0 auto;padding:clamp(28px,5vw,60px) 22px clamp(40px,7vw,84px)">
+
+    <div style="box-sizing:border-box;max-width:720px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#5F5770">Support</div>
+      <h1 style="font-size:clamp(32px,5vw,48px);font-weight:700;line-height:1.06;letter-spacing:-0.025em;margin:12px 0 0">How can we help?</h1>
+      <p style="font-size:18px;font-weight:400;line-height:1.65;color:#3D3648;margin:18px 0 0;text-wrap:pretty">Most questions about Peppin are answered below. If yours isn't, or something isn't working the way it should, write to us and a real person on the team will get back to you.</p>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:22px">
+        <a href="mailto:team@peppin.ai" style="font:700 16px/1 'Instrument Sans',sans-serif;color:#fff;background:#5D4BC7;padding:15px 20px;border-radius:13px;white-space:nowrap;box-shadow:0 6px 16px rgba(93,75,199,0.24);text-decoration:none;min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center" style-hover="background:#4E3EB0;color:#fff">Email team@peppin.ai</a>
+        <span style="font-size:15px;font-weight:500;line-height:1.4;color:#5F5770">Include what you sent Peppin and what happened.</span>
+      </div>
+    </div>
+
+    <div id="legal-grid" style="margin-top:clamp(30px,4.5vw,52px)">
+      <aside id="legal-toc">
+        <button type="button" id="toc-toggle" aria-expanded="{{ tocExpanded }}" aria-controls="support-toc-list" onClick="{{ toggleToc }}" style="width:100%;border:1px solid rgba(43,36,52,0.10);background:#FFFFFF;cursor:pointer;border-radius:13px;padding:13px 15px;font-family:'Instrument Sans',sans-serif;font-size:15px;font-weight:600;color:#2B2434;text-align:left;min-height:46px">{{ tocLabel }}</button>
+        <nav id="support-toc-list" aria-label="Support topics" ref="{{ tocListRef }}" style="flex-direction:column;gap:2px;margin-top:10px">
+          <sc-for list="{{ categories }}" as="c" hint-placeholder-count="8">
+            <a href="#{{ c.anchor }}" style="font-size:14px;font-weight:500;line-height:1.4;color:#5F5770;text-decoration:none;padding:9px 9px;border-radius:8px;display:block" style-hover="background:#EFEDF3;color:#2B2434">{{ c.title }}</a>
+          </sc-for>
+        </nav>
+      </aside>
+
+      <div style="box-sizing:border-box;min-width:0;max-width:760px">
+        <sc-for list="{{ categories }}" as="c" hint-placeholder-count="8">
+          <section id="{{ c.anchor }}" aria-labelledby="{{ c.anchor }}-h" style="box-sizing:border-box;padding-top:clamp(22px,3vw,32px);margin-top:clamp(22px,3vw,32px);border-top:1px solid rgba(43,36,52,0.11);scroll-margin-top:24px">
+            <h2 id="{{ c.anchor }}-h" style="font-size:clamp(21px,2.4vw,27px);font-weight:600;line-height:1.2;letter-spacing:-0.015em;margin:0;text-wrap:pretty">{{ c.title }}</h2>
+            <p style="font-size:16px;font-weight:400;line-height:1.55;color:#5F5770;margin:8px 0 0;text-wrap:pretty">{{ c.intro }}</p>
+
+            <div style="background:#FFFFFF;border:1px solid rgba(43,36,52,0.07);border-radius:16px;margin-top:16px;overflow:hidden">
+              <sc-for list="{{ c.items }}" as="q" hint-placeholder-count="5">
+                <div style="border-top:{{ q.divider }}">
+                  <h3 style="margin:0;font-size:inherit;font-weight:inherit">
+                    <button type="button" class="faq-q" id="{{ q.btnId }}" aria-expanded="{{ q.expanded }}" aria-controls="{{ q.panelId }}" onClick="{{ q.toggle }}" style="box-sizing:border-box;width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:0;background:transparent;cursor:pointer;padding:15px 18px;text-align:left;font-family:'Instrument Sans',sans-serif;font-size:17px;font-weight:600;line-height:1.35;color:#2B2434">
+                      <span style="min-width:0;text-wrap:pretty">{{ q.q }}</span>
+                      <span class="faq-chev" aria-hidden="true" style="flex:none;width:26px;height:26px;border-radius:50%;background:#F1EEFB;color:#5D4BC7;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:500;line-height:1">+</span>
+                    </button>
+                  </h3>
+                  <div id="{{ q.panelId }}" class="faq-a" role="region" aria-labelledby="{{ q.btnId }}" hidden="{{ q.hidden }}" style="box-sizing:border-box;padding:0 18px 18px">
+                    <sc-for list="{{ q.blocks }}" as="b" hint-placeholder-count="2">
+                      <sc-if value="{{ b.isPara }}" hint-placeholder-val="{{ true }}">
+                        <p style="font-size:17px;font-weight:400;line-height:1.62;color:#3D3648;margin:0 0 12px;text-wrap:pretty"><sc-for list="{{ b.parts }}" as="x"><sc-if value="{{ x.isLink }}"><a href="{{ x.href }}" style="color:#5D4BC7;font-weight:600;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere">{{ x.text }}</a></sc-if><sc-if value="{{ x.isText }}">{{ x.text }}</sc-if><sc-if value="{{ x.isSay }}"><span style="font-weight:600;color:#2B2434;background:#EFEDF3;border-radius:6px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone">{{ x.text }}</span></sc-if></sc-for></p>
+                      </sc-if>
+                      <sc-if value="{{ b.isSteps }}" hint-placeholder-val="{{ false }}">
+                        <ol style="margin:0 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:6px">
+                          <sc-for list="{{ b.items }}" as="i" hint-placeholder-count="4">
+                            <li style="font-size:17px;font-weight:400;line-height:1.55;color:#3D3648;text-wrap:pretty"><sc-for list="{{ i.parts }}" as="x"><sc-if value="{{ x.isLink }}"><a href="{{ x.href }}" style="color:#5D4BC7;font-weight:600;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere">{{ x.text }}</a></sc-if><sc-if value="{{ x.isText }}">{{ x.text }}</sc-if><sc-if value="{{ x.isSay }}"><span style="font-weight:600;color:#2B2434;background:#EFEDF3;border-radius:6px;padding:1px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone">{{ x.text }}</span></sc-if></sc-for></li>
+                          </sc-for>
+                        </ol>
+                      </sc-if>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </sc-for>
+
+        <div role="note" style="box-sizing:border-box;background:#F1EEFB;border:1px solid rgba(93,75,199,0.18);border-radius:18px;padding:clamp(16px,2.2vw,22px);margin-top:clamp(26px,3.5vw,38px)">
+          <div style="font-size:16px;font-weight:600;line-height:1.3;color:#3F3280">A note on health</div>
+          <div style="font-size:16px;font-weight:400;line-height:1.6;color:#3D3648;margin-top:8px;text-wrap:pretty">Peppin is here to support everyday habits and wellness. It isn't a replacement for professional medical advice, diagnosis or treatment. For medical questions, talk to a qualified healthcare professional, and in an emergency contact your local emergency services.</div>
+        </div>
+
+        <section id="contact" aria-labelledby="contact-h" style="box-sizing:border-box;background:#2B2434;color:#FFFFFF;border-radius:22px;padding:clamp(24px,3.6vw,38px);margin-top:clamp(22px,3vw,32px);scroll-margin-top:24px">
+          <h2 id="contact-h" style="font-size:clamp(24px,3vw,32px);font-weight:700;line-height:1.1;letter-spacing:-0.02em;margin:0">Still need help?</h2>
+          <p style="font-size:17px;font-weight:400;line-height:1.62;color:rgba(255,255,255,0.82);margin:12px 0 0;max-width:560px;text-wrap:pretty">Our team is happy to help. Email us at <a href="mailto:team@peppin.ai" style="color:#FFFFFF;font-weight:600;text-decoration:underline;text-underline-offset:2px">team@peppin.ai</a> and include as much detail as you can: what you sent Peppin, what you expected, and what happened instead.</p>
+          <a href="mailto:team@peppin.ai" style="font:700 16px/1 'Instrument Sans',sans-serif;color:#2B2434;background:#FFFFFF;padding:15px 20px;border-radius:13px;white-space:nowrap;text-decoration:none;min-height:46px;box-sizing:border-box;display:inline-flex;align-items:center;margin-top:20px" style-hover="background:#F1EEFB;color:#2B2434">Email Support</a>
+        </section>
+      </div>
+    </div>
+
+  </main>
+
+  <footer style="box-sizing:border-box;border-top:1px solid rgba(43,36,52,0.08)">
+    <div style="box-sizing:border-box;max-width:1140px;margin:0 auto;padding:22px 22px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+      <div style="display:flex;align-items:center;gap:9px">
+        <img src="/assets/peppin/logo.webp" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover;display:block;flex:none">
+        <span style="font-size:15px;font-weight:600;color:#2B2434">Peppin</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px">
+        <a href="/support" aria-current="page" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Support</a>
+        <a href="/privacy" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Privacy</a>
+        <a href="/terms" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Terms</a>
+        <a href="mailto:team@peppin.ai" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">team@peppin.ai</a>
+      </div>
+    </div>
+    <div style="box-sizing:border-box;max-width:1140px;margin:0 auto;padding:0 22px calc(22px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:4px 14px">
+      <span style="font-size:13px;font-weight:400;line-height:1.5;color:#5F5770">Copyright © 2026 Peppin</span>
+      <span style="font-size:13px;font-weight:400;line-height:1.5;color:#5F5770">Owned by Enterprise Strategy Solutions</span>
+    </div>
+  </footer>
+
+</div>`);
+// Every answer below was checked against the live product (guppin/main) before it was written.
+// If the product changes, change the answer — this page is the Support URL App Store review opens.
+
+const EMAIL = "team@peppin.ai";
+
+// Inline tokens inside answer text:
+//   team@peppin.ai        -> mailto link
+//   [[Privacy Policy]]    -> /privacy        [[Terms of Service]] -> /terms
+//   "quoted phrase"       -> styled as something you can text Peppin
+function parts(str) {
+  const out = [];
+  const re = /(team@peppin\.ai|\[\[Privacy Policy\]\]|\[\[Terms of Service\]\]|“[^”]+”)/g;
+  let last = 0, m;
+  while ((m = re.exec(str))) {
+    if (m.index > last) out.push({ isText: true, text: str.slice(last, m.index) });
+    const tok = m[1];
+    if (tok === EMAIL) out.push({ isLink: true, href: "mailto:" + EMAIL, text: EMAIL });
+    else if (tok === "[[Privacy Policy]]") out.push({ isLink: true, href: "/privacy", text: "Privacy Policy" });
+    else if (tok === "[[Terms of Service]]") out.push({ isLink: true, href: "/terms", text: "Terms of Service" });
+    else out.push({ isSay: true, text: tok });
+    last = m.index + tok.length;
+  }
+  if (last < str.length) out.push({ isText: true, text: str.slice(last) });
+  return out;
+}
+const P = (text) => ({ kind: "para", text });
+const STEPS = (...items) => ({ kind: "steps", items });
+const Q = (q, ...blocks) => ({ q, blocks });
+
+const CATEGORIES = [
+  { title: "Getting started", intro: "What Peppin is and how to begin.", items: [
+    Q("What is Peppin?",
+      P("Peppin is a habit companion you talk to over iMessage. You text it what you're working on and what you did, and it keeps track, checks in with you, and remembers what matters so you don't have to repeat yourself.")),
+    Q("How do I get started?",
+      P("Tap ‘Meet Peppin’ on peppin.ai. Messages opens with a first text ready to send. Send it, and Peppin will ask a few quick questions about what you'd like to work on. After that, just keep texting.")),
+    Q("How do I message Peppin?",
+      P("The same way you'd text a friend, in the Messages app. Peppin works over iMessage for now, so you'll need an iPhone, iPad or Mac with iMessage turned on."),
+      P("Send from your phone number rather than an Apple ID email address. If Peppin isn't receiving your messages, this is the most common reason — see ‘My messages aren't sending’ below.")),
+    Q("Do I need to download an app?",
+      P("No. Everything works inside Messages. Peppin also has an iMessage app that can show progress cards inside the conversation, but you don't need it to use Peppin.")),
+    Q("What can I use Peppin for?",
+      P("Building and keeping everyday habits: food, water, workouts, sleep, steps, weight, and personal goals you set in your own words. Peppin can also send you reminders and check-ins, and show your progress when you ask for it.")),
+    Q("How does Peppin learn about me?",
+      P("From what you tell it. Your goals, routines and preferences shape how Peppin replies and what it suggests later. You're always in control of what you share, and you can correct Peppin at any time."))
+  ]},
+
+  { title: "Tracking & logging", intro: "Logging works by conversation. No forms, no searching.", items: [
+    Q("How do I log food?",
+      P("Tell Peppin what you ate in plain words, like “had eggs and toast” or “chicken salad for lunch”. You can also send a photo of your meal, a barcode, or a nutrition label."),
+      P("Nutrition numbers are estimates. If one looks off, just tell Peppin and it will update it.")),
+    Q("How do I log exercise?",
+      P("Say what you did and roughly how long, like “45 minutes at the gym” or “went for a 20 minute run”. Peppin records workouts in minutes.")),
+    Q("How do I log water?",
+      P("Text an amount, like “16 oz of water” or “finished another bottle”. Peppin understands cups, ounces, millilitres and litres. Including an amount helps it keep an accurate total.")),
+    Q("How do I log sleep?",
+      P("Tell Peppin how long you slept, like “slept 7 hours”.")),
+    Q("I logged something wrong. How do I fix it?",
+      P("Just say so. “Delete that” removes the most recent thing Peppin logged. You can also correct it directly, like “that was two eggs, not three” or “that was dinner, not lunch”."),
+      P("If a correction doesn't land the way you expected, tell Peppin again in different words, or email team@peppin.ai.")),
+    Q("What if Peppin misunderstands a message?",
+      P("It happens, especially with short or ambiguous messages. Correct it in your next message and Peppin will update what it recorded. Adding a detail, like an amount or a time, usually clears things up.")),
+    Q("How does conversational logging work?",
+      P("You write naturally and Peppin works out what you meant: what kind of thing it was, the amount, and when. It confirms what it logged in its reply, so you can catch anything that isn't right straight away."))
+  ]},
+
+  { title: "Reminders", intro: "Ask for reminders in your own words, and change them the same way.", items: [
+    Q("How do reminders work?",
+      P("Once you've set up a habit, Peppin can check in at the times that suit you. You can also ask for one-off personal reminders. Reminders arrive as normal messages in your Peppin conversation.")),
+    Q("How do I ask Peppin to remind me about something?",
+      P("Ask naturally and include a time, like “remind me to call mom at 6” or “remind me to take out the trash tonight”. Peppin confirms the reminder once it's set.")),
+    Q("How do I change a reminder?",
+      P("Tell Peppin what to change, like “move my walk reminder to 6pm” or “reschedule my walk reminder to tomorrow at 9am”.")),
+    Q("How do I stop a reminder?",
+      P("Reply to a reminder with “turn that off”, name the one you mean, like “cancel my dentist reminder” or “no more water reminders”, or send “stop reminders” to turn them all off."),
+      P("Changed your mind? Send something like “water reminders back on”.")),
+    Q("My reminders aren't showing up. What should I check?",
+      STEPS(
+        "Make sure you finished setting up with Peppin. Reminders start after setup is complete.",
+        "Check that Peppin knows your time zone, so reminders arrive at the right local time. You can simply tell it where you are.",
+        "Make sure you haven't turned reminders off. If you have, ask Peppin to turn them back on.",
+        "Check that the Peppin conversation isn't muted and that Focus or Do Not Disturb isn't hiding it.",
+        "If they still don't arrive, email team@peppin.ai and tell us which reminder you expected and when."
+      ))
+  ]},
+
+  { title: "Personalization", intro: "Peppin gets more useful the more it knows about your routine.", items: [
+    Q("How does Peppin personalize my experience?",
+      P("Peppin may use what you share, like your goals, your usual meals, and when you tend to work out, to make future conversations and suggestions more relevant to you.")),
+    Q("Peppin remembered something wrong. What do I do?",
+      P("Correct it in the conversation, like “I don't eat meat” or “I work out in the mornings now”. Peppin will use the corrected information from then on.")),
+    Q("My goals or preferences changed.",
+      P("Tell Peppin, the same way you'd tell a friend. “I want to focus on sleep now” or “I'm training for a half marathon” is enough."))
+  ]},
+
+  { title: "Account & technical issues", intro: "If something isn't working, start here.", items: [
+    Q("My messages aren't sending",
+      STEPS(
+        "Try sending the message again.",
+        "Check your internet or mobile connection.",
+        "Make sure iMessage is on and set to send from your phone number, not only an Apple ID email. On iPhone, look under Settings, Apps, Messages, Send & Receive.",
+        "Close and reopen the Messages app.",
+        "If it still won't send, email team@peppin.ai."
+      )),
+    Q("Peppin isn't responding",
+      P("Peppin usually replies within a few seconds. If it's gone quiet, give it a minute, then send your message again. Check your connection and that the message shows as delivered."),
+      P("If Peppin still doesn't reply, email team@peppin.ai with roughly when you sent the message.")),
+    Q("I can't find a feature",
+      P("Some features are still being rolled out, and not everything is available to everyone yet. Ask Peppin directly, like “can you track steps?”, or email team@peppin.ai and we'll let you know.")),
+    Q("Something incorrect is showing up",
+      P("For a log or a detail Peppin has wrong, correct it in the conversation. If your progress page shows something that doesn't match what you told Peppin, text “dashboard” to open a fresh link, and email team@peppin.ai if it's still wrong.")),
+    Q("How do I see my progress?",
+      P("Text Peppin “dashboard” or “show me my progress” and it will send you a link to your personal page.")),
+    Q("How do I delete my data or my account?",
+      P("Text Peppin “delete my account” (or “reset”). Peppin will explain what that removes and ask you to confirm by replying “reset” within 10 minutes. Confirming permanently deletes your logs, habits, reminders, progress, and what Peppin remembers about you. It can't be undone."),
+      P("Peppin keeps your phone number and a minimal account record so that you can keep texting it afterwards. To have those removed as well, email team@peppin.ai and include the phone number you use with Peppin."),
+      P("Deleting your data doesn't cancel a paid subscription. Cancel your subscription first — see ‘How do I cancel?’ below. More detail is in our [[Privacy Policy]]."))
+  ]},
+
+  { title: "Billing & subscription", intro: "Payments for Peppin are processed by Stripe.", items: [
+    Q("I have a question about my subscription",
+      P("Your price, billing cadence and any trial are shown at checkout before you're charged. You can also ask Peppin about your subscription in the conversation, or email team@peppin.ai.")),
+    Q("How do I cancel?",
+      P("Use the link in your Stripe receipt email to manage or cancel your subscription. Cancelling stops future charges. If you can't find the email, write to team@peppin.ai and we'll help."),
+      P("Peppin subscriptions aren't purchased through Apple, so they won't appear in your Apple ID subscriptions.")),
+    Q("I have a billing problem or an unexpected charge",
+      P("Email team@peppin.ai with the date and amount of the charge and the email address on your receipt. Please don't send full card numbers. We'll look into it and get back to you.")),
+    Q("Can I get a refund?",
+      P("Email team@peppin.ai with your receipt details and what happened, and we'll review your request. Our [[Terms of Service]] cover subscriptions and payment."))
+  ]},
+
+  { title: "Privacy & data", intro: "Straightforward guidance about what you share.", items: [
+    Q("What should I share with Peppin?",
+      P("Only what you're comfortable sharing. Peppin works fine for habit tracking without detailed personal or health information, so share as much or as little as feels right.")),
+    Q("Who can I ask about my data?",
+      P("Email team@peppin.ai with any question about your account or your data. Our [[Privacy Policy]] explains what we collect, how it's used, and your choices.")),
+    Q("Does Peppin use AI?",
+      P("Yes. Peppin uses AI to understand your messages and photos and to write its replies. The [[Privacy Policy]] explains how that processing works and which kinds of providers are involved."))
+  ]},
+];
+
+class Component extends DCLogic {
+  state = { toc: false, open: {} };
+
+  toggle(id) {
+    this.setState((s) => ({ open: Object.assign({}, s.open, { [id]: !s.open[id] }) }));
+  }
+
+  renderVals() {
+    const tocOpen = this.state.toc;
+    return {
+      toggleToc: () => this.setState((s) => ({ toc: !s.toc })),
+      tocLabel: tocOpen ? "Hide topics" : "Topics",
+      tocExpanded: tocOpen ? "true" : "false",
+      tocListRef: (el) => { if (el) el.setAttribute("data-open", tocOpen ? "true" : "false"); },
+      categories: CATEGORIES.map((c, ci) => {
+        const anchor = c.title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        return {
+          title: c.title,
+          intro: c.intro,
+          anchor,
+          items: c.items.map((item, qi) => {
+            const id = anchor + "-" + (qi + 1);
+            const isOpen = !!this.state.open[id];
+            return {
+              q: item.q,
+              btnId: id + "-q",
+              panelId: id + "-a",
+              expanded: isOpen ? "true" : "false",
+              // hidden="{{ }}": a false value removes the attribute, a string keeps it.
+              hidden: isOpen ? false : "hidden",
+              divider: qi === 0 ? "0" : "1px solid rgba(43,36,52,0.08)",
+              toggle: () => this.toggle(id),
+              blocks: item.blocks.map((b) => ({
+                isPara: b.kind === "para",
+                isSteps: b.kind === "steps",
+                parts: b.kind === "para" ? parts(b.text) : [],
+                items: b.kind === "steps" ? b.items.map((t) => ({ parts: parts(t) })) : [],
+              })),
+            };
+          }),
+        };
+      }),
+    };
+  }
+}
+var app = document.getElementById('app');
+window.dcMount(app, TPL, Component, { embedded: false });
+wireSms(app);
+})();
+</script>
+</body>
+</html>

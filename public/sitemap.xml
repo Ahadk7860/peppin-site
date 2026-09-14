@@ -4,6 +4,7 @@
   <url><loc>https://peppin.ai/glp</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://peppin.ai/busy</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://peppin.ai/moms</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://peppin.ai/support</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://peppin.ai/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://peppin.ai/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

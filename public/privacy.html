@@ -20,8 +20,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/assets/peppin/stage-4/beanie.webp">
-<link rel="preload" as="image" href="/assets/bg/cosy-corner.webp">
 <style>
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -183,10 +181,14 @@
     var all = root.querySelectorAll ? root.querySelectorAll("*") : [];
     for (var i = -1; i < all.length; i++) {
       var el = i === -1 ? root : all[i];
-      if (el.nodeType !== 1 || el.__dcBound) continue;
-      el.__dcBound = true;
+      if (el.nodeType !== 1) continue;
+      // Tracked per event type, not per element: a node patch() keeps can gain a handler type on a
+      // later render, and a single "already bound" flag would silently never listen for it.
+      el.__dcBound = el.__dcBound || {};
       if (el.__dcOn) {
         for (var type in el.__dcOn) {
+          if (el.__dcBound[type]) continue;
+          el.__dcBound[type] = true;
           (function (node, t) {
             node.addEventListener(t, function (ev) {
               var h = node.__dcOn && node.__dcOn[t];
@@ -195,7 +197,12 @@
           })(el, type);
         }
       }
-      if (el.__dcHover) {
+      if (el.__dcHover && !el.__dcBound.__hover) {
+        el.__dcBound.__hover = true;
+        // The resting style must be captured here. patch() also sets __dcBase, but a node that is
+        // never patched (anything on a page that does not re-render, like the legal pages) had it
+        // undefined, so mouseleave restored "" and wiped every inline style off the element.
+        if (el.__dcBase === undefined) el.__dcBase = el.getAttribute("style") || "";
         (function (node) {
           node.addEventListener("mouseenter", function () {
             node.setAttribute("style", (node.__dcBase || node.getAttribute("style") || "") + ";" + node.__dcHover);
@@ -327,6 +334,7 @@ var TPL = withSms(`<helmet>
         <span style="font-size:20px;font-weight:700;letter-spacing:-0.02em;color:#2B2434">Peppin</span>
       </a>
       <div style="display:flex;align-items:center;gap:18px">
+        <a href="/support" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Support</a>
         <span style="font-size:15px;font-weight:600;color:#2B2434">Privacy</span>
         <a href="/terms" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Terms</a>
       </div>
@@ -341,8 +349,8 @@ var TPL = withSms(`<helmet>
       <h1 style="font-size:clamp(32px,5vw,48px);font-weight:700;line-height:1.06;letter-spacing:-0.025em;margin:12px 0 0">Peppin Privacy Policy</h1>
       <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:20px">
         <span style="font-size:14px;font-weight:500;line-height:1.3;color:#5F5770;background:#EFEDF3;border-radius:9px;padding:8px 12px">Effective September 12, 2026</span>
-        <span style="font-size:14px;font-weight:500;line-height:1.3;color:#5F5770;background:#EFEDF3;border-radius:9px;padding:8px 12px">Last updated September 12, 2026</span>
-        <span style="font-size:14px;font-weight:500;line-height:1.3;color:#5F5770;background:#EFEDF3;border-radius:9px;padding:8px 12px">Version 1.0</span>
+        <span style="font-size:14px;font-weight:500;line-height:1.3;color:#5F5770;background:#EFEDF3;border-radius:9px;padding:8px 12px">Last updated September 13, 2026</span>
+        <span style="font-size:14px;font-weight:500;line-height:1.3;color:#5F5770;background:#EFEDF3;border-radius:9px;padding:8px 12px">Version 1.1</span>
       </div>
       <p style="font-size:18px;font-weight:400;line-height:1.65;color:#3D3648;margin:22px 0 0;text-wrap:pretty">Peppin is a general-purpose habit-tracking and accountability service. This Privacy Policy explains how Enterprise Strategy Solutions LLC, doing business as Peppin (“Peppin,” “we,” “us,” or “our”), collects, uses, discloses, and protects information when you use Peppin.</p>
       <p style="font-size:18px;font-weight:400;line-height:1.65;color:#3D3648;margin:16px 0 0;text-wrap:pretty">You choose what habits, goals, messages, photos, and other information to provide.</p>
@@ -426,17 +434,21 @@ var TPL = withSms(`<helmet>
 
   <sc-if value="{{ showChrome }}" hint-placeholder-val="{{ true }}">
   <footer style="box-sizing:border-box;border-top:1px solid rgba(43,36,52,0.08)">
-    <div style="box-sizing:border-box;max-width:1140px;margin:0 auto;padding:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+    <div style="box-sizing:border-box;max-width:1140px;margin:0 auto;padding:22px 22px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
       <div style="display:flex;align-items:center;gap:9px">
         <img src="/assets/peppin/logo.webp" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover;display:block;flex:none">
         <span style="font-size:15px;font-weight:600;color:#2B2434">Peppin</span>
       </div>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px">
+        <a href="/support" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Support</a>
         <a href="/privacy" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Privacy</a>
         <a href="/terms" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">Terms</a>
         <a href="mailto:team@peppin.ai" style="font-size:15px;font-weight:500;color:#5F5770;text-decoration:none">team@peppin.ai</a>
-        <span style="font-size:15px;font-weight:400;color:#5F5770">© 2026 Peppin</span>
       </div>
+    </div>
+    <div style="box-sizing:border-box;max-width:1140px;margin:0 auto;padding:0 22px calc(22px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:4px 14px">
+      <span style="font-size:13px;font-weight:400;line-height:1.5;color:#5F5770">Copyright © 2026 Peppin</span>
+      <span style="font-size:13px;font-weight:400;line-height:1.5;color:#5F5770">Owned by Enterprise Strategy Solutions</span>
     </div>
   </footer>
   </sc-if>
@@ -477,9 +489,9 @@ const SECTIONS = [
     L("provide the Service;", "respond to messages;", "remember your habits;", "schedule reminders;", "provide accountability;", "track completion;", "manage rewards;", "grow and customize your Peppin;", "personalize the experience;", "operate group challenges;", "analyze photos you voluntarily submit;", "provide support;", "troubleshoot;", "maintain security;", "detect abuse and fraud;", "improve product functionality;", "analyze usage;", "comply with law;", "enforce our Terms;", "communicate with you."),
   ]},
   { title: "AI Processing", blocks: [
-    T("Peppin uses AI models, automated systems, image-analysis systems, and service providers to process content."),
-    T("Information you submit may be processed by providers that supply AI, infrastructure, messaging, hosting, analytics, or related functionality on Peppin's behalf."),
-    T("These providers process data according to our instructions and applicable contractual restrictions."),
+    T("Peppin uses AI to understand the messages, photos and voice notes you send, to work out what to record, and to write its replies."),
+    T("To do this, content you send to Peppin is processed by a third-party AI provider acting on our behalf. We currently use Google's Gemini models. Content is sent to an AI provider only to operate the features you use."),
+    T("Other service providers support hosting, databases, message delivery and payments. They process information on our instructions and under contractual restrictions."),
   ]},
   { title: "Model Training and Product Improvement", blocks: [
     STRONG("Peppin does not use private conversation content to train general-purpose AI models without your permission."),
@@ -504,6 +516,8 @@ const SECTIONS = [
   ]},
   { title: "Sale and Advertising", blocks: [
     STRONG("Peppin does not sell the contents of your private conversations."),
+    T("We do not use the content of your conversations with Peppin, including any health-related information you choose to share, for advertising."),
+    T("Our marketing website, peppin.ai, uses the Meta Pixel to measure how people find Peppin and how our advertising performs. The Peppin conversation and the Peppin iMessage app do not use it."),
     T("We use analytics services to understand how the Service is used. If we ever introduce a practice that qualifies as selling or sharing personal information under applicable state law, we will update this Privacy Policy and provide the opt-out required by that law."),
   ]},
   { title: "Data Retention", blocks: [
@@ -522,14 +536,16 @@ const SECTIONS = [
     T("We may need to verify your identity before completing certain requests."),
   ]},
   { title: "Account Deletion", blocks: [
-    T("You can ask us to delete your account, and where technically available you can start deletion from the product's settings."),
-    T("Subject to legal and technical exceptions, deletion covers your:"),
-    L("account;", "habits;", "messages;", "photos;", "progress;", "rewards;", "AI memory;", "personalization."),
-    T("Some records may remain where we are legally permitted or required to keep them, and copies may persist briefly in backups before they expire on their normal schedule."),
+    T("You can delete your Peppin data at any time by texting Peppin “delete my account” or “reset”. Peppin explains what will be removed and asks you to confirm by replying “reset” within 10 minutes. This cannot be undone."),
+    T("Confirming permanently deletes, subject to the exceptions below, your:"),
+    L("habits, goals and check-ins;", "logged meals, activity, sleep, weight and other entries, including entries created from photos;", "reminders;", "conversation history held by Peppin;", "what Peppin remembers about you, including personalization;", "progress, rewards and virtual items;", "connected integrations."),
+    T("After a reset, Peppin keeps your phone number and a minimal account record so that you can keep texting Peppin. To have your account deleted entirely, including your phone number, email team@peppin.ai with the phone number you use with Peppin."),
+    STRONG("Deleting your data does not cancel a paid subscription. Cancel first using the link in your Stripe receipt email."),
+    T("Messages already in your own Messages app are not affected. Some records may remain where we are legally permitted or required to keep them, such as payment records, and copies may persist briefly in backups before they expire on their normal schedule."),
   ]},
   { title: "Children", blocks: [
     T("Peppin is intended for adults aged 18 and older."),
-    T("We do not knowingly collect personal information from children under 13."),
+    T("We do not knowingly collect personal information from anyone under 18. If you believe someone under 18 has provided us with personal information, contact team@peppin.ai and we will delete it."),
   ]},
   { title: "International Users", blocks: [
     T("Information may be processed in countries other than where you live."),

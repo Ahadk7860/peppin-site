@@ -183,10 +183,14 @@
     var all = root.querySelectorAll ? root.querySelectorAll("*") : [];
     for (var i = -1; i < all.length; i++) {
       var el = i === -1 ? root : all[i];
-      if (el.nodeType !== 1 || el.__dcBound) continue;
-      el.__dcBound = true;
+      if (el.nodeType !== 1) continue;
+      // Tracked per event type, not per element: a node patch() keeps can gain a handler type on a
+      // later render, and a single "already bound" flag would silently never listen for it.
+      el.__dcBound = el.__dcBound || {};
       if (el.__dcOn) {
         for (var type in el.__dcOn) {
+          if (el.__dcBound[type]) continue;
+          el.__dcBound[type] = true;
           (function (node, t) {
             node.addEventListener(t, function (ev) {
               var h = node.__dcOn && node.__dcOn[t];
@@ -195,7 +199,12 @@
           })(el, type);
         }
       }
-      if (el.__dcHover) {
+      if (el.__dcHover && !el.__dcBound.__hover) {
+        el.__dcBound.__hover = true;
+        // The resting style must be captured here. patch() also sets __dcBase, but a node that is
+        // never patched (anything on a page that does not re-render, like the legal pages) had it
+        // undefined, so mouseleave restored "" and wiped every inline style off the element.
+        if (el.__dcBase === undefined) el.__dcBase = el.getAttribute("style") || "";
         (function (node) {
           node.addEventListener("mouseenter", function () {
             node.setAttribute("style", (node.__dcBase || node.getAttribute("style") || "") + ";" + node.__dcHover);
@@ -611,12 +620,16 @@ var MOBILE_TPL = withSms(`<helmet>
   </section>
 
   <footer style="border-top:1px solid rgba(43,36,52,0.08);padding:20px 20px calc(20px + env(safe-area-inset-bottom))">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:center">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;justify-content:center">
+      <a href="/support" style="font-size:15px;font-weight:500;color:#5F5770;padding:6px 0">Support</a>
       <a href="/privacy" style="font-size:15px;font-weight:500;color:#5F5770">Privacy</a>
       <a href="/terms" style="font-size:15px;font-weight:500;color:#5F5770">Terms</a>
       <a href="mailto:team@peppin.ai" style="font-size:15px;font-weight:500;color:#5F5770">team@peppin.ai</a>
     </div>
-    <div style="font-size:14px;font-weight:400;color:#5F5770;text-align:center;margin-top:12px">© 2026 Peppin</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;margin-top:10px;text-align:center">
+      <span style="font-size:13px;font-weight:400;line-height:1.5;color:#5F5770">Copyright © 2026 Peppin</span>
+      <span style="font-size:13px;font-weight:400;line-height:1.5;color:#5F5770">Owned by Enterprise Strategy Solutions</span>
+    </div>
   </footer>
 
   <sc-if value="{{ showSticky }}" hint-placeholder-val="{{ false }}">
@@ -1017,17 +1030,21 @@ var DESKTOP_TPL = withSms(`<helmet>
   </sc-if>
 
   <footer style="border-top:1px solid rgba(43,36,52,0.08)">
-    <div style="max-width:1140px;margin:0 auto;padding:24px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+    <div style="max-width:1140px;margin:0 auto;padding:24px 22px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
       <div style="display:flex;align-items:center;gap:9px">
         <img src="/assets/peppin/logo.webp" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;display:block;flex:none">
         <span style="font:700 16px/1 'Instrument Sans',sans-serif;color:#2B2434">Peppin</span>
       </div>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px">
+        <a href="/support" style="font:600 15px/1.4 'Instrument Sans',sans-serif;color:#5F5770;text-decoration:none" style-hover="color:#2B2434">Support</a>
         <button type="button" onClick="{{ goPrivacy }}" style="border:0;background:transparent;cursor:pointer;padding:0;font:600 15px/1.4 'Instrument Sans',sans-serif;font-family:'Instrument Sans',sans-serif;color:#5F5770" style-hover="color:#2B2434">Privacy</button>
         <button type="button" onClick="{{ goTerms }}" style="border:0;background:transparent;cursor:pointer;padding:0;font:600 15px/1.4 'Instrument Sans',sans-serif;font-family:'Instrument Sans',sans-serif;color:#5F5770" style-hover="color:#2B2434">Terms</button>
         <a href="mailto:team@peppin.ai" style="font:600 15px/1.4 'Instrument Sans',sans-serif;color:#5F5770;text-decoration:none" style-hover="color:#2B2434">team@peppin.ai</a>
-        <span style="font:600 15px/1.4 'Instrument Sans',sans-serif;color:#8A8395">© 2026 Peppin</span>
       </div>
+    </div>
+    <div style="max-width:1140px;margin:0 auto;padding:0 22px 22px;display:flex;flex-wrap:wrap;gap:4px 14px">
+      <span style="font-size:13px;font-weight:400;line-height:1.5;color:#5F5770">Copyright © 2026 Peppin</span>
+      <span style="font-size:13px;font-weight:400;line-height:1.5;color:#5F5770">Owned by Enterprise Strategy Solutions</span>
     </div>
   </footer>
 
@@ -1101,8 +1118,9 @@ const MENU = [
   { label: "The science", href: "#m-science" },
   { label: "How it works", href: "#m-loop" },
   { label: "Peppin", href: "#m-grow" },
-  { label: "Privacy", href: "Peppin Privacy Policy V2.dc.html" },
-  { label: "Terms", href: "Peppin Terms of Service V2.dc.html" },
+  { label: "Support", href: "/support" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
 ];
 
 const AVATARS = [
@@ -1269,6 +1287,13 @@ class Component extends DCLogic {
   state = { habit: "gym", heroIdx: 0, layerA: true, scienceOpen: false, view: "home" };
 
   go(view) {
+    // The legal views were mounted in place with <dc-import>, a design-tool component loader that
+    // production does not have, so on the live site Privacy and Terms swapped the page to an empty
+    // body. They are real pages with their own URLs; go there. Mobile already links to them.
+    if (view === "privacy" || view === "terms") {
+      window.location.assign("/" + view);
+      return;
+    }
     this.setState({ view });
     window.scrollTo(0, 0);
   }

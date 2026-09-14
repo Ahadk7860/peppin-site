@@ -320,12 +320,16 @@
   </section>
 
   <footer style="border-top:1px solid rgba(43,36,52,0.08);padding:20px 20px calc(20px + env(safe-area-inset-bottom))">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:center">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;justify-content:center">
+      <a href="/support" style="font-size:15px;font-weight:500;color:#5F5770;padding:6px 0">Support</a>
       <a href="Peppin Privacy Policy V2.dc.html" style="font-size:15px;font-weight:500;color:#5F5770">Privacy</a>
       <a href="Peppin Terms of Service V2.dc.html" style="font-size:15px;font-weight:500;color:#5F5770">Terms</a>
       <a href="mailto:team@peppin.ai" style="font-size:15px;font-weight:500;color:#5F5770">team@peppin.ai</a>
     </div>
-    <div style="font-size:14px;font-weight:400;color:#5F5770;text-align:center;margin-top:12px">© 2026 Peppin</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;margin-top:10px;text-align:center">
+      <span style="font-size:13px;font-weight:400;line-height:1.5;color:#5F5770">Copyright © 2026 Peppin</span>
+      <span style="font-size:13px;font-weight:400;line-height:1.5;color:#5F5770">Owned by Enterprise Strategy Solutions</span>
+    </div>
   </footer>
 
   <sc-if value="{{ showSticky }}" hint-placeholder-val="{{ false }}">
@@ -425,6 +429,7 @@ const MENU = [
   { label: "The science", href: "#m-science" },
   { label: "How it works", href: "#m-loop" },
   { label: "Peppin", href: "#m-grow" },
+  { label: "Support", href: "/support" },
   { label: "Privacy", href: "Peppin Privacy Policy V2.dc.html" },
   { label: "Terms", href: "Peppin Terms of Service V2.dc.html" },
 ];
