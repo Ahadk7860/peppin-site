@@ -20,6 +20,11 @@ import io
 import os
 import re
 import shutil
+import subprocess
+import sys
+
+import content
+import seo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "design-src")
@@ -266,7 +271,15 @@ RUNTIME = r"""
       var frag = document.createElement("div");
       frag.innerHTML = template;
       walk(frag, inst.renderVals(), true);
-      if (first) {
+      if (first && el.hasAttribute("data-ssr")) {
+        // Prerendered at build time (tools/prerender.mjs). Adopt the existing DOM rather than
+        // replacing it: identical markup is kept node-for-node, so nothing flashes and the hero
+        // images are not re-created. patch() drops data-ssr, which is also what un-hides #app on
+        // phones, where the mobile composition replaces the prerendered desktop one.
+        patch(el, frag);
+        el.setAttribute("id", "app");
+        first = false;
+      } else if (first) {
         el.innerHTML = "";
         while (frag.firstChild) el.appendChild(frag.firstChild);
         bind(el);
@@ -330,6 +343,22 @@ def rewrite(markup):
     return markup
 
 
+
+def lazy_below_hero(markup, hero_open, hero_close):
+    """Adds loading=lazy + decoding=async to every <img> after the hero.
+
+    The desktop composition shipped all of its below-the-fold art eager (the mobile one already
+    lazy-loads), so a desktop visit downloaded every penguin render up front. Hero images are left
+    alone: lazy-loading the LCP candidate would slow the first paint it exists to speed up.
+    """
+    start = markup.find(hero_open)
+    if start == -1:
+        raise SystemExit("lazy_below_hero: hero marker %r not found" % hero_open)
+    end = markup.find(hero_close, start)
+    head, tail = markup[: end + len(hero_close)], markup[end + len(hero_close):]
+    tail = re.sub(r"<img\b(?![^>]*\bloading=)", '<img loading="lazy" decoding="async"', tail)
+    return head + tail
+
 def fix_logic(js):
     js = js.replace('"Peppin Privacy Policy V2.dc.html"', '"/privacy"')
     js = js.replace('"Peppin Terms of Service V2.dc.html"', '"/terms"')
@@ -347,17 +376,7 @@ PRELOAD = """<link rel="preload" as="image" href="/assets/peppin/stage-4/beanie.
 HEAD = """<meta charset="utf-8">
 {pixel}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{title}</title>
-<meta name="description" content="{desc}">
-<link rel="canonical" href="https://peppin.ai{route}">
-<meta name="robots" content="{robots}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Peppin">
-<meta property="og:url" content="https://peppin.ai{route}">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+{seo}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 {preload}<style>
@@ -373,6 +392,13 @@ HEAD = """<meta charset="utf-8">
       transition-duration:.001ms!important;scroll-behavior:auto!important}}
   }}
 </style>
+{extra_head}"""
+
+# The homepage prerenders the desktop composition. On phones the runtime replaces it with the
+# mobile one before first paint in practice; hiding it until then prevents a flash of the wrong
+# layout. Crawlers read the HTML regardless, and no-JS visitors get it back via <noscript>.
+HOME_SSR_GUARD = """<style>@media (max-width:760px){#app[data-ssr]{visibility:hidden}}</style>
+<noscript><style>#app[data-ssr]{visibility:visible!important}</style></noscript>
 """
 
 SMS_WIRING = r"""
@@ -397,11 +423,13 @@ SMS_WIRING = r"""
 """ % (SMS_NUMBER, SMS_BODY.replace('"', '\\"'))
 
 
-def page(route, title, desc, body, robots="index, follow"):
+def page(route, body):
+    r = seo.route_for(route)
     return (
         "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n"
-        + HEAD.format(pixel=PIXEL, title=title, desc=desc, route=route, robots=robots,
-                      preload=(PRELOAD if route == "/" else ""))
+        + HEAD.format(pixel=PIXEL, seo=seo.head_tags(r),
+                      preload=(PRELOAD if route == "/" else ""),
+                      extra_head=(HOME_SSR_GUARD if route == "/" else ""))
         + "</head>\n<body>\n" + body + "\n</body>\n</html>\n"
     )
 
@@ -419,6 +447,7 @@ def main():
     supp_m, supp_js = extract("peppin-support.dc.html")
 
     desk_m, mob_m, priv_m, term_m, supp_m = map(rewrite, (desk_m, mob_m, priv_m, term_m, supp_m))
+    desk_m = lazy_below_hero(desk_m, '<header id="top"', "</header>")
     desk_js, mob_js, priv_js, term_js, supp_js = map(fix_logic, (desk_js, mob_js, priv_js, term_js, supp_js))
 
     # ---- homepage: two deliberate compositions, one URL -------------------------------------
@@ -460,26 +489,56 @@ def main():
             "})();\n</script>"
         ) % (RUNTIME, SMS_WIRING, js_string(markup), logic)
 
-    pages = [
-        ("/", "index.html", "Peppin — One habit, one day at a time",
-         "Peppin is a habit companion you use by text. Pick one habit, and Peppin checks in, "
-         "keeps track, and grows as you keep showing up.", home_body, "index, follow"),
-        ("/privacy", "privacy.html", "Privacy Policy | Peppin",
-         "How Peppin collects, uses, protects and handles your information.",
-         legal(priv_m, priv_js), "index, follow"),
-        ("/support", "support.html", "Support | Peppin",
-         "Answers to common Peppin questions about getting started, logging, reminders, billing and "
-         "your data, plus how to reach the Peppin team at team@peppin.ai.",
-         legal(supp_m, supp_js), "index, follow"),
-        ("/terms", "terms.html", "Terms of Service | Peppin",
-         "The terms governing your use of Peppin.",
-         legal(term_m, term_js), "index, follow"),
+    generated = [
+        ("/", "index.html", home_body),
+        ("/support", "support.html", legal(supp_m, supp_js)),
+        ("/privacy", "privacy.html", legal(priv_m, priv_js)),
+        ("/terms", "terms.html", legal(term_m, term_js)),
     ]
 
-    for route, fname, title, desc, body, robots in pages:
-        html = page(route, title, desc, body, robots)
-        io.open(os.path.join(OUT, fname), "w", encoding="utf-8").write(html)
-        print("wrote public/%-13s %6.1f KB" % (fname, len(html.encode()) / 1024))
+    seo.build_brand_assets()
+
+    for route, fname, body in generated:
+        io.open(os.path.join(OUT, fname), "w", encoding="utf-8").write(page(route, body))
+
+    # Content pages register themselves: the sitemap and validation pick them up with no manual step.
+    for slug, pg in content.discover():
+        meta = pg["seo"]
+        seo.ROUTES.append(seo.Route(meta["path"], slug + ".html", meta["title"], meta["description"],
+                                    index=meta.get("index", True), kind="content",
+                                    reason=meta.get("reason", ""), og_type=meta.get("og_type", "article"),
+                                    sources=["content/%s.py" % slug]))
+        io.open(os.path.join(OUT, slug + ".html"), "w", encoding="utf-8").write(page(meta["path"], content.render(pg)))
+        print("wrote public/%s.html (content)" % slug)
+
+    # Prerender the client-rendered pages so their text, headings and links are in the HTML.
+    node = shutil.which("node") or "/Users/ahadkhot/.local/node/bin/node"
+    res = subprocess.run([node, os.path.join(HERE, "tools", "prerender.mjs")]
+                         + [os.path.join(OUT, f) for _, f, _ in generated])
+    if res.returncode != 0:
+        sys.exit("prerender failed")
+
+    for r in seo.ROUTES:
+        if r.kind == "static":
+            seo.patch_static_head(r)
+
+    seo.write_sitemap_and_robots()
+    rows, errors, warnings = seo.audit()
+
+    print()
+    print("%-28s %-8s %-6s %-9s %-7s %s" % ("URL", "INDEX", "H1", "PRERENDER", "LD+JSON", "INBOUND LINKS FROM"))
+    for row in rows:
+        print("%-28s %-8s %-6s %-9s %-7s %s" % (
+            row["url"].replace("https://", ""), "index" if row["index"] else "noindex", row["h1"],
+            "yes" if row["prerendered"] else "NO", "yes" if row["jsonld"] else "-",
+            ", ".join(row["inbound"]) or "(none)"))
+    for w in warnings:
+        print("WARN  " + w)
+    for e in errors:
+        print("ERROR " + e)
+    if errors:
+        sys.exit("SEO validation failed: %d error(s)" % len(errors))
+    print("\nSEO validation passed (%d warning(s))" % len(warnings))
 
 
 if __name__ == "__main__":

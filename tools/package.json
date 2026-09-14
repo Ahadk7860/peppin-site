@@ -1,0 +1,9 @@
+{
+  "name": "peppin-site-tools",
+  "private": true,
+  "description": "Build-time only. Prerenders the client-rendered pages so crawlers get real HTML. Never deployed.",
+  "type": "module",
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

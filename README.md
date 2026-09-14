@@ -87,3 +87,37 @@ the dashboard session cookie would cross it in clear text.
 
 `app.peppin.ai` is the host in every dashboard link Peppin texts a user. It is set by
 `PEPPIN_PUBLIC_URL` on the Railway service. Changing it breaks links already sent.
+
+## Build, SEO and publishing
+
+The site is built locally, then deployed:
+
+```bash
+(cd tools && npm install)   # first time only; jsdom, build-time only
+python3 build-site.py       # builds, prerenders, writes sitemap/robots, validates
+vercel deploy --prod
+```
+
+`build-site.py` exits non-zero if SEO validation fails. Do not deploy a failed build.
+
+**How SEO works here**
+
+- `seo.py` holds `ROUTES`, the single registry. Every `public/*.html` must be registered with an
+  explicit `index` decision; an unregistered page fails the build.
+- Heads for generated and content pages are written from the registry: title, description,
+  canonical, robots, Open Graph, Twitter, icons, and JSON-LD (WebSite + Organization on `/`).
+- `tools/prerender.mjs` runs each client-rendered page's own scripts in jsdom and writes the
+  result into the HTML, so crawlers get real text, headings and links without running JS.
+- `sitemap.xml` lists exactly the indexable routes (with `lastmod` from git); `robots.txt` allows
+  everything and points at the sitemap. Noindex pages stay crawlable so Google can see the noindex.
+- Validation fails on: unregistered pages, title/canonical/robots mismatches, missing description
+  or og:image or favicon, duplicate titles/descriptions, anything other than one `<h1>` on an
+  indexable prerendered page, and sitemap/index disagreements.
+
+**Adding an SEO page** (e.g. `/finch-alternative`)
+
+1. Create `content/finch-alternative.py` exporting `PAGE` (copy `content/science.py`). Write it for
+   the searcher's real question; use descriptive links like `[how Peppin's check-ins work](/support)`.
+2. Link to it from at least two existing pages.
+3. `python3 build-site.py` — it registers the route, adds it to the sitemap and validates it.
+4. Deploy, then in Search Console: URL Inspection → Test live URL → Request indexing.

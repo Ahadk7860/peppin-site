@@ -1,0 +1,8 @@
+# Only public/ is served, but nothing else needs uploading either: build tooling, design sources
+# and backups stay local. The site is built with `python3 build-site.py` before `vercel deploy`.
+tools
+design-src
+content
+.backups
+*.py
+__pycache__
