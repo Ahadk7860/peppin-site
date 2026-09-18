@@ -37,9 +37,9 @@ PIXEL = (
     "n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;"
     "s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}"
     "(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); "
-    "fbq('init', '946091378537055'); fbq('track', 'PageView');</script>\n"
+    "fbq('init', '1112130814840285'); fbq('track', 'PageView');</script>\n"
     '<noscript><img height="1" width="1" style="display:none" '
-    'src="https://www.facebook.com/tr?id=946091378537055&ev=PageView&noscript=1" alt=""/></noscript>\n'
+    'src="https://www.facebook.com/tr?id=1112130814840285&ev=PageView&noscript=1" alt=""/></noscript>\n'
     '<!-- End Meta Pixel Code -->'
 )
 
@@ -405,8 +405,12 @@ SMS_WIRING = r"""
   // The CTAs. iOS wants sms:<number>&body=, Android wants ?body= — the iOS form on Android
   // silently drops the prefilled text, which is the entire point of the link.
   var NUMBER = "%s", MESSAGE = "%s";
+  // Every first message carries where it came from: "(via site)" from the homepage, "(via glp)"
+  // from /glp, and so on. Peppin reads the tag off the first text and drops it before anything
+  // else sees the message; the growth ledger owns the codes. See /try for the ad doorway.
+  var ROUTE_CODE = (location.pathname.replace(/^\/+|\/+$/g, "") || "site").replace(/[^a-z0-9]/gi, "").toLowerCase().slice(0, 8) || "site";
   var SMS = "sms:" + NUMBER + (/Android/i.test(navigator.userAgent) ? "?" : "&") +
-            "body=" + encodeURIComponent(MESSAGE);
+            "body=" + encodeURIComponent(MESSAGE + " (via " + ROUTE_CODE + ")");
   // Substituted into the template once, before any render. Wiring it onto live nodes instead
   // would be undone on the next render, because patch() syncs href back from the template.
   function withSms(tpl) { return tpl.split('href="#" data-sms="1"').join('href="' + SMS + '" data-sms="1"'); }

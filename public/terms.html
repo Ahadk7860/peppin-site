@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <!-- Meta Pixel Code -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '946091378537055'); fbq('track', 'PageView');</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=946091378537055&ev=PageView&noscript=1" alt=""/></noscript>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '1112130814840285'); fbq('track', 'PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1112130814840285&ev=PageView&noscript=1" alt=""/></noscript>
 <!-- End Meta Pixel Code -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Terms of Service — Peppin</title>
@@ -1563,8 +1563,12 @@
   // The CTAs. iOS wants sms:<number>&body=, Android wants ?body= — the iOS form on Android
   // silently drops the prefilled text, which is the entire point of the link.
   var NUMBER = "+12135398443", MESSAGE = "wait a health companion that logs and grows with me?";
+  // Every first message carries where it came from: "(via site)" from the homepage, "(via glp)"
+  // from /glp, and so on. Peppin reads the tag off the first text and drops it before anything
+  // else sees the message; the growth ledger owns the codes. See /try for the ad doorway.
+  var ROUTE_CODE = (location.pathname.replace(/^\/+|\/+$/g, "") || "site").replace(/[^a-z0-9]/gi, "").toLowerCase().slice(0, 8) || "site";
   var SMS = "sms:" + NUMBER + (/Android/i.test(navigator.userAgent) ? "?" : "&") +
-            "body=" + encodeURIComponent(MESSAGE);
+            "body=" + encodeURIComponent(MESSAGE + " (via " + ROUTE_CODE + ")");
   // Substituted into the template once, before any render. Wiring it onto live nodes instead
   // would be undone on the next render, because patch() syncs href back from the template.
   function withSms(tpl) { return tpl.split('href="#" data-sms="1"').join('href="' + SMS + '" data-sms="1"'); }

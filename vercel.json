@@ -26,6 +26,12 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/go/:code",
+      "destination": "/try.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
