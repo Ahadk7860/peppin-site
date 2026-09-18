@@ -28,8 +28,8 @@
   ],
   "rewrites": [
     {
-      "source": "/go/:code",
-      "destination": "/try.html"
+      "source": "/go/:code([a-z][a-z0-9]{1,7})",
+      "destination": "/try"
     }
   ],
   "headers": [
