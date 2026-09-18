@@ -107,7 +107,9 @@ FOOTER = """<footer style="box-sizing:border-box;border-top:1px solid rgba(43,36
 # text is silently dropped, so it is corrected in the browser.
 SMS_SCRIPT = """<script>
 (function(){
-  var ios = "sms:%s&body=" + encodeURIComponent(%r);
+  // "(via <route>)" on the end of the first text says which page sent it; Peppin drops the tag.
+  var code = (location.pathname.replace(/^\/+|\/+$/g, "") || "site").replace(/[^a-z0-9]/gi, "").toLowerCase().slice(0, 8) || "site";
+  var ios = "sms:%s&body=" + encodeURIComponent(%r + " (via " + code + ")");
   var href = /Android/i.test(navigator.userAgent) ? ios.replace("&body=", "?body=") : ios;
   var links = document.querySelectorAll('[data-sms]');
   for (var i = 0; i < links.length; i++) {

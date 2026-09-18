@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <!-- Meta Pixel Code -->
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '946091378537055'); fbq('track', 'PageView');</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=946091378537055&ev=PageView&noscript=1" alt=""/></noscript>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '1112130814840285'); fbq('track', 'PageView');</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1112130814840285&ev=PageView&noscript=1" alt=""/></noscript>
 <!-- End Meta Pixel Code -->
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -108,8 +108,31 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-off
 
   // iOS wants sms:<number>&body=, Android wants sms:<number>?body=. Using the iOS form on
   // Android silently drops the prefilled text, which is most of the point of this link.
+  // THE DOORWAY. Every ad, post and video points at peppin.ai/go/<code> (rewritten to this page),
+  // or at /try?c=<code>. The code is a short lowercase slug the growth ledger minted for that
+  // creative. It rides on the end of the first text as "(via <code>)"; Peppin reads it off the
+  // message and drops it, so the person never sees anything unusual in the conversation. A tap
+  // is reported to the ledger with Meta's or Google's click id when the URL carried one, and
+  // nothing else: no name, no number, no cookie.
+  var pathCode = /^\/go\/([A-Za-z][A-Za-z0-9]{1,7})\/?$/.exec(location.pathname);
+  var queryCode = /^[A-Za-z][A-Za-z0-9]{1,7}$/.test(new URLSearchParams(location.search).get("c") || "")
+    ? new URLSearchParams(location.search).get("c") : null;
+  var CODE = (pathCode ? pathCode[1] : (queryCode || "try")).toLowerCase();
+  var TAGGED = MESSAGE + " (via " + CODE + ")";
   var isAndroid = /Android/i.test(navigator.userAgent);
-  var link = "sms:" + NUMBER + (isAndroid ? "?" : "&") + "body=" + encodeURIComponent(MESSAGE);
+  var link = "sms:" + NUMBER + (isAndroid ? "?" : "&") + "body=" + encodeURIComponent(TAGGED);
+  (function reportTap() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var payload = JSON.stringify({ code: CODE, fbclid: q.get("fbclid"), gclid: q.get("gclid") });
+      var url = "https://peppin-growth-production.up.railway.app/tap";
+      // text/plain on purpose: a "simple" request needs no preflight, so the beacon survives the
+      // page navigating away to Messages a few hundred milliseconds later.
+      if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([payload], { type: "text/plain" }));
+      else fetch(url, { method: "POST", body: payload, headers: { "content-type": "text/plain" }, keepalive: true }).catch(function () {});
+    } catch (e) {}
+    try { if (window.fbq) window.fbq("trackCustom", "doorway_tap", { code: CODE }); } catch (e) {}
+  })();
 
   var go = document.getElementById("go");
   var fallback = document.getElementById("fallback");
