@@ -150,6 +150,11 @@ ICONS = (
     '<meta name="theme-color" content="#F6F4F1">\n'
 )
 
+# Vercel Web Analytics for this static site. The Vercel project has Web Analytics enabled, and
+# Vercel serves this first-party route after deployment. Keep it in the shared head so generated,
+# content, and hand-written static pages all report page views without a framework runtime.
+VERCEL_ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>\n'
+
 
 def esc(s):
     return html.escape(s, quote=True)
@@ -177,7 +182,7 @@ def head_tags(r: Route) -> str:
         '<meta name="twitter:description" content="%s">' % esc(r.description),
         '<meta name="twitter:image" content="%s%s">' % (SITE, OG_IMAGE),
     ]
-    s = "\n".join(out) + "\n" + ICONS
+    s = "\n".join(out) + "\n" + ICONS + VERCEL_ANALYTICS
     for block in (r.jsonld or []):
         s += '<script type="application/ld+json">%s</script>\n' % json.dumps(block, ensure_ascii=False)
     return s
@@ -199,7 +204,7 @@ def patch_static_head(r: Route):
     p = os.path.join(PUBLIC, r.file)
     s = io.open(p, encoding="utf-8").read()
     s = re.sub(re.escape(STATIC_MARK_A) + r"[\s\S]*?" + re.escape(STATIC_MARK_B) + r"\n?", "", s)
-    extra = ICONS
+    extra = ICONS + VERCEL_ANALYTICS
     if 'property="og:image"' not in s:
         extra += '<meta property="og:image" content="%s%s">\n' % (SITE, OG_IMAGE)
         extra += '<meta property="og:image:width" content="%d">\n' % OG_IMAGE_W
@@ -352,6 +357,8 @@ def audit():
             errors.append("%s: no og:image" % tag)
         if 'rel="icon"' not in head:
             errors.append("%s: no favicon link" % tag)
+        if head.count(VERCEL_ANALYTICS.strip()) != 1:
+            errors.append("%s: expected exactly one Vercel Analytics script" % tag)
         if r.prerendered and r.index:
             # Only indexable pages have to stand on their own for a crawler. A noindex launcher
             # being thin is the point of it, not a defect.
