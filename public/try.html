@@ -7,13 +7,13 @@
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1112130814840285&ev=PageView&noscript=1" alt=""/></noscript>
 <!-- End Meta Pixel Code -->
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Text Peppin</title>
 <!-- seo:shared -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#F6F4F1">
+<meta name="theme-color" content="#FAF7F2">
 <meta property="og:image" content="https://peppin.ai/og/peppin.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,143 +34,537 @@
 <meta name="twitter:description" content="Your health companion, just a text away. Tap to open Messages.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/assets/try/waving.png">
 <style>
+/* Claude Design "Try Page Variations": screen 5a (Final) on a phone, 5b (Final, desktop) on a wide
+   viewport. One state, two layouts. Every colour, radius, font size, easing and keyframe is the
+   design's; nothing here is invented. */
 *{box-sizing:border-box}
-:root{--bg:#FAF7F2;--surface:#fff;--ink:#23202B;--muted:#5C5766;--faint:#6B6675;
-  --violet:#7A5AF8;--violet-deep:#5B3BE0;--line:rgba(35,32,43,.10)}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.6;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:32px 22px;text-align:center;overflow-wrap:break-word}
-.mark{font-family:Sora,system-ui,sans-serif;font-weight:700;font-size:21px;letter-spacing:-.02em;
-  color:var(--ink);text-decoration:none;margin-bottom:22px}
-/* The source art is a solid violet square with no alpha, so it is presented as a circular
-   avatar — the background becomes a brand-coloured disc rather than a box on the warm page. */
-.peng{width:clamp(112px,30vw,140px);height:auto;border-radius:50%;display:block;margin:0 0 18px;
-  box-shadow:0 16px 34px -18px rgba(35,32,43,.45)}
-@media (prefers-reduced-motion:no-preference){
-  .peng{animation:bob 5.5s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-8px) rotate(.6deg)}}
-}
-h1{font-family:Sora,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;line-height:1.08;
-  font-size:clamp(30px,7vw,42px);margin:0 0 14px;max-width:14em}
-.sub{color:var(--muted);margin:0 0 26px;max-width:26em}
-.bubble{display:inline-block;background:var(--violet);color:#fff;border-radius:22px 22px 6px 22px;
-  padding:13px 19px;font-size:16.5px;line-height:1.4;max-width:20em;margin:0 0 28px;text-align:left}
-.go{display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  background:var(--violet);color:#fff;text-decoration:none;font-weight:600;font-size:18px;
-  border-radius:999px;padding:17px 34px;min-width:238px;border:0;cursor:pointer;
-  font-family:inherit;box-shadow:0 14px 30px -14px rgba(122,90,248,.75)}
-.go:active{transform:translateY(1px)}
-.fallback{margin-top:26px;font-size:15.5px;color:var(--faint);max-width:24em}
-.num{font-family:Sora,system-ui,sans-serif;font-weight:600;font-size:19px;color:var(--ink);
-  letter-spacing:.01em;display:inline-block;margin-top:6px}
-.copy{background:none;border:0;color:var(--violet-deep);font:inherit;font-size:15px;
-  text-decoration:underline;cursor:pointer;padding:6px;margin-top:2px}
-.note{margin-top:34px;font-size:13.5px;color:var(--faint);max-width:30em}
-a{color:var(--violet-deep)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
-@media (prefers-reduced-motion:no-preference){
-  .go{transition:transform .12s ease}
+body{margin:0;background:#EFEBE4;color:#23202B;font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+a{color:#5B3BE0}a:hover{color:#7A5AF8}
+input::placeholder{color:#8E8898}
+button{font-family:inherit}
+button:disabled{cursor:default}
+.ms{font-family:'Material Symbols Rounded';line-height:1;display:inline-block;overflow:hidden;font-variation-settings:'wght' 450}
+h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-spacing:-.045em}
+
+@keyframes pepBob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-5px) rotate(.6deg)}}
+@keyframes pepHop{0%{transform:translateY(0)}40%{transform:translateY(-6px) scale(1.15)}100%{transform:translateY(0)}}
+@keyframes pepWave{0%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+@keyframes pepPop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes pepIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pepPoseA{from{opacity:.2;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes pepPoseB{from{opacity:.2;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes pepSheen{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes pepSlide{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes pepFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
+
+/* Shared pieces (the same values on both layouts unless a layout overrides them). */
+.dots{display:flex;gap:6px;align-items:center}
+.dot{height:8px;border-radius:999px;width:8px;background:rgba(35,32,43,.16);transition:width 340ms cubic-bezier(.3,1.6,.5,1),background-color 340ms}
+.dot.done{background:rgba(91,59,224,.45)}
+.dot.cur{width:28px;background:#5B3BE0}
+.skip{background:none;border:0;padding:10px 0 10px 10px;font:600 16px 'Hanken Grotesk';color:#5C5766;cursor:pointer;visibility:hidden}
+.skip.on{visibility:visible}
+.cta{width:100%;flex:none;height:64px;border:0;border-radius:999px;font:600 19px 'Hanken Grotesk';color:#fff;background:linear-gradient(100deg,#8B6CFF 0%,#5B3BE0 38%,#4652EE 70%,#5AA7FF 100%);background-size:220% 100%;animation:pepSheen 6s ease-in-out infinite alternate;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px -14px rgba(76,64,230,.75);display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:opacity 260ms,transform 120ms;text-decoration:none}
+.cta:active{transform:scale(.97)}
+.cta.dim{opacity:.4}
+.name{width:100%;height:62px;border-radius:22px;border:2px solid rgba(35,32,43,.12);background:#fff;padding:0 20px;font:600 21px Sora;letter-spacing:-.02em;color:#23202B;outline:none;transition:border-color 160ms,box-shadow 160ms}
+.name:focus{border-color:#7A5AF8;box-shadow:0 0 0 4px rgba(122,90,248,.12)}
+.terms{margin:12px 0 0;text-align:center;font-size:12.5px;line-height:1.5;color:#6B6675}
+.card{position:relative;z-index:1;background:#fff;border-radius:28px;border:1px solid rgba(35,32,43,.07);box-shadow:0 1px 2px rgba(35,32,43,.04),0 18px 40px -24px rgba(35,32,43,.28);padding:20px 18px 12px}
+.label{font:600 14px 'Hanken Grotesk';color:#6B6675;padding-left:4px}
+.seg{margin-top:10px;height:100px;border-radius:18px;background:#F3EFE8;padding:4px}
+.seg .grid{position:relative;height:100%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+.seg .ind{position:absolute;width:33.333%;height:50%;top:0;left:0;opacity:0;border-radius:14px;background:linear-gradient(135deg,#8B6CFF 0%,#5B3BE0 55%,#4652EE 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 14px -6px rgba(76,64,230,.6);transition:left 320ms cubic-bezier(.3,1.35,.5,1),top 320ms cubic-bezier(.3,1.35,.5,1),opacity 200ms}
+.seg button{position:relative;z-index:1;background:none;border:0;border-radius:14px;font:600 15.5px Sora;letter-spacing:-.02em;color:#23202B;cursor:pointer;transition:color 200ms,transform 120ms}
+.seg button:active{transform:scale(.94)}
+.seg button.on{color:#fff}
+.rule{height:1px;background:rgba(35,32,43,.07);margin:18px 4px 16px}
+.rows{margin-top:6px;display:flex;flex-direction:column}
+.row{height:54px;border:0;border-radius:16px;background:#fff;padding:0 12px 0 6px;display:flex;align-items:center;justify-content:space-between;font:600 17px 'Hanken Grotesk';color:#23202B;cursor:pointer;transition:background-color 200ms,transform 120ms}
+.row:active{transform:scale(.98)}
+.row.on{background:#F4F1FE}
+.ring{width:24px;height:24px;border-radius:50%;border:2px solid rgba(35,32,43,.22);display:flex;align-items:center;justify-content:center;transition:border-color 200ms}
+.row.on .ring{border-color:#5B3BE0}
+.ring i{width:12px;height:12px;border-radius:50%;background:#5B3BE0;transform:scale(0);transition:transform 260ms cubic-bezier(.3,1.6,.5,1)}
+.row.on .ring i{transform:scale(1)}
+.tiles{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{height:100px;border-radius:24px;border:1px solid rgba(35,32,43,.10);background:#fff;color:#23202B;padding:14px 12px 12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;box-shadow:0 1px 2px rgba(35,32,43,.05),0 8px 20px -14px rgba(35,32,43,.25);cursor:pointer;transition:color 200ms,transform 120ms}
+.tile:active{transform:scale(.95)}
+.tile .ms{font-size:26px;width:26px;color:#5B3BE0}
+.tile .l{font:600 14.5px/1.2 'Hanken Grotesk'}
+.tile.on{background:linear-gradient(135deg,#8B6CFF 0%,#5B3BE0 55%,#4652EE 100%);border-color:transparent;color:#fff}
+.tile.on .ms{color:#fff}
+.tile.hop .ms{animation:pepHop 320ms cubic-bezier(.3,1.5,.5,1)}
+.other{margin-top:10px;height:50px;border-radius:18px;border:1.5px solid rgba(35,32,43,.14);background:#fff;padding:0 18px;font:500 16px 'Hanken Grotesk';color:#23202B;outline:none;animation:pepIn 260ms ease-out;display:none;width:100%}
+.other.on{display:block}
+.other:focus{border-color:#7A5AF8}
+.spacer{flex:1}
+.pose.a{animation:pepPoseA 380ms cubic-bezier(.3,1.5,.5,1)}
+.pose.b{animation:pepPoseB 380ms cubic-bezier(.3,1.5,.5,1)}
+.scene{border-radius:32px;background:linear-gradient(180deg,#E3EEFA 0%,#EEE9FB 100%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+
+/* ---------------------------------------------------------------- 5a: the phone ---------- */
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.frame{width:100%;height:100%}
+.device{position:relative;width:100%;height:100%;background:#FAF7F2;color:#23202B;overflow:hidden}
+@supports (overflow:clip){.device{overflow:clip}}
+.hdr{position:absolute;top:0;left:0;right:0;height:100px;padding:54px 24px 0;display:flex;align-items:center;justify-content:space-between;z-index:3}
+@supports (padding-top:env(safe-area-inset-top)){.device .hdr{padding-top:max(54px,calc(env(safe-area-inset-top) + 18px))}}
+.viewport{position:absolute;top:100px;left:0;right:0;bottom:0;overflow:hidden}
+@supports (overflow:clip){.viewport{overflow:clip}}
+.track{display:flex;width:400%;height:100%;transform:translate3d(0,0,0);transition:transform 350ms cubic-bezier(.28,1.5,.5,1)}
+.screen{width:25%;height:100%;display:flex;flex-direction:column;opacity:.3;transition:opacity 300ms}
+.screen.cur{opacity:1}
+.s1{padding:12px 20px 30px}
+.s2,.s3,.s4{padding:24px 24px 30px}
+@supports (padding-bottom:env(safe-area-inset-bottom)){.device .screen{padding-bottom:max(30px,calc(env(safe-area-inset-bottom) + 12px))}}
+.s1 .scene{flex:1;min-height:0;padding-top:18px}
+.s1 .scene img{height:92%;max-height:250px;object-fit:contain;object-position:center bottom;display:block;animation:pepBob 5s ease-in-out infinite}
+.s1 .copy{padding:0 4px}
+.s1 h1{margin-top:22px;font-size:46px;line-height:1.0}
+.s1 .lead{margin:10px 0 0;font:500 19px/1.35 'Hanken Grotesk';color:#5C5766}
+.s1 .name{margin-top:18px}
+.s1 .cta{margin-top:14px}
+.s2 h2{font-size:46px;line-height:1.02}
+.about{position:relative;margin-top:84px}
+.about .peek{position:absolute;right:6px;top:-104px;height:118px;object-fit:contain;z-index:0;animation:pepBob 5s ease-in-out infinite}
+.s3 .top{display:flex;gap:8px;align-items:flex-end;justify-content:space-between}
+.s3 h2{font-size:38px;line-height:1.04}
+.s3 .sub{margin-top:10px;font:500 16px 'Hanken Grotesk';color:#6B6675}
+.s3 .pose{width:100px;height:100px;flex:none;object-fit:contain;object-position:center bottom}
+.s4 h2{font-size:46px;line-height:1.02}
+.s4 .ghost{margin-top:4px;font:600 46px/1.02 Sora;letter-spacing:-.045em;color:#7D7788}
+.s4 .lead{margin:16px 0 0;font:500 16px/1.45 'Hanken Grotesk';color:#5C5766}
+.contact{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.avatar{width:168px;height:168px;border-radius:50%;padding:5px;background:#fff;box-shadow:0 1px 2px rgba(35,32,43,.06),0 24px 48px -24px rgba(76,64,230,.55)}
+.s4.cur .avatar{animation:pepPop 420ms cubic-bezier(.3,1.5,.5,1) 120ms both}
+.avatar div{animation:pepBob 5s ease-in-out 1s infinite;width:100%;height:100%}
+.avatar img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
+.who{display:flex;flex-direction:column;align-items:center;gap:2px}
+.s4.cur .who{animation:pepIn 340ms ease-out 260ms both}
+.who b{font:600 24px/1.1 Sora;letter-spacing:-.03em}
+.sent{position:absolute;top:100px;left:0;right:0;bottom:0;padding:12px 20px 30px;display:none;flex-direction:column;background:#FAF7F2;animation:pepFade 280ms ease-out;z-index:5}
+.sent.on{display:flex}
+.sent .scene{flex:1;min-height:0;animation:pepIn 380ms cubic-bezier(.3,1.3,.5,1) both}
+.sent .scene img{height:86%;max-height:330px;object-fit:contain;display:block;animation:pepWave 900ms ease-in-out 500ms 1;transform-origin:50% 95%}
+.sent h2{margin:22px 4px 0;font-size:40px;line-height:1.04;animation:pepIn 340ms ease-out 150ms both}
+
+/* ---------------------------------------------------------------- 5b: the desktop -------- */
+.desk{display:none;position:fixed;inset:0;align-items:center;justify-content:center;padding:24px}
+.desk-card{width:1280px;height:800px;flex:none;border-radius:22px;border:1px solid rgba(35,32,43,.12);background:#FAF7F2;overflow:hidden;display:grid;grid-template-columns:560px 1fr;box-shadow:0 30px 60px -36px rgba(35,32,43,.35);transform-origin:center center}
+.desk-art{margin:16px;border-radius:32px;background:linear-gradient(180deg,#E3EEFA 0%,#EEE9FB 100%);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.desk-brand{position:absolute;top:28px;left:30px;display:flex;align-items:center;gap:10px}
+.desk-brand img{width:36px;height:36px;border-radius:50%}
+.desk-brand span{font:600 20px Sora;letter-spacing:-.03em}
+.desk-art .art{display:none;object-fit:contain}
+.desk-art .art.on{display:block;animation:pepPoseA 420ms cubic-bezier(.3,1.5,.5,1)}
+.desk-art .art.flow{height:440px;margin-bottom:40px}
+.desk-art .art.pose{width:420px;height:420px;object-position:center bottom;margin-bottom:50px}
+.desk-art .art.pose.on.a{animation:pepPoseA 380ms cubic-bezier(.3,1.5,.5,1)}
+.desk-art .art.pose.on.b{animation:pepPoseB 380ms cubic-bezier(.3,1.5,.5,1)}
+.desk-contact{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.desk-contact.on{display:flex}
+.desk-contact .avatar{width:260px;height:260px;padding:7px;box-shadow:0 1px 2px rgba(35,32,43,.06),0 30px 60px -28px rgba(76,64,230,.55);animation:pepPop 420ms cubic-bezier(.3,1.5,.5,1) 80ms both}
+.desk-contact .who{gap:4px;animation:pepIn 340ms ease-out 220ms both}
+.desk-contact .who b{font:600 32px/1.1 Sora;letter-spacing:-.03em}
+.desk-right{padding:44px 88px 48px 72px;display:flex;flex-direction:column}
+.desk-top{display:flex;align-items:center;justify-content:space-between}
+.desk-body{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:480px}
+.desk-step{display:none;flex-direction:column}
+.desk-step.on{display:flex;animation:pepSlide 320ms cubic-bezier(.3,1.25,.5,1)}
+.desk .cta{height:62px;font-size:18px;margin-top:22px}
+.desk .cta:active{transform:scale(.98)}
+.desk .d1 h1{font-size:64px;line-height:1.0}
+.desk .d1 .lead{margin:14px 0 0;font:500 21px/1.35 'Hanken Grotesk';color:#5C5766}
+.desk .d1 .name{margin-top:28px;height:64px;padding:0 22px}
+.desk .d1 .cta{margin-top:14px}
+.desk .d1 .terms{margin-top:14px;font-size:13px}
+.desk .d2 h2{font-size:52px;line-height:1.02}
+.desk .d2 .card{margin-top:30px;padding:22px 20px 14px}
+.desk .d2 .seg{height:104px}
+.desk .d2 .seg button{font-size:16px}
+.desk .d2 .seg button:active{transform:scale(.95)}
+.desk .d2 .row{height:52px;transition:background-color 200ms}
+.desk .d2 .row:hover{background:#F7F5FC}
+.desk .d2 .row:active{transform:none}
+.desk .d3 h2{font-size:48px;line-height:1.02}
+.desk .d3 .sub{margin-top:12px;font:500 18px 'Hanken Grotesk';color:#6B6675}
+.desk .d3 .tiles{margin-top:24px;gap:10px}
+.desk .d3 .tile{height:104px;padding:16px 14px 14px}
+.desk .d3 .tile:hover{transform:translateY(-2px)}
+.desk .d3 .tile:active{transform:scale(.96)}
+.desk .d3 .tile .ms{font-size:28px;width:28px}
+.desk .d3 .tile .l{font-size:15.5px}
+.desk .d3 .other{height:52px}
+.desk .d4 h2{font-size:56px;line-height:1.02}
+.desk .d4 .ghost{margin-top:4px;font:600 56px/1.02 Sora;letter-spacing:-.045em;color:#7D7788}
+.desk .d4 .lead{margin:18px 0 0;font:500 17px/1.45 'Hanken Grotesk';color:#5C5766}
+.desk .d4 .cta{margin-top:30px}
+@media (min-width:900px){
+  .stage{display:none}
+  .desk{display:flex}
 }
 </style>
 </head>
 <body>
-  <a class="mark" href="/">Peppin</a>
+<!-- 5a: the phone -->
+<div class="stage">
+  <div class="frame">
+    <div class="device" id="device">
+      <div class="hdr">
+        <div class="dots"><div class="dot cur"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+        <button class="skip" type="button">Skip</button>
+      </div>
+      <div class="viewport">
+        <div class="track">
+          <section class="screen s1 cur" data-step="1">
+            <div class="scene"><img src="/assets/try/waving.png" alt="Peppin waving" fetchpriority="high"></div>
+            <div class="copy">
+              <h1>Hi, I'm Peppin</h1>
+              <p class="lead">What should I call you?</p>
+              <input class="name" placeholder="Your first name" autocapitalize="words" autocomplete="given-name" enterkeyhint="next" maxlength="40">
+              <button class="cta next1 dim" type="button" disabled>Continue</button>
+              <p class="terms">By continuing you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+            </div>
+          </section>
+          <section class="screen s2" data-step="2">
+            <h2>A little bit about you</h2>
+            <div class="about">
+              <img class="peek" src="/assets/try/checklist.png" alt="Peppin taking notes" loading="lazy">
+              <div class="card">
+                <div class="label">Age</div>
+                <div class="seg"><div class="grid ages"><div class="ind"></div></div></div>
+                <div class="rule"></div>
+                <div class="label">You are</div>
+                <div class="rows genders"></div>
+              </div>
+            </div>
+            <div class="spacer"></div>
+            <button class="cta next2" type="button">Continue</button>
+          </section>
+          <section class="screen s3" data-step="3">
+            <div class="top">
+              <div>
+                <h2>What do you want to keep up?</h2>
+                <div class="sub">Pick a few to start</div>
+              </div>
+              <img class="pose" src="/assets/try/magnifier.png" alt="Peppin" loading="lazy">
+            </div>
+            <div class="tiles"></div>
+            <input class="other" placeholder="e.g. practice piano" maxlength="60">
+            <div class="spacer"></div>
+            <button class="cta next3 dim" type="button" disabled>Continue</button>
+          </section>
+          <section class="screen s4" data-step="4">
+            <h2>You're all set</h2>
+            <div class="ghost">Say hi to Peppin</div>
+            <p class="lead">Click the button below to send your first text.</p>
+            <div class="contact">
+              <div class="avatar"><div><img src="/logo.png" alt="Peppin" loading="lazy"></div></div>
+              <div class="who"><b>Peppin</b></div>
+            </div>
+            <a class="cta send" href="#"><span class="ms" style="font-size:22px;width:22px;font-variation-settings:'FILL' 1">chat_bubble</span>Message Peppin</a>
+          </section>
+        </div>
+      </div>
+      <div class="sent" id="sent">
+        <div class="scene"><img src="/assets/try/celebration.png" alt="Peppin celebrating" loading="lazy"></div>
+        <h2>Go send it! I'm waiting</h2>
+      </div>
+    </div>
+  </div>
+</div>
 
-  <picture>
-    <source srcset="/peppin-wave.webp" type="image/webp">
-    <img class="peng" src="/peppin-wave.png" width="320" height="320"
-         alt="Peppin the penguin, waving" decoding="async" fetchpriority="high">
-  </picture>
-
-  <h1>Say hi to Peppin</h1>
-  <p class="sub">We&rsquo;ll open Messages with your first text ready to send.</p>
-
-  <div class="bubble" id="preview"></div>
-
-  <a class="go" id="go" href="#">Open Messages</a>
-
-  <p class="fallback" id="fallback">
-    If nothing opened, text this number:
-    <br><span class="num" id="num"></span>
-    <br><button class="copy" id="copy" type="button">Copy number</button>
-  </p>
-
-  <p class="note">iMessage works best. Standard message and data rates may apply.</p>
+<!-- 5b: the desktop. Shares every answer with the phone. -->
+<div class="desk">
+  <div class="desk-card" id="deskCard">
+    <div class="desk-art">
+      <div class="desk-brand"><img src="/logo.png" alt=""><span>Peppin</span></div>
+      <img class="art flow on" data-for="1" src="/assets/try/waving.png" alt="Peppin waving">
+      <img class="art flow" data-for="2" src="/assets/try/checklist.png" alt="Peppin taking notes">
+      <img class="art pose" data-for="3" src="/assets/try/magnifier.png" alt="Peppin">
+      <div class="desk-contact" data-for="4">
+        <div class="avatar"><div><img src="/logo.png" alt="Peppin"></div></div>
+        <div class="who"><b>Peppin</b></div>
+      </div>
+    </div>
+    <div class="desk-right">
+      <div class="desk-top">
+        <div class="dots"><div class="dot cur"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+        <button class="skip" type="button">Skip</button>
+      </div>
+      <div class="desk-body">
+        <div class="desk-step d1 on" data-step="1">
+          <h1>Hi, I'm Peppin</h1>
+          <p class="lead">What should I call you?</p>
+          <input class="name" placeholder="Your first name" autocomplete="given-name" maxlength="40">
+          <button class="cta next1 dim" type="button" disabled>Continue</button>
+          <p class="terms">By continuing you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+        </div>
+        <div class="desk-step d2" data-step="2">
+          <h2>A little bit about you</h2>
+          <div class="card">
+            <div class="label">Age</div>
+            <div class="seg"><div class="grid ages"><div class="ind"></div></div></div>
+            <div class="rule"></div>
+            <div class="label">You are</div>
+            <div class="rows genders"></div>
+          </div>
+          <button class="cta next2" type="button">Continue</button>
+        </div>
+        <div class="desk-step d3" data-step="3">
+          <h2>What do you want to keep up?</h2>
+          <div class="sub">Pick a few to start</div>
+          <div class="tiles"></div>
+          <input class="other" placeholder="e.g. practice piano" maxlength="60">
+          <button class="cta next3 dim" type="button" disabled>Continue</button>
+        </div>
+        <div class="desk-step d4" data-step="4">
+          <h2>You're all set</h2>
+          <div class="ghost">Say hi to Peppin</div>
+          <p class="lead">Click the button below to send your first text.</p>
+          <a class="cta send" href="#"><span class="ms" style="font-size:22px;width:22px;font-variation-settings:'FILL' 1">chat_bubble</span>Message Peppin</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 (function () {
   var NUMBER = "+12135398443";
-  var MESSAGE = "wait a health companion that logs and grows with me?";
+  var HABITS = [
+    { id: 'walk', icon: 'directions_walk', l: 'Walk Daily', p: 'walking daily', pose: 'walking' },
+    { id: 'gym', icon: 'fitness_center', l: 'Work Out', p: 'working out', pose: 'dumbbells' },
+    { id: 'water', icon: 'water_drop', l: 'Drink Water', p: 'drinking more water', pose: 'glass' },
+    { id: 'eat', icon: 'nutrition', l: 'Eat Healthier', p: 'eating healthier', pose: 'bowl' },
+    { id: 'bed', icon: 'bedtime', l: 'Sleep Earlier', p: 'getting to bed earlier', pose: 'sleep' },
+    { id: 'breathe', icon: 'self_improvement', l: 'Stretch', p: 'stretching', pose: 'grew' },
+    { id: 'read', icon: 'menu_book', l: 'Read & Journal', p: 'reading and journaling', pose: 'book' },
+    { id: 'phone', icon: 'mobile_off', l: 'Less Screen Time', p: 'less screen time', pose: 'insight' },
+    { id: 'other', icon: 'edit', l: 'Something Else', p: null, pose: 'checklist' },
+  ];
+  var AGES = ['Under 18', '18-24', '25-34', '35-44', '45-54', '55+'];
+  var AGE_TAG = { 'Under 18': 'u18' };
+  var GENDERS = ['Woman', 'Man', 'Rather not say'];
+  var GENDER_TAG = { 'Woman': 'w', 'Man': 'm', 'Rather not say': 'x' };
+  var MAX_HABITS = 3;
 
-  // iOS wants sms:<number>&body=, Android wants sms:<number>?body=. Using the iOS form on
-  // Android silently drops the prefilled text, which is most of the point of this link.
   // THE DOORWAY. Every ad, post and video points at peppin.ai/go/<code> (rewritten to this page),
   // or at /try?c=<code>. The code is a short lowercase slug the growth ledger minted for that
-  // creative. It rides on the end of the first text as "(via <code>)"; Peppin reads it off the
-  // message and drops it, so the person never sees anything unusual in the conversation. A tap
-  // is reported to the ledger with Meta's or Google's click id when the URL carried one, and
-  // nothing else: no name, no number, no cookie.
+  // creative. It rides on the end of the first text with the age band and gender, as
+  // "(via <code> · <age> · <w|m|x>)"; Peppin reads the tag off the message and drops it, so the
+  // person never sees anything unusual in the conversation. A tap is reported to the ledger with
+  // Meta's or Google's click id when the URL carried one, and nothing else: no name, no number.
   var pathCode = /^\/go\/([A-Za-z][A-Za-z0-9]{1,7})\/?$/.exec(location.pathname);
-  var queryCode = /^[A-Za-z][A-Za-z0-9]{1,7}$/.test(new URLSearchParams(location.search).get("c") || "")
-    ? new URLSearchParams(location.search).get("c") : null;
+  var q = new URLSearchParams(location.search);
+  var queryCode = /^[A-Za-z][A-Za-z0-9]{1,7}$/.test(q.get("c") || "") ? q.get("c") : null;
   var CODE = (pathCode ? pathCode[1] : (queryCode || "try")).toLowerCase();
-  var TAGGED = MESSAGE + " (via " + CODE + ")";
   var isAndroid = /Android/i.test(navigator.userAgent);
-  var link = "sms:" + NUMBER + (isAndroid ? "?" : "&") + "body=" + encodeURIComponent(TAGGED);
+  var reduced = false;
+  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
   (function reportTap() {
     try {
-      var q = new URLSearchParams(location.search);
       var payload = JSON.stringify({ code: CODE, fbclid: q.get("fbclid"), gclid: q.get("gclid") });
       var url = "https://peppin-growth-production.up.railway.app/tap";
-      // text/plain on purpose: a "simple" request needs no preflight, so the beacon survives the
-      // page navigating away to Messages a few hundred milliseconds later.
       if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([payload], { type: "text/plain" }));
       else fetch(url, { method: "POST", body: payload, headers: { "content-type": "text/plain" }, keepalive: true }).catch(function () {});
     } catch (e) {}
     try { if (window.fbq) window.fbq("trackCustom", "doorway_tap", { code: CODE }); } catch (e) {}
   })();
-
-  var go = document.getElementById("go");
-  var fallback = document.getElementById("fallback");
-  go.setAttribute("href", link);
-  document.getElementById("preview").textContent = MESSAGE;
-  document.getElementById("num").textContent = "(213) 539-8443";
-
-  function track(name) {
-    try { if (window.peppinTrack) window.peppinTrack(name, { route: "/try" }); } catch (e) {}
+  function track(name, extra) {
+    try { if (window.peppinTrack) window.peppinTrack(name, Object.assign({ route: "/try" }, extra || {})); } catch (e) {}
   }
   track("try_page_view");
-  go.addEventListener("click", function () { track("try_deeplink_clicked"); });
 
-  document.getElementById("copy").addEventListener("click", function () {
-    var btn = this;
-    var done = function () { btn.textContent = "Copied"; setTimeout(function () {
-      btn.textContent = "Copy number"; }, 2000); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(NUMBER).then(done, function () {});
+  var state = { step: 1, name: '', age: null, gender: null, habits: [], other: '', hopN: 0 };
+  var all = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+
+  // --- the message ------------------------------------------------------------------------------
+  function message() {
+    var name = state.name.trim();
+    var parts = state.habits.map(function (id) {
+      if (id === 'other') return state.other.trim() || 'something new';
+      return HABITS.filter(function (h) { return h.id === id; })[0].p;
+    });
+    var body = "hi peppin, it's " + name + "." + (parts.length ? " i want to keep up " + parts.join(' and ') : "");
+    var tag = " (via " + CODE + " · " + (state.age ? (AGE_TAG[state.age] || state.age) : "?") + " · " + (state.gender ? GENDER_TAG[state.gender] : "?") + ")";
+    return body + tag;
+  }
+  function smsLink() {
+    return "sms:" + NUMBER + (isAndroid ? "?" : "&") + "body=" + encodeURIComponent(message());
+  }
+
+  // --- rendering, both layouts from one state ----------------------------------------------------
+  var lastPose = null;
+  function go(n) {
+    if (n >= 2 && !state.name.trim()) return;
+    state.step = n;
+    render();
+    track("try_step", { step: n });
+  }
+  function render() {
+    var cur = Math.min(state.step, 4);
+    var named = !!state.name.trim();
+    // The phone: the track slides, the inactive screens dim.
+    var track_ = document.querySelector('.track');
+    track_.style.transform = 'translate3d(' + (-(cur - 1) * 25) + '%,0,0)';
+    track_.style.transition = reduced ? 'none' : '';
+    all('.screen').forEach(function (s, i) {
+      s.classList.toggle('cur', i + 1 === cur);
+      s.setAttribute('aria-hidden', i + 1 === cur ? 'false' : 'true');
+    });
+    // The desktop: one step showing, the art on the left following it.
+    all('.desk-step').forEach(function (s) { s.classList.toggle('on', Number(s.dataset.step) === cur); });
+    all('.desk-art .art').forEach(function (img) { img.classList.toggle('on', Number(img.dataset.for) === cur); });
+    document.querySelector('.desk-contact').classList.toggle('on', cur >= 4);
+    // Shared chrome.
+    all('.dots').forEach(function (d) {
+      Array.prototype.forEach.call(d.children, function (dot, i) {
+        dot.className = 'dot' + (i + 1 === cur ? ' cur' : i + 1 < cur ? ' done' : '');
+      });
+    });
+    all('.skip').forEach(function (b) { b.classList.toggle('on', cur === 2 || cur === 3); });
+    all('.next1').forEach(function (b) { b.disabled = !named; b.classList.toggle('dim', !named); });
+    all('.next3').forEach(function (b) { b.disabled = !state.habits.length; b.classList.toggle('dim', !state.habits.length); });
+    all('.name').forEach(function (i) { if (i.value !== state.name) i.value = state.name; });
+    all('.other').forEach(function (i) { if (i.value !== state.other) i.value = state.other; i.classList.toggle('on', state.habits.indexOf('other') >= 0); });
+    all('.send').forEach(function (a) { a.setAttribute('href', smsLink()); });
+    if (cur === 1) setTimeout(function () {
+      var visible = all('.name').filter(function (i) { return i.offsetParent !== null; })[0];
+      try { if (visible && document.activeElement !== visible) visible.focus({ preventScroll: true }); } catch (e) {}
+    }, 0);
+  }
+  function renderAge() {
+    var idx = Math.max(0, AGES.indexOf(state.age));
+    all('.ages').forEach(function (grid) {
+      var ind = grid.querySelector('.ind');
+      ind.style.left = ((idx % 3) * 33.333) + '%';
+      ind.style.top = (Math.floor(idx / 3) * 50) + '%';
+      ind.style.opacity = state.age ? '1' : '0';
+      ind.style.transition = reduced ? 'none' : '';
+      Array.prototype.forEach.call(grid.querySelectorAll('button'), function (b, i) { b.classList.toggle('on', AGES[i] === state.age); });
+    });
+  }
+  function renderGender() {
+    all('.genders').forEach(function (rows) {
+      Array.prototype.forEach.call(rows.querySelectorAll('.row'), function (b, i) { b.classList.toggle('on', GENDERS[i] === state.gender); });
+    });
+  }
+  function renderTiles(hopped) {
+    all('.tiles').forEach(function (tiles) {
+      Array.prototype.forEach.call(tiles.querySelectorAll('.tile'), function (b) {
+        b.classList.toggle('on', state.habits.indexOf(b.dataset.id) >= 0);
+        if (hopped && b.dataset.id === hopped) { b.classList.remove('hop'); void b.offsetWidth; b.classList.add('hop'); }
+        else if (!hopped || state.habits.indexOf(b.dataset.id) < 0) b.classList.remove('hop');
+      });
+    });
+    var lastId = state.habits[state.habits.length - 1];
+    var last = lastId ? HABITS.filter(function (h) { return h.id === lastId; })[0] : null;
+    var src = '/assets/try/' + (last ? last.pose : 'magnifier') + '.png';
+    if (src !== lastPose) {
+      lastPose = src;
+      all('.pose').forEach(function (img) {
+        img.setAttribute('src', src);
+        img.classList.remove('a', 'b'); void img.offsetWidth;
+        img.classList.add(state.hopN % 2 ? 'a' : 'b');
+      });
     }
+    render();
+  }
+
+  // --- building the controls, once per layout ----------------------------------------------------
+  all('.name').forEach(function (i) {
+    i.addEventListener('input', function () { state.name = i.value; render(); });
+    i.addEventListener('keydown', function (e) { if (e.key === 'Enter' && state.name.trim()) { i.blur(); go(2); } });
+  });
+  all('.next1').forEach(function (b) { b.addEventListener('click', function () { if (state.name.trim()) go(2); }); });
+  all('.next2').forEach(function (b) { b.addEventListener('click', function () { go(3); }); });
+  all('.next3').forEach(function (b) { b.addEventListener('click', function () { if (state.habits.length) go(4); }); });
+  all('.skip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (state.step === 2) go(3);
+      else if (state.step === 3) { state.habits = []; renderTiles(); go(4); }
+    });
+  });
+  all('.ages').forEach(function (grid) {
+    AGES.forEach(function (l) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = l;
+      b.addEventListener('click', function () { state.age = state.age === l ? null : l; renderAge(); });
+      grid.appendChild(b);
+    });
+  });
+  all('.genders').forEach(function (rows) {
+    GENDERS.forEach(function (l) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'row';
+      b.innerHTML = '<span></span><span class="ring"><i></i></span>';
+      b.firstChild.textContent = l;
+      b.addEventListener('click', function () { state.gender = state.gender === l ? null : l; renderGender(); });
+      rows.appendChild(b);
+    });
+  });
+  all('.tiles').forEach(function (tiles) {
+    HABITS.forEach(function (h) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tile'; b.dataset.id = h.id;
+      b.innerHTML = '<span class="ms"></span><span class="l"></span>';
+      b.firstChild.textContent = h.icon; b.lastChild.textContent = h.l;
+      b.addEventListener('click', function () {
+        var i = state.habits.indexOf(h.id);
+        var hopped = null;
+        if (i >= 0) state.habits.splice(i, 1);
+        else {
+          state.habits.push(h.id);
+          if (state.habits.length > MAX_HABITS) state.habits = state.habits.slice(-MAX_HABITS);
+          state.hopN += 1; hopped = h.id;
+        }
+        renderTiles(hopped);
+      });
+      tiles.appendChild(b);
+    });
+  });
+  all('.other').forEach(function (i) { i.addEventListener('input', function () { state.other = i.value; render(); }); });
+
+  // Message Peppin: Messages opens with the text ready. On the phone the sent state follows.
+  all('.send').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var link = smsLink();
+      track("try_deeplink_clicked", { habits: state.habits.length, age: !!state.age, gender: !!state.gender });
+      try { if (window.fbq) window.fbq("trackCustom", "doorway_send", { code: CODE }); } catch (e2) {}
+      document.getElementById('sent').classList.add('on');
+      state.step = 5;
+      render();
+      try { window.location.href = link; } catch (e3) {}
+    });
   });
 
-  // The number and copy button are always rendered rather than revealed on a timer. An earlier
-  // version unhid them 2.2s after the auto-attempt, but assigning location.href starts a
-  // navigation that cancels pending timers — so on exactly the browsers that block the sms:
-  // scheme, the fallback never appeared. Always-on is both simpler and more robust.
-  fallback.hidden = false;
-
-  // Desktop has no SMS handler, so never auto-fire there — it only produces an error dialog.
-  // Touch devices get one automatic attempt; the button remains for in-app browsers
-  // (Facebook, Instagram) that routinely block navigation to non-http schemes.
-  var isTouch = ("ontouchstart" in window) || navigator.maxTouchPoints > 0;
-  if (isTouch) {
-    setTimeout(function () {
-      track("try_deeplink_auto");
-      try { window.location.href = link; } catch (e) {}
-    }, 350);
+  // The desktop card is the design's 1280x800; it scales down, never reflows, on a smaller window.
+  function fitDesk() {
+    var card = document.getElementById('deskCard');
+    var s = Math.min(1, (window.innerWidth - 48) / 1280, (window.innerHeight - 48) / 800);
+    card.style.transform = s < 1 ? 'scale(' + s + ')' : '';
   }
+  window.addEventListener('resize', fitDesk);
+  fitDesk();
+
+  // The phone's hidden track must never scroll to a focused element.
+  var vp = document.querySelector('.viewport');
+  vp.addEventListener('scroll', function () { vp.scrollLeft = 0; vp.scrollTop = 0; });
+
+  window.addEventListener('load', function () {
+    ['checklist', 'magnifier', 'celebration', 'walking', 'dumbbells', 'glass', 'bowl', 'sleep', 'grew', 'book', 'insight'].forEach(function (n) {
+      var img = new Image(); img.src = '/assets/try/' + n + '.png';
+    });
+  });
+
+  renderAge(); renderGender(); renderTiles();
 })();
 </script>
 </body>
