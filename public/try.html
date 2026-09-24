@@ -397,7 +397,9 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
     // A list reads as a list: "walking daily, reading, journaling and less screen time". The bot
     // splits on commas and on "and" (src/acquisition/first-text.ts), so both shapes parse.
     var list = parts.length <= 1 ? parts.join('') : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
-    var body = "hi peppin, it's " + name + "." + (parts.length ? " i want to keep up: " + list : "");
+    // "hi peppin, what can you do?" is the person's line; Peppin's reply answers it. The name and
+    // the picks follow so the bot can greet by name and start the first habit.
+    var body = "hi peppin, what can you do? it's " + name + (parts.length ? " and i want to keep up: " + list : "");
     var tag = " (via " + CODE + " · " + (state.age ? (AGE_TAG[state.age] || state.age) : "?") + " · " + (state.gender ? GENDER_TAG[state.gender] : "?") + ")";
     return body + tag;
   }
