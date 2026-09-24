@@ -370,15 +370,19 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
   var reduced = false;
   try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
-  (function reportTap() {
+  // One id per visit, so the ledger counts people rather than page loads. Random, kept for the tab.
+  var VISIT = null;
+  try { VISIT = sessionStorage.getItem('peppin_visit'); if (!VISIT) { VISIT = Math.random().toString(36).slice(2, 14); sessionStorage.setItem('peppin_visit', VISIT); } } catch (e) { VISIT = Math.random().toString(36).slice(2, 14); }
+  function reportTap(step) {
     try {
-      var payload = JSON.stringify({ code: CODE, fbclid: q.get("fbclid"), gclid: q.get("gclid") });
-      var url = "https://peppin-growth-production.up.railway.app/tap";
+      var payload = JSON.stringify({ code: CODE, step: step, visit: VISIT, fbclid: q.get("fbclid"), gclid: q.get("gclid") });
+      var url = "https://growth.peppin.ai/tap";
       if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([payload], { type: "text/plain" }));
       else fetch(url, { method: "POST", body: payload, headers: { "content-type": "text/plain" }, keepalive: true }).catch(function () {});
     } catch (e) {}
-    try { if (window.fbq) window.fbq("trackCustom", "doorway_tap", { code: CODE }); } catch (e) {}
-  })();
+    try { if (window.fbq && step === "view") window.fbq("trackCustom", "doorway_tap", { code: CODE }); } catch (e) {}
+  }
+  reportTap("view");
   function track(name, extra) {
     try { if (window.peppinTrack) window.peppinTrack(name, Object.assign({ route: "/try" }, extra || {})); } catch (e) {}
   }
@@ -417,6 +421,7 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
     state.step = n;
     render();
     track("try_step", { step: n });
+    if (n === 4 && !state.formReported) { state.formReported = true; reportTap("form"); }
   }
   function render() {
     var cur = Math.min(state.step, 4);
@@ -545,6 +550,7 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
       e.preventDefault();
       var link = smsLink();
       track("try_deeplink_clicked", { habits: state.habits.length, age: !!state.age, gender: !!state.gender });
+      reportTap("send");
       try { if (window.fbq) window.fbq("trackCustom", "doorway_send", { code: CODE }); } catch (e2) {}
       document.getElementById('sent').classList.add('on');
       state.step = 5;
