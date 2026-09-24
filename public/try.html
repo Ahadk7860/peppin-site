@@ -399,8 +399,11 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
     var list = parts.length <= 1 ? parts.join('') : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
     // "hi peppin, what can you do?" is the person's line; Peppin's reply answers it. The name and
     // the picks follow so the bot can greet by name and start the first habit.
-    var body = "hi peppin, what can you do? it's " + name + (parts.length ? " and i want to keep up: " + list : "");
-    var tag = " (via " + CODE + " · " + (state.age ? (AGE_TAG[state.age] || state.age) : "?") + " · " + (state.gender ? GENDER_TAG[state.gender] : "?") + ")";
+    // The person's line is just the question. The name and the picks ride in the tag, which the
+    // bot reads (src/acquisition/code.ts) and answers by name from the next turn on.
+    var body = "hi peppin, what can you do?";
+    var tag = " (via " + CODE + " · " + (state.age ? (AGE_TAG[state.age] || state.age) : "?") + " · " + (state.gender ? GENDER_TAG[state.gender] : "?")
+      + (name ? " · " + name.replace(/[·|()]/g, "") : "") + (parts.length ? " · " + list.replace(/[·|()]/g, "") : "") + ")";
     return body + tag;
   }
   function smsLink() {
