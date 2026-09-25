@@ -38,8 +38,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/try/waving.png">
 <style>
-/* Claude Design "Try Page Variations": screen 5a (Final) on a phone, 5b (Final, desktop) on a wide
-   viewport. One state, two layouts. Every colour, radius, font size, easing and keyframe is the
+/* Claude Design "Try Page Variations": Round 6 (5a plus the two feature screens) on a phone, 5b with
+   the same two steps on a wide viewport. One state, two layouts. Every colour, radius, font size, easing and keyframe is the
    design's; nothing here is invented. */
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -118,11 +118,11 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
 @supports (padding-top:env(safe-area-inset-top)){.device .hdr{padding-top:max(54px,calc(env(safe-area-inset-top) + 18px))}}
 .viewport{position:absolute;top:100px;left:0;right:0;bottom:0;overflow:hidden}
 @supports (overflow:clip){.viewport{overflow:clip}}
-.track{display:flex;width:400%;height:100%;transform:translate3d(0,0,0);transition:transform 350ms cubic-bezier(.28,1.5,.5,1)}
-.screen{width:25%;height:100%;display:flex;flex-direction:column;opacity:.3;transition:opacity 300ms}
+.track{display:flex;width:600%;height:100%;transform:translate3d(0,0,0);transition:transform 350ms cubic-bezier(.28,1.5,.5,1)}
+.screen{width:16.6667%;height:100%;display:flex;flex-direction:column;opacity:.3;transition:opacity 300ms}
 .screen.cur{opacity:1}
 .s1{padding:12px 20px 30px}
-.s2,.s3,.s4{padding:24px 24px 30px}
+.s2,.s3,.s4,.s5,.s6{padding:24px 24px 30px}
 @supports (padding-bottom:env(safe-area-inset-bottom)){.device .screen{padding-bottom:max(30px,calc(env(safe-area-inset-bottom) + 12px))}}
 .s1 .scene{flex:1;min-height:0;padding-top:18px}
 .s1 .scene img{height:92%;max-height:250px;object-fit:contain;object-position:center bottom;display:block;animation:pepBob 5s ease-in-out infinite}
@@ -138,22 +138,71 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
 .s3 h2{font-size:38px;line-height:1.04}
 .s3 .sub{margin-top:10px;font:500 16px 'Hanken Grotesk';color:#6B6675}
 .s3 .pose{width:100px;height:100px;flex:none;object-fit:contain;object-position:center bottom}
-.s4 h2{font-size:46px;line-height:1.02}
-.s4 .ghost{margin-top:4px;font:600 46px/1.02 Sora;letter-spacing:-.045em;color:#7D7788}
-.s4 .lead{margin:16px 0 0;font:500 16px/1.45 'Hanken Grotesk';color:#5C5766}
+.s6 h2{font-size:46px;line-height:1.02}
+.s6 .ghost{margin-top:4px;font:600 46px/1.02 Sora;letter-spacing:-.045em;color:#7D7788}
+.s6 .lead{margin:16px 0 0;font:500 16px/1.45 'Hanken Grotesk';color:#5C5766}
 .contact{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .avatar{width:168px;height:168px;border-radius:50%;padding:5px;background:#fff;box-shadow:0 1px 2px rgba(35,32,43,.06),0 24px 48px -24px rgba(76,64,230,.55)}
-.s4.cur .avatar{animation:pepPop 420ms cubic-bezier(.3,1.5,.5,1) 120ms both}
+.s6.cur .avatar{animation:pepPop 420ms cubic-bezier(.3,1.5,.5,1) 120ms both}
 .avatar div{animation:pepBob 5s ease-in-out 1s infinite;width:100%;height:100%}
 .avatar img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
 .who{display:flex;flex-direction:column;align-items:center;gap:2px}
-.s4.cur .who{animation:pepIn 340ms ease-out 260ms both}
+.s6.cur .who{animation:pepIn 340ms ease-out 260ms both}
 .who b{font:600 24px/1.1 Sora;letter-spacing:-.03em}
 .sent{position:absolute;top:100px;left:0;right:0;bottom:0;padding:12px 20px 30px;display:none;flex-direction:column;background:#FAF7F2;animation:pepFade 280ms ease-out;z-index:5}
 .sent.on{display:flex}
 .sent .scene{flex:1;min-height:0;animation:pepIn 380ms cubic-bezier(.3,1.3,.5,1) both}
 .sent .scene img{height:86%;max-height:330px;object-fit:contain;display:block;animation:pepWave 900ms ease-in-out 500ms 1;transform-origin:50% 95%}
 .sent h2{margin:22px 4px 0;font-size:40px;line-height:1.04;animation:pepIn 340ms ease-out 150ms both}
+
+/* Round 6: two screens after the habit pick. "I'll text you at your time" is a small Messages
+   thread; "Show up, earn shells" is the receipt and the level card. Bubbles animate in each time
+   the screen becomes current. */
+@keyframes pepGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.s4 h2,.s5 h2{font-size:40px;line-height:1.04}
+.s5 .lead{margin:12px 0 0;font:500 17px/1.4 'Hanken Grotesk';color:#5C5766}
+.mid{flex:1;min-height:0;display:flex;align-items:center;padding:14px 0}
+.s5 .mid{padding:12px 0}
+.rem{width:100%;max-width:342px;background:#fff;border-radius:30px;border:1px solid rgba(35,32,43,.07);box-shadow:0 1px 2px rgba(35,32,43,.04),0 24px 50px -30px rgba(35,32,43,.35);overflow:hidden}
+.cur .rem,.on .rem{animation:pepIn 380ms cubic-bezier(.3,1.3,.5,1) both}
+.rem .head{padding:12px 16px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;border-bottom:1px solid rgba(35,32,43,.06);background:#FBFAF8}
+.rem .head img{width:36px;height:36px;border-radius:50%}
+.rem .head div{font:600 12px 'Hanken Grotesk'}
+.rem .body{padding:14px 14px 18px;display:flex;flex-direction:column;gap:8px}
+.when{align-self:center;margin:4px 0 0;font:500 12px 'Hanken Grotesk';color:#8E8898}
+.when b{font-weight:600}
+.me{align-self:flex-end;max-width:250px;background:#1A84FF;color:#fff;border-radius:20px 20px 6px 20px;padding:10px 14px;font-size:16px;line-height:1.36}
+.pep{align-self:flex-start;max-width:250px;background:#EFEDF3;color:#23202B;border-radius:20px 20px 20px 6px;padding:10px 14px;font-size:16px;line-height:1.36}
+.rem .when,.rem .me,.rem .pep,.shell .me,.shell .pep,.shell .card2{opacity:0}
+.cur .rem .when,.on .rem .when{animation:pepFade 300ms ease-out both}
+.cur .rem .me,.on .rem .me,.cur .rem .pep,.on .rem .pep,.cur .shell .me,.on .shell .me,.cur .shell .pep,.on .shell .pep{animation:pepPop 340ms cubic-bezier(.3,1.5,.5,1) both}
+.rem .t1{animation-delay:100ms!important}.rem .b1{animation-delay:250ms!important}.rem .b2{animation-delay:850ms!important}.rem .t2{animation-delay:1500ms!important}.rem .b3{animation-delay:1700ms!important}
+.shell{width:100%;max-width:342px;display:flex;flex-direction:column;gap:8px}
+.shell .thread{display:flex;flex-direction:column;gap:6px}
+.shell .b1{animation-delay:150ms!important}.shell .b2{animation-delay:700ms!important;white-space:nowrap}.shell .b3{animation-delay:1050ms!important;white-space:nowrap}
+.card2{margin-top:6px;background:#fff;border-radius:26px;border:1px solid rgba(35,32,43,.07);box-shadow:0 1px 2px rgba(35,32,43,.04),0 24px 50px -30px rgba(35,32,43,.35);padding:14px;display:flex;flex-direction:column;gap:12px}
+.cur .card2,.on .card2{animation:pepIn 420ms cubic-bezier(.3,1.3,.5,1) 1500ms both}
+.card2 .row2{display:flex;gap:14px;align-items:center}
+.card2 .portrait{width:86px;height:86px;flex:none;border-radius:20px;background:#F7F5FC;overflow:hidden}
+.card2 .portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.card2 .stats{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.card2 .nm{font:600 19px/1.1 Sora;letter-spacing:-.02em;margin-bottom:2px}
+.card2 .kv{display:flex;justify-content:space-between;font:600 13.5px 'Hanken Grotesk';color:#6B6675}
+.card2 .kv span:last-child{color:#23202B}
+.card2 .kv.sh span:last-child{color:#5B3BE0}
+.card2 .xp{display:flex;justify-content:space-between;font:500 12.5px 'Hanken Grotesk';color:#6B6675}
+.card2 .bar{margin-top:6px;height:8px;border-radius:4px;background:#EFEDF3;overflow:hidden}
+.card2 .bar i{display:block;height:100%;width:14%;border-radius:4px;background:linear-gradient(90deg,#8B6CFF,#5B3BE0);transform-origin:left}
+.cur .card2 .bar i,.on .card2 .bar i{animation:pepGrow 700ms cubic-bezier(.3,1.2,.5,1) 1900ms both}
+.card2 .hr{height:1px;background:rgba(35,32,43,.07)}
+.card2 .spend{display:flex;justify-content:space-between;align-items:baseline}
+.card2 .spend b{font:600 14px 'Hanken Grotesk'}
+.card2 .spend span{font:500 12.5px 'Hanken Grotesk';color:#6B6675}
+.card2 .items{display:flex;gap:8px}
+.card2 .item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.card2 .item div{width:100%;height:50px;border-radius:12px;background:#F3F1F7;display:flex;align-items:center;justify-content:center;padding:5px}
+.card2 .item img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.card2 .item span{font:600 12px 'Hanken Grotesk';color:#5C5766}
 
 /* ---------------------------------------------------------------- 5b: the desktop -------- */
 .desk{display:none;position:fixed;inset:0;align-items:center;justify-content:center;padding:24px}
@@ -202,10 +251,13 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
 .desk .d3 .tile .ms{font-size:28px;width:28px}
 .desk .d3 .tile .l{font-size:15.5px}
 .desk .d3 .other{height:52px}
-.desk .d4 h2{font-size:56px;line-height:1.02}
-.desk .d4 .ghost{margin-top:4px;font:600 56px/1.02 Sora;letter-spacing:-.045em;color:#7D7788}
-.desk .d4 .lead{margin:18px 0 0;font:500 17px/1.45 'Hanken Grotesk';color:#5C5766}
-.desk .d4 .cta{margin-top:30px}
+.desk .d6 h2{font-size:56px;line-height:1.02}
+.desk .d6 .ghost{margin-top:4px;font:600 56px/1.02 Sora;letter-spacing:-.045em;color:#7D7788}
+.desk .d6 .lead{margin:18px 0 0;font:500 17px/1.45 'Hanken Grotesk';color:#5C5766}
+.desk .d6 .cta{margin-top:30px}
+.desk .d4 h2,.desk .d5 h2{font-size:48px;line-height:1.02}
+.desk .d5 .lead{margin:12px 0 0;font:500 18px/1.4 'Hanken Grotesk';color:#5C5766}
+.desk .d4 .rem,.desk .d5 .shell{margin-top:24px}
 @media (min-width:900px){
   .stage{display:none}
   .desk{display:flex}
@@ -218,7 +270,7 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
   <div class="frame">
     <div class="device" id="device">
       <div class="hdr">
-        <div class="dots"><div class="dot cur"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+        <div class="dots"><div class="dot cur"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
         <button class="skip" type="button">Skip</button>
       </div>
       <div class="viewport">
@@ -262,6 +314,55 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
             <button class="cta next3 dim" type="button" disabled>Continue</button>
           </section>
           <section class="screen s4" data-step="4">
+            <h2>I'll text you at your time</h2>
+            <div class="mid"><div class="rem">
+              <div class="head"><img src="/logo.png" alt=""><div>Peppin</div></div>
+              <div class="body">
+                <div class="when t1"><b>Today</b> 9:41 AM</div>
+                <div class="me b1 rem-ask"></div>
+                <div class="pep b2 rem-ok"></div>
+                <div class="when t2"><b>Today</b> <span class="rem-time"></span></div>
+                <div class="pep b3 rem-q"></div>
+              </div>
+            </div></div>
+            <button class="cta next4" type="button">Continue</button>
+          </section>
+          <section class="screen s5" data-step="5">
+            <h2>Show up, earn shells</h2>
+            <p class="lead">Reply when it's done. Every check-in earns shells and grows Peppin.</p>
+            <div class="mid"><div class="shell">
+              <div class="thread">
+                <div class="me b1 done-msg"></div>
+                <div class="pep b2">+14 🐚</div>
+                <div class="pep b3">day one together!</div>
+              </div>
+              <div class="card2">
+                <div class="row2">
+                  <div class="portrait"><img src="/assets/try/portrait.png" alt="Peppin"></div>
+                  <div class="stats">
+                    <div class="nm">Peppin</div>
+                    <div class="kv"><span>level</span><span>1</span></div>
+                    <div class="kv"><span>days together</span><span>1</span></div>
+                    <div class="kv sh"><span>shells</span><span>14 🐚</span></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="xp"><span>to level 2</span><span>14 / 100 xp</span></div>
+                  <div class="bar"><i></i></div>
+                </div>
+                <div class="hr"></div>
+                <div class="spend"><b>Spend shells on</b><span>outfits and rooms</span></div>
+                <div class="items">
+                  <div class="item"><div><img src="/assets/try/scarf.png" alt="Scarf"></div><span>Scarf</span></div>
+                  <div class="item"><div><img src="/assets/try/beanie.png" alt="Beanie"></div><span>Beanie</span></div>
+                  <div class="item"><div><img src="/assets/try/sunglasses.png" alt="Shades"></div><span>Shades</span></div>
+                  <div class="item"><div><img src="/assets/try/plant.png" alt="Plant"></div><span>Plant</span></div>
+                </div>
+              </div>
+            </div></div>
+            <button class="cta next5" type="button">Continue</button>
+          </section>
+          <section class="screen s6" data-step="6">
             <h2>You're all set</h2>
             <div class="ghost">Say hi to Peppin</div>
             <p class="lead">Click the button below to send your first text.</p>
@@ -289,14 +390,14 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
       <img class="art flow on" data-for="1" src="/assets/try/waving.png" alt="Peppin waving">
       <img class="art flow" data-for="2" src="/assets/try/checklist.png" alt="Peppin taking notes">
       <img class="art pose" data-for="3" src="/assets/try/magnifier.png" alt="Peppin">
-      <div class="desk-contact" data-for="4">
+      <div class="desk-contact" data-for="6">
         <div class="avatar"><div><img src="/logo.png" alt="Peppin"></div></div>
         <div class="who"><b>Peppin</b></div>
       </div>
     </div>
     <div class="desk-right">
       <div class="desk-top">
-        <div class="dots"><div class="dot cur"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+        <div class="dots"><div class="dot cur"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
         <button class="skip" type="button">Skip</button>
       </div>
       <div class="desk-body">
@@ -326,6 +427,55 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
           <button class="cta next3 dim" type="button" disabled>Continue</button>
         </div>
         <div class="desk-step d4" data-step="4">
+          <h2>I'll text you at your time</h2>
+          <div class="rem">
+              <div class="head"><img src="/logo.png" alt=""><div>Peppin</div></div>
+              <div class="body">
+                <div class="when t1"><b>Today</b> 9:41 AM</div>
+                <div class="me b1 rem-ask"></div>
+                <div class="pep b2 rem-ok"></div>
+                <div class="when t2"><b>Today</b> <span class="rem-time"></span></div>
+                <div class="pep b3 rem-q"></div>
+              </div>
+            </div>
+          <button class="cta next4" type="button">Continue</button>
+        </div>
+        <div class="desk-step d5" data-step="5">
+          <h2>Show up, earn shells</h2>
+          <p class="lead">Reply when it's done. Every check-in earns shells and grows Peppin.</p>
+          <div class="shell">
+              <div class="thread">
+                <div class="me b1 done-msg"></div>
+                <div class="pep b2">+14 🐚</div>
+                <div class="pep b3">day one together!</div>
+              </div>
+              <div class="card2">
+                <div class="row2">
+                  <div class="portrait"><img src="/assets/try/portrait.png" alt="Peppin"></div>
+                  <div class="stats">
+                    <div class="nm">Peppin</div>
+                    <div class="kv"><span>level</span><span>1</span></div>
+                    <div class="kv"><span>days together</span><span>1</span></div>
+                    <div class="kv sh"><span>shells</span><span>14 🐚</span></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="xp"><span>to level 2</span><span>14 / 100 xp</span></div>
+                  <div class="bar"><i></i></div>
+                </div>
+                <div class="hr"></div>
+                <div class="spend"><b>Spend shells on</b><span>outfits and rooms</span></div>
+                <div class="items">
+                  <div class="item"><div><img src="/assets/try/scarf.png" alt="Scarf"></div><span>Scarf</span></div>
+                  <div class="item"><div><img src="/assets/try/beanie.png" alt="Beanie"></div><span>Beanie</span></div>
+                  <div class="item"><div><img src="/assets/try/sunglasses.png" alt="Shades"></div><span>Shades</span></div>
+                  <div class="item"><div><img src="/assets/try/plant.png" alt="Plant"></div><span>Plant</span></div>
+                </div>
+              </div>
+            </div>
+          <button class="cta next5" type="button">Continue</button>
+        </div>
+        <div class="desk-step d6" data-step="6">
           <h2>You're all set</h2>
           <div class="ghost">Say hi to Peppin</div>
           <p class="lead">Click the button below to send your first text.</p>
@@ -355,6 +505,20 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
   var GENDERS = ['Woman', 'Man', 'Rather not say'];
   var GENDER_TAG = { 'Woman': 'w', 'Man': 'm', 'Rather not say': 'x' };
   var MAX_HABITS = 3;
+  // Round 6: the two screens after the habit pick, per habit. The ask, the time Peppin repeats
+  // back, the check-in question, and the reply that earns the day. Design values, verbatim.
+  var REM = {
+    walk: { ask: 'remind me to go for a walk at 7:30pm every day', t: '7:30pm', q: 'how did the walk go?', done: 'done! 25 min around the block' },
+    gym: { ask: 'remind me to work out at 6pm every day', t: '6pm', q: 'did you get your workout in?', done: 'done, leg day' },
+    water: { ask: 'remind me to drink water at 11am every day', t: '11am', q: 'had a glass of water yet?', done: 'just finished one' },
+    eat: { ask: 'remind me to eat a proper lunch at 12:30pm', t: '12:30pm', q: "what's for lunch today?", done: 'salad and grilled chicken' },
+    bed: { ask: 'remind me to wind down at 10pm every night', t: '10pm', q: 'phone down, lights low?', done: 'in bed already' },
+    breathe: { ask: 'remind me to stretch at 8am every day', t: '8am', q: 'time for your stretch', done: 'done, 10 minutes' },
+    read: { ask: 'remind me to read at 9:30pm every night', t: '9:30pm', q: "how's the book going?", done: 'read 12 pages' },
+    phone: { ask: 'remind me to put my phone away at 10pm', t: '10pm', q: 'phone away for the night?', done: "yep, it's charging in the kitchen" },
+    other: { ask: 'remind me at 7pm every day', t: '7pm', q: 'how did it go today?', done: 'done!' }
+  };
+  var LAST_STEP = 6;
 
   // THE DOORWAY. Every ad, post and video points at peppin.ai/go/<code> (rewritten to this page),
   // or at /try?c=<code>. The code is a short lowercase slug the growth ledger minted for that
@@ -421,14 +585,24 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
     state.step = n;
     render();
     track("try_step", { step: n });
-    if (n === 4 && !state.formReported) { state.formReported = true; reportTap("form"); }
+    if (n === LAST_STEP && !state.formReported) { state.formReported = true; reportTap("form"); }
+  }
+  function renderRem() {
+    var first = state.habits[0] || 'walk';
+    var r = REM[first];
+    var otherTxt = state.other.trim();
+    var ask = first === 'other' && otherTxt ? 'remind me to ' + otherTxt + ' at 7pm every day' : r.ask;
+    var tFmt = r.t.replace('am', ' AM').replace('pm', ' PM').replace(/^(\d+) /, '$1:00 ');
+    var set = function (sel, text) { all(sel).forEach(function (el) { if (el.textContent !== text) el.textContent = text; }); };
+    set('.rem-ask', ask); set('.rem-ok', "done. i'll text you at " + r.t); set('.rem-time', tFmt); set('.rem-q', r.q); set('.done-msg', r.done);
   }
   function render() {
-    var cur = Math.min(state.step, 4);
+    var cur = Math.min(state.step, LAST_STEP);
+    renderRem();
     var named = !!state.name.trim();
     // The phone: the track slides, the inactive screens dim.
     var track_ = document.querySelector('.track');
-    track_.style.transform = 'translate3d(' + (-(cur - 1) * 25) + '%,0,0)';
+    track_.style.transform = 'translate3d(' + (-(cur - 1) * (100 / LAST_STEP)) + '%,0,0)';
     track_.style.transition = reduced ? 'none' : '';
     all('.screen').forEach(function (s, i) {
       s.classList.toggle('cur', i + 1 === cur);
@@ -437,14 +611,14 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
     // The desktop: one step showing, the art on the left following it.
     all('.desk-step').forEach(function (s) { s.classList.toggle('on', Number(s.dataset.step) === cur); });
     all('.desk-art .art').forEach(function (img) { img.classList.toggle('on', Number(img.dataset.for) === cur); });
-    document.querySelector('.desk-contact').classList.toggle('on', cur >= 4);
+    document.querySelector('.desk-contact').classList.toggle('on', cur >= LAST_STEP);
     // Shared chrome.
     all('.dots').forEach(function (d) {
       Array.prototype.forEach.call(d.children, function (dot, i) {
         dot.className = 'dot' + (i + 1 === cur ? ' cur' : i + 1 < cur ? ' done' : '');
       });
     });
-    all('.skip').forEach(function (b) { b.classList.toggle('on', cur === 2 || cur === 3); });
+    all('.skip').forEach(function (b) { b.classList.toggle('on', cur >= 2 && cur <= 5); });
     all('.next1').forEach(function (b) { b.disabled = !named; b.classList.toggle('dim', !named); });
     all('.next3').forEach(function (b) { b.disabled = !state.habits.length; b.classList.toggle('dim', !state.habits.length); });
     all('.name').forEach(function (i) { if (i.value !== state.name) i.value = state.name; });
@@ -501,10 +675,13 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
   all('.next1').forEach(function (b) { b.addEventListener('click', function () { if (state.name.trim()) go(2); }); });
   all('.next2').forEach(function (b) { b.addEventListener('click', function () { go(3); }); });
   all('.next3').forEach(function (b) { b.addEventListener('click', function () { if (state.habits.length) go(4); }); });
+  all('.next4').forEach(function (b) { b.addEventListener('click', function () { go(5); }); });
+  all('.next5').forEach(function (b) { b.addEventListener('click', function () { go(6); }); });
   all('.skip').forEach(function (b) {
     b.addEventListener('click', function () {
       if (state.step === 2) go(3);
       else if (state.step === 3) { state.habits = []; renderTiles(); go(4); }
+      else if (state.step === 4 || state.step === 5) go(6);
     });
   });
   all('.ages').forEach(function (grid) {
@@ -553,7 +730,7 @@ h1,h2,h3{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:600;letter-s
       reportTap("send");
       try { if (window.fbq) window.fbq("trackCustom", "doorway_send", { code: CODE }); } catch (e2) {}
       document.getElementById('sent').classList.add('on');
-      state.step = 5;
+      state.step = LAST_STEP + 1;
       render();
       try { window.location.href = link; } catch (e3) {}
     });
